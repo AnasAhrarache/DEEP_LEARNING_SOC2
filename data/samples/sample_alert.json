@@ -1,0 +1,33 @@
+{
+  "id": "alert:0001",
+  "timestamp": "2024-03-15T08:23:11Z",
+  "source": "SIEM-Alpha",
+  "title": "Brute Force Attack on VPN Gateway",
+  "description": "Multiple failed authentication attempts detected against the VPN gateway from a single external IP.",
+  "entities": [
+    {"id": "ip:198.51.100.42", "type": "ip", "value": "198.51.100.42"},
+    {"id": "host:VPN-GW-01", "type": "host", "value": "VPN-GW-01"},
+    {"id": "user:j.carter", "type": "user", "value": "j.carter"}
+  ],
+  "events": [
+    {
+      "id": "evt:0001-1",
+      "timestamp": "2024-03-15T08:20:01Z",
+      "message": "Failed login for user j.carter from 198.51.100.42",
+      "fields": {"event_id": "4625", "logon_type": "3"}
+    },
+    {
+      "id": "evt:0001-2",
+      "timestamp": "2024-03-15T08:21:14Z",
+      "message": "Failed login for user j.carter from 198.51.100.42 (attempt 15)",
+      "fields": {"event_id": "4625", "logon_type": "3"}
+    },
+    {
+      "id": "evt:0001-3",
+      "timestamp": "2024-03-15T08:23:09Z",
+      "message": "Successful login for user j.carter from 198.51.100.42",
+      "fields": {"event_id": "4624", "logon_type": "3"}
+    }
+  ],
+  "metadata": {}
+}

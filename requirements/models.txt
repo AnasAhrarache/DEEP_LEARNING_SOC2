@@ -1,0 +1,3 @@
+-r base.txt
+# Person 1: add model evaluation dependencies here
+# Example: transformers>=4.40,<5
