@@ -1,0 +1,54 @@
+[
+  {
+    "experiment_id": "SAMPLE-M1",
+    "comparison": "model",
+    "label": "SAMPLE Qwen2.5-3B vs Phi-4-mini on triage",
+    "status": "not_run",
+    "reason": "Placeholder — replace with real run results from scripts/models/",
+    "n": 0,
+    "config": {"model_a": "qwen2.5:3b", "model_b": "phi4-mini"},
+    "metrics": {},
+    "hardware": "",
+    "git_commit": "",
+    "raw_file": null
+  },
+  {
+    "experiment_id": "SAMPLE-M2",
+    "comparison": "fine_tuning",
+    "label": "SAMPLE Fine-tuned vs base model verdict accuracy",
+    "status": "not_run",
+    "reason": "Placeholder — replace with real run results from scripts/models/",
+    "n": 0,
+    "config": {},
+    "metrics": {},
+    "hardware": "",
+    "git_commit": "",
+    "raw_file": null
+  },
+  {
+    "experiment_id": "SAMPLE-R1",
+    "comparison": "retrieval",
+    "label": "SAMPLE Vector vs hybrid retrieval precision@5",
+    "status": "not_run",
+    "reason": "Placeholder — replace with real run results from scripts/knowledge/",
+    "n": 0,
+    "config": {"modes": ["vector", "hybrid"]},
+    "metrics": {},
+    "hardware": "",
+    "git_commit": "",
+    "raw_file": null
+  },
+  {
+    "experiment_id": "SAMPLE-A1",
+    "comparison": "agents",
+    "label": "SAMPLE Single-agent vs multi-agent investigation quality",
+    "status": "not_run",
+    "reason": "Placeholder — replace with real run results from scripts/knowledge/",
+    "n": 0,
+    "config": {"modes": ["single", "multi"]},
+    "metrics": {},
+    "hardware": "",
+    "git_commit": "",
+    "raw_file": null
+  }
+]

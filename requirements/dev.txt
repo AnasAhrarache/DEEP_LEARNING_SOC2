@@ -1,0 +1,4 @@
+-r base.txt
+pytest>=8.2,<9
+ruff>=0.5,<1
+pytest-timeout>=2.3,<3

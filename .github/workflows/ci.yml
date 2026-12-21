@@ -1,0 +1,65 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install base requirements
+        run: pip install -r requirements/base.txt
+
+      - name: Install dev requirements
+        run: pip install -r requirements/dev.txt
+
+      - name: Install models requirements
+        run: pip install -r requirements/models.txt
+
+      - name: Install knowledge requirements
+        run: pip install -r requirements/knowledge.txt
+
+      - name: Install platform requirements
+        run: pip install -r requirements/platform.txt
+
+      - name: Install package
+        run: pip install -e .
+
+      - name: Ruff lint
+        run: ruff check src/ tests/
+
+      - name: Run tests
+        run: pytest -m "not gpu and not neo4j and not llm and not docker" -v
+
+  frontend:
+    runs-on: ubuntu-latest
+    if: hashFiles('frontend/package.json') != ''
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install frontend dependencies
+        working-directory: frontend
+        run: npm ci
+
+      - name: Lint frontend
+        working-directory: frontend
+        run: npm run lint --if-present
+
+      - name: Test frontend
+        working-directory: frontend
+        run: npm test --if-present
+
+      - name: Build frontend
+        working-directory: frontend
+        run: npm run build

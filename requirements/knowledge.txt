@@ -1,0 +1,5 @@
+-r base.txt
+chromadb>=1.5.9,<2
+tokenizers<1
+sentence-transformers>=3.0,<4
+networkx>=3.3,<4
