@@ -40,26 +40,39 @@ jobs:
 
   frontend:
     runs-on: ubuntu-latest
-    if: hashFiles('frontend/package.json') != ''
     steps:
       - uses: actions/checkout@v4
 
+      - name: Check for frontend
+        id: check
+        run: |
+          if [ -f frontend/package.json ]; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - uses: actions/setup-node@v4
+        if: steps.check.outputs.exists == 'true'
         with:
           node-version: "20"
 
       - name: Install frontend dependencies
+        if: steps.check.outputs.exists == 'true'
         working-directory: frontend
         run: npm ci
 
       - name: Lint frontend
+        if: steps.check.outputs.exists == 'true'
         working-directory: frontend
         run: npm run lint --if-present
 
       - name: Test frontend
+        if: steps.check.outputs.exists == 'true'
         working-directory: frontend
         run: npm test --if-present
 
       - name: Build frontend
+        if: steps.check.outputs.exists == 'true'
         working-directory: frontend
         run: npm run build
