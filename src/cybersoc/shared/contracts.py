@@ -5,11 +5,14 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
-CONTRACT_VERSION = "2.0"
+CONTRACT_VERSION = "2.1"
 
 # The only playbook ids allowed: "playbook:<id>", one Markdown file each, written by Person 2
 PLAYBOOK_IDS = ("incident_response", "phishing", "soc_playbook", "endpoint_alerts",
                 "brute_force", "lateral_movement", "exfiltration")
+
+# The only values allowed in RetrievedItem.source. docs/CONTRACTS.md says which kind uses which.
+KNOWLEDGE_SOURCES = ("mitre_attack", "cwe", "cisa_kev", "nvd", "playbook", "threat_intel", "alert_log")
 
 
 class Contract(BaseModel):
@@ -112,7 +115,7 @@ class RetrievedItem(Contract):
     title: str
     text: str  # UNTRUSTED
     score: float
-    source: str
+    source: str  # one of KNOWLEDGE_SOURCES
     flags: list[str] = Field(default_factory=list)  # set by the security guard
 
 

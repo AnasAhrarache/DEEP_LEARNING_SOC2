@@ -2,7 +2,7 @@
 
 This document explains every shared interface. Read it before you write any code.
 
-## Two rules for everyone
+## Three rules for everyone
 
 **Out of scope:** When an alert has insufficient evidence for a verdict, `out_of_scope` is set to `True`. In that case the convention is `verdict="benign"` and `severity="low"`. Every consumer — metrics, risk score, dashboard, approval gate — **must check `out_of_scope` first** and never treat that verdict as a real true/false positive.
 
@@ -12,6 +12,24 @@ This document explains every shared interface. Read it before you write any code
 PLAYBOOK_IDS = ("incident_response", "phishing", "soc_playbook", "endpoint_alerts",
                 "brute_force", "lateral_movement", "exfiltration")
 ```
+
+**Knowledge sources (since version 2.1):** `RetrievedItem.source` must be one of the seven names in `KNOWLEDGE_SOURCES`. The security guard drops an item with any other source, so a wrong name makes retrieval look empty.
+
+```python
+KNOWLEDGE_SOURCES = ("mitre_attack", "cwe", "cisa_kev", "nvd", "playbook", "threat_intel", "alert_log")
+```
+
+| Kind | Allowed source | Content |
+|---|---|---|
+| `attack` | `mitre_attack` | MITRE ATT&CK techniques, tactics, groups, software, mitigations |
+| `cwe` | `cwe` | MITRE CWE weaknesses |
+| `cve` | `nvd` or `cisa_kev` | CVE records: `nvd` for the NVD description, `cisa_kev` for the Known Exploited Vulnerabilities catalogue |
+| `playbook` | `playbook` | The seven internal playbooks |
+| `threat_intel` | `threat_intel` | Threat actor and campaign profiles |
+| `log` | `alert_log` | Events and past alerts |
+| `graph` | any of the seven | A fact read from the graph keeps the source of the data it comes from |
+
+`Alert.source` is a different field: it names the tool that raised the alert and stays free text.
 
 ## ID formats
 
@@ -82,7 +100,7 @@ def validate_action(alert, action) -> ActionCheck
 
 `validate_action` returns `ActionCheck(valid=False)` when `action.target_id` is not an entity of `alert`.
 
-**Test condition:** temporary `database_path`; source allow-list accepts sources used in `data/samples/`.
+**Test condition:** temporary `database_path`; a clean item from every source in `KNOWLEDGE_SOURCES`, with a matching kind, is kept.
 
 ### AuditSink (Person 3)
 
