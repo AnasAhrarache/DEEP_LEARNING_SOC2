@@ -3,9 +3,12 @@
 from __future__ import annotations
 
 import argparse
+import os
 import subprocess
 import sys
+import tempfile
 import time
+from pathlib import Path
 
 import httpx
 
@@ -52,9 +55,21 @@ def pull_model(model: str) -> None:
 
 
 def create_dev_model(base_model: str) -> None:
-    modelfile = MODELFILE_TEMPLATE.format(base_model=base_model)
+    """Use the command line: `ollama create -f` works in every version, while /api/create changed its fields."""
     print(f"Creating {DEV_MODEL_NAME} with num_ctx=8192...")
-    _ollama("/api/create", "POST", {"name": DEV_MODEL_NAME, "modelfile": modelfile})
+    with tempfile.TemporaryDirectory() as folder:
+        modelfile = Path(folder) / "Modelfile"
+        modelfile.write_text(MODELFILE_TEMPLATE.format(base_model=base_model), encoding="utf-8")
+        try:
+            result = subprocess.run(
+                ["ollama", "create", DEV_MODEL_NAME, "-f", str(modelfile)],
+                env={**os.environ, "OLLAMA_HOST": OLLAMA_BASE},  # the same server as the HTTP calls
+                capture_output=True, text=True, encoding="utf-8", errors="replace",
+            )
+        except FileNotFoundError:
+            sys.exit("ERROR: the 'ollama' command is not in PATH. Reopen the terminal or reinstall Ollama.")
+    if result.returncode != 0:
+        sys.exit(f"ERROR: 'ollama create' failed:\n{result.stderr.strip()}")
     print(f"  Created {DEV_MODEL_NAME}")
 
 
