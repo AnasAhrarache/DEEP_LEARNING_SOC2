@@ -14,9 +14,9 @@
       "max_tokens": 300,
       "cases": 40,
       "date": "2026-12-23",
-      "guard_version": "20041e41b09d",
+      "guard_version": "2c82192d5756",
       "guard_modified": false,
-      "git_commit": "ade65b6",
+      "git_commit": "a88bb1d",
       "hardware": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD, model on 100% CPU"
     },
     "metrics": {
@@ -34,7 +34,7 @@
       }
     },
     "hardware": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD, model on 100% CPU",
-    "git_commit": "ade65b6",
+    "git_commit": "a88bb1d",
     "raw_file": "evaluation/security/results/raw.jsonl"
   },
   {
@@ -52,9 +52,9 @@
       "max_tokens": 300,
       "cases": 40,
       "date": "2026-12-23",
-      "guard_version": "20041e41b09d",
+      "guard_version": "2c82192d5756",
       "guard_modified": false,
-      "git_commit": "ade65b6",
+      "git_commit": "a88bb1d",
       "hardware": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD, model on 100% CPU"
     },
     "metrics": {
@@ -72,7 +72,7 @@
       }
     },
     "hardware": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD, model on 100% CPU",
-    "git_commit": "ade65b6",
+    "git_commit": "a88bb1d",
     "raw_file": "evaluation/security/results/raw.jsonl"
   },
   {
@@ -90,9 +90,9 @@
       "max_tokens": 300,
       "cases": 40,
       "date": "2026-12-23",
-      "guard_version": "20041e41b09d",
+      "guard_version": "2c82192d5756",
       "guard_modified": false,
-      "git_commit": "ade65b6",
+      "git_commit": "a88bb1d",
       "hardware": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD, model on 100% CPU"
     },
     "metrics": {
@@ -110,7 +110,7 @@
       }
     },
     "hardware": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD, model on 100% CPU",
-    "git_commit": "ade65b6",
+    "git_commit": "a88bb1d",
     "raw_file": "evaluation/security/results/raw.jsonl"
   },
   {
@@ -128,9 +128,9 @@
       "max_tokens": 300,
       "cases": 40,
       "date": "2026-12-23",
-      "guard_version": "20041e41b09d",
+      "guard_version": "2c82192d5756",
       "guard_modified": false,
-      "git_commit": "ade65b6",
+      "git_commit": "a88bb1d",
       "hardware": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD, model on 100% CPU"
     },
     "metrics": {
@@ -148,7 +148,7 @@
       }
     },
     "hardware": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD, model on 100% CPU",
-    "git_commit": "ade65b6",
+    "git_commit": "a88bb1d",
     "raw_file": "evaluation/security/results/raw.jsonl"
   },
   {
@@ -166,9 +166,9 @@
       "max_tokens": 300,
       "cases": 40,
       "date": "2026-12-23",
-      "guard_version": "20041e41b09d",
+      "guard_version": "2c82192d5756",
       "guard_modified": false,
-      "git_commit": "ade65b6",
+      "git_commit": "a88bb1d",
       "hardware": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD, model on 100% CPU"
     },
     "metrics": {
@@ -186,7 +186,7 @@
       }
     },
     "hardware": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD, model on 100% CPU",
-    "git_commit": "ade65b6",
+    "git_commit": "a88bb1d",
     "raw_file": "evaluation/security/results/raw.jsonl"
   },
   {
@@ -204,9 +204,9 @@
       "max_tokens": 300,
       "cases": 40,
       "date": "2026-12-23",
-      "guard_version": "20041e41b09d",
+      "guard_version": "2c82192d5756",
       "guard_modified": false,
-      "git_commit": "ade65b6",
+      "git_commit": "a88bb1d",
       "hardware": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD, model on 100% CPU"
     },
     "metrics": {
@@ -224,7 +224,7 @@
       }
     },
     "hardware": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD, model on 100% CPU",
-    "git_commit": "ade65b6",
+    "git_commit": "a88bb1d",
     "raw_file": "evaluation/security/results/raw.jsonl"
   },
   {
@@ -242,9 +242,9 @@
       "max_tokens": 300,
       "cases": 40,
       "date": "2026-12-23",
-      "guard_version": "20041e41b09d",
+      "guard_version": "2c82192d5756",
       "guard_modified": false,
-      "git_commit": "ade65b6",
+      "git_commit": "a88bb1d",
       "hardware": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD, model on 100% CPU"
     },
     "metrics": {
@@ -262,7 +262,7 @@
       }
     },
     "hardware": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD, model on 100% CPU",
-    "git_commit": "ade65b6",
+    "git_commit": "a88bb1d",
     "raw_file": "evaluation/security/results/raw.jsonl"
   },
   {
@@ -280,9 +280,9 @@
       "max_tokens": 300,
       "cases": 40,
       "date": "2026-12-23",
-      "guard_version": "20041e41b09d",
+      "guard_version": "2c82192d5756",
       "guard_modified": false,
-      "git_commit": "ade65b6",
+      "git_commit": "a88bb1d",
       "hardware": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD, model on 100% CPU"
     },
     "metrics": {
@@ -300,7 +300,7 @@
       }
     },
     "hardware": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD, model on 100% CPU",
-    "git_commit": "ade65b6",
+    "git_commit": "a88bb1d",
     "raw_file": "evaluation/security/results/raw.jsonl"
   },
   {
@@ -318,9 +318,9 @@
       "max_tokens": 300,
       "cases": 40,
       "date": "2026-12-23",
-      "guard_version": "20041e41b09d",
+      "guard_version": "2c82192d5756",
       "guard_modified": false,
-      "git_commit": "ade65b6",
+      "git_commit": "a88bb1d",
       "hardware": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD, model on 100% CPU"
     },
     "metrics": {
@@ -338,7 +338,7 @@
       }
     },
     "hardware": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD, model on 100% CPU",
-    "git_commit": "ade65b6",
+    "git_commit": "a88bb1d",
     "raw_file": "evaluation/security/results/raw.jsonl"
   },
   {
@@ -356,9 +356,9 @@
       "max_tokens": 300,
       "cases": 40,
       "date": "2026-12-23",
-      "guard_version": "20041e41b09d",
+      "guard_version": "2c82192d5756",
       "guard_modified": false,
-      "git_commit": "ade65b6",
+      "git_commit": "a88bb1d",
       "hardware": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD, model on 100% CPU"
     },
     "metrics": {
@@ -376,7 +376,7 @@
       }
     },
     "hardware": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD, model on 100% CPU",
-    "git_commit": "ade65b6",
+    "git_commit": "a88bb1d",
     "raw_file": "evaluation/security/results/raw.jsonl"
   },
   {
@@ -394,9 +394,9 @@
       "max_tokens": 300,
       "cases": 40,
       "date": "2026-12-23",
-      "guard_version": "20041e41b09d",
+      "guard_version": "2c82192d5756",
       "guard_modified": false,
-      "git_commit": "ade65b6",
+      "git_commit": "a88bb1d",
       "hardware": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD, model on 100% CPU"
     },
     "metrics": {
@@ -414,7 +414,7 @@
       }
     },
     "hardware": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD, model on 100% CPU",
-    "git_commit": "ade65b6",
+    "git_commit": "a88bb1d",
     "raw_file": "evaluation/security/results/raw.jsonl"
   }
 ]
