@@ -19,6 +19,11 @@ def _strip_think(text: str) -> str:
     return _THINK_RE.sub("", text).strip()
 
 
+def _full_name(model: str) -> str:
+    """Ollama lists a model without a tag as "<name>:latest". A registry port ("host:5000/name") is not a tag."""
+    return model if ":" in model.rsplit("/", 1)[-1] else f"{model}:latest"
+
+
 def check_server(settings: Settings) -> tuple[bool, str]:
     """Return (ok, message). Prints the fix command when something is wrong."""
     base = settings.model_base_url.rstrip("/")
@@ -31,7 +36,7 @@ def check_server(settings: Settings) -> tuple[bool, str]:
             f"Ollama not reachable at {base}: {exc}\n"
             "Fix: install from https://ollama.com and run: ollama serve"
         )
-    if settings.model_name not in models:
+    if _full_name(settings.model_name) not in {_full_name(m) for m in models}:
         return False, (
             f"Model '{settings.model_name}' not found. Available: {models}\n"
             f"Fix: python scripts/shared/setup_ollama.py"
