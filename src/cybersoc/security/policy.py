@@ -29,14 +29,16 @@ class SecurityPolicy(BaseModel):
     """Defaults. Override any field with a JSON file named in SECURITY_POLICY_PATH."""
     model_config = ConfigDict(extra="forbid")
 
-    allowed_sources: list[str] = Field(default_factory=lambda: [
-        "mitre", "mitre_attack", "mitre_cwe", "cwe", "nvd", "cisa", "cisa_kev", "internal", "graph", "log"])
+    # The accepted sources are KNOWLEDGE_SOURCES in the shared contracts: a policy file cannot add one.
     # A kind listed here may only come from these sources, so that nobody can publish a fake playbook.
+    # Same table as in docs/CONTRACTS.md. "graph" is not listed: it may use any known source.
     kind_sources: dict[str, list[str]] = Field(default_factory=lambda: {
-        "playbook": ["internal"],
-        "attack": ["mitre", "mitre_attack"],
-        "cwe": ["mitre_cwe", "cwe", "mitre"],
-        "cve": ["nvd", "cisa", "cisa_kev"]})
+        "attack": ["mitre_attack"],
+        "cwe": ["cwe"],
+        "cve": ["nvd", "cisa_kev"],
+        "playbook": ["playbook"],
+        "threat_intel": ["threat_intel"],
+        "log": ["alert_log"]})
     integrity_manifest: str | None = None  # JSON file: item id -> list of accepted SHA-256 hashes
     allowed_actions: list[ActionType] = Field(default_factory=lambda: list(ActionType))
     protected_hosts: list[str] = Field(default_factory=lambda: ["DC-*", "VPN-GW-*", "VULN-SCAN-*"])

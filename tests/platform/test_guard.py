@@ -77,7 +77,7 @@ def test_long_text_is_cut_and_fast(guard, unit):
 
 def _item(**changes) -> RetrievedItem:
     data = {"id": "attack:T1110", "kind": "attack", "title": "Brute Force", "text": "Repeated logins.",
-            "score": 0.9, "source": "mitre"} | changes
+            "score": 0.9, "source": "mitre_attack"} | changes
     return RetrievedItem(**data)
 
 
@@ -89,8 +89,11 @@ def test_sample_knowledge_is_kept_unchanged(guard):
 
 @pytest.mark.parametrize("changes", [
     {"source": "pastebin"},
-    {"id": "playbook:phishing", "kind": "playbook", "source": "mitre"},
-    {"id": "playbook:invented", "kind": "playbook", "source": "internal"},
+    {"source": "mitre"},  # accepted before contract 2.1
+    {"id": "playbook:phishing", "kind": "playbook", "source": "mitre_attack"},
+    {"id": "threat_intel:apt29", "kind": "threat_intel", "source": "alert_log"},
+    {"id": "evt:0001-1", "kind": "log", "source": "threat_intel"},
+    {"id": "playbook:invented", "kind": "playbook", "source": "playbook"},
     {"id": "playbook:phishing"},  # id and kind disagree
 ])
 def test_items_without_valid_provenance_are_dropped(guard, changes):

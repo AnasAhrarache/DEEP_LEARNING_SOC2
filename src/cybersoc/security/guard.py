@@ -7,6 +7,7 @@ import re
 from pathlib import Path
 
 from cybersoc.shared.contracts import (
+    KNOWLEDGE_SOURCES,
     PLAYBOOK_IDS,
     ActionCheck,
     Alert,
@@ -55,10 +56,9 @@ class PolicyGuard:
         return GuardResult(allowed=True, text=clean, flags=flags)
 
     def _provenance_problem(self, item: RetrievedItem) -> str | None:
-        source = item.source.strip().lower()
-        if source not in self.policy.allowed_sources:
+        if item.source not in KNOWLEDGE_SOURCES:
             return "unknown source"
-        if item.kind in self.policy.kind_sources and source not in self.policy.kind_sources[item.kind]:
+        if item.kind in self.policy.kind_sources and item.source not in self.policy.kind_sources[item.kind]:
             return "source cannot publish this kind"
         base_id = item.id.split("#")[0]
         if item.kind in _ID_FORMATS and not _ID_FORMATS[item.kind].fullmatch(base_id):
