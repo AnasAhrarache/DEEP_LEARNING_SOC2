@@ -49,4 +49,5 @@ python scripts/shared/setup_ollama.py
 13. Use free resources only. Never print or commit a secret.
 14. Every prompt sent to a model starts with `SOC_RULES` and puts logs and documents through `wrap_untrusted`, both from `cybersoc.shared.prompt_rules`.
 15. Use the names of the seven steps in code, logs and documentation: **ingest, preprocess, embed, store, retrieve, generate, review**.
-16. Work autonomously, fix your own errors, and never weaken a test to make it pass. If only the human can unblock something, write it under "Needs human" and continue with the rest.
+16. Every `RetrievedItem.source` is one of `KNOWLEDGE_SOURCES` in `cybersoc.shared.contracts`. By kind: `attack` → `mitre_attack`; `cwe` → `cwe`; `cve` → `nvd` or `cisa_kev`; `playbook` → `playbook`; `threat_intel` → `threat_intel`; `log` → `alert_log`; `graph` → the source of the underlying data. The guard drops anything else.
+17. Work autonomously, fix your own errors, and never weaken a test to make it pass. If only the human can unblock something, write it under "Needs human" and continue with the rest.

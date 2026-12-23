@@ -44,7 +44,7 @@ _SAMPLE_ITEMS: list[RetrievedItem] = [
         title="Brute Force",
         text="Adversaries may use brute force techniques to gain access to accounts.",
         score=0.9,
-        source="mitre",
+        source="mitre_attack",
     ),
     RetrievedItem(
         id="playbook:brute_force",
@@ -52,7 +52,7 @@ _SAMPLE_ITEMS: list[RetrievedItem] = [
         title="Brute Force Response Playbook",
         text="1. Lock the account. 2. Reset credentials. 3. Review logs.",
         score=0.85,
-        source="internal",
+        source="playbook",
     ),
     RetrievedItem(
         id="attack:T1021.002",
@@ -60,7 +60,7 @@ _SAMPLE_ITEMS: list[RetrievedItem] = [
         title="SMB/Windows Admin Shares",
         text="Adversaries may use SMB to move laterally across the network.",
         score=0.8,
-        source="mitre",
+        source="mitre_attack",
     ),
 ]
 
