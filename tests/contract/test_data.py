@@ -4,6 +4,7 @@ from __future__ import annotations
 from pathlib import Path
 
 from cybersoc.shared.contracts import (
+    KNOWLEDGE_SOURCES,
     PLAYBOOK_IDS,
     Analysis,
     GroundTruth,
@@ -11,6 +12,7 @@ from cybersoc.shared.contracts import (
     Severity,
     Verdict,
 )
+from cybersoc.shared.mocks import _SAMPLE_ITEMS
 
 SAMPLES = Path(__file__).parent.parent.parent / "data" / "samples"
 
@@ -34,6 +36,21 @@ def test_all_playbook_ids_present_in_knowledge():
         assert f"playbook:{pid}" in playbook_ids_in_knowledge, (
             f"playbook:{pid} missing from knowledge.jsonl"
         )
+
+
+# Same table as in docs/CONTRACTS.md. Kind "graph" may use any source.
+SOURCES_BY_KIND = {
+    "attack": {"mitre_attack"}, "cwe": {"cwe"}, "cve": {"nvd", "cisa_kev"}, "playbook": {"playbook"},
+    "threat_intel": {"threat_intel"}, "log": {"alert_log"}, "graph": set(KNOWLEDGE_SOURCES),
+}
+
+
+def test_every_sample_item_uses_an_allowed_source():
+    items = _load_knowledge()
+    assert items
+    for item in [*items, *_SAMPLE_ITEMS]:
+        assert item.source in KNOWLEDGE_SOURCES, f"{item.id} has unknown source {item.source!r}"
+        assert item.source in SOURCES_BY_KIND[item.kind], f"{item.id}: {item.source!r} is wrong for {item.kind}"
 
 
 def test_playbook_ids_in_labels_are_valid():

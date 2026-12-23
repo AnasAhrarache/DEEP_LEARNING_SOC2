@@ -56,7 +56,7 @@ def test_analysis_confidence_bounds():
 
 def test_retrieved_item_roundtrip():
     item = RetrievedItem(id="attack:T1110", kind="attack", title="Brute Force",
-                         text="desc", score=0.9, source="mitre")
+                         text="desc", score=0.9, source="mitre_attack")
     assert RetrievedItem.model_validate_json(item.model_dump_json()) == item
 
 
