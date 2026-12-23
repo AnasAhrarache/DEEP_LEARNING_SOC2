@@ -1,0 +1,73 @@
+import { cleanup, render, screen } from '@testing-library/react'
+import { MemoryRouter } from 'react-router-dom'
+import { afterEach, describe, expect, it } from 'vitest'
+import type { Action, Investigation, User } from '../api'
+import { MockBanner } from '../App'
+import { ActionCard } from '../components/ActionCard'
+import { AnalysisView } from '../components/AnalysisView'
+
+afterEach(cleanup)
+const approver: User = { username: 'approver', role: 'approver' }
+const base = {
+  id: 'inv:0001-a', alert_id: 'alert:0001', status: 'awaiting_approval', steps: [], retrieved: [], actions: [],
+  risk: null, sources: {},
+} as unknown as Investigation
+const action = {
+  uid: 'u', alert_id: 'alert:0001', alert_title: 'T', state: 'proposed', type: 'block_ip', target_id: 'ip:192.0.2.1',
+  reason: 'r', action_hash: 'a'.repeat(64), policy_valid: true, policy_reasons: [], expired: false, changes: [
+    { object: 'firewall_rules', name: '192.0.2.1', before: null, after: 'deny' }],
+} as unknown as Action
+const show = (a: Partial<Action>, user = approver) => render(
+  <MemoryRouter><ActionCard action={{ ...action, ...a }} user={user} onChange={() => undefined} /></MemoryRouter>)
+
+describe('analysis', () => {
+  it('shows an out-of-scope analysis differently and never a verdict', () => {
+    // Even if a placeholder verdict arrived by mistake, it must not be displayed.
+    const analysis = { out_of_scope: true, summary: 'Out of scope: one event.', verdict: 'benign', severity: 'low', confidence: 0.1 }
+    const { container } = render(<AnalysisView investigation={{ ...base, analysis } as unknown as Investigation} />)
+    expect(screen.getByRole('heading').textContent).toBe('Out of scope: not enough evidence')
+    expect(container.textContent).toContain('An analyst must investigate it')
+    expect(container.textContent?.toLowerCase()).not.toContain('benign')
+    expect(container.textContent?.toLowerCase()).not.toContain('confidence')
+  })
+  it('names the kind of each source, marks invented ones and renders text as text', () => {
+    const analysis = {
+      out_of_scope: false, verdict: 'true_positive', severity: 'high', summary: '<img src=x onerror=alert(1)>', confidence: 0.9,
+      technique_ids: [], evidence_ids: [], claims: [{ text: 'c', source_ids: ['evt:1', 'playbook:phishing', 'attack:T1', 'cve:C', 'evt:9'] }],
+    }
+    const known = (kind: string) => ({ kind, title: '', known: true })
+    const sources = { 'evt:1': known('event'), 'playbook:phishing': known('playbook'), 'attack:T1': known('attack'), 'cve:C': known('cve'), 'evt:9': { kind: 'evt', title: '', known: false } }
+    const { container } = render(<AnalysisView investigation={{ ...base, analysis, sources } as unknown as Investigation} />)
+    expect(screen.getAllByRole('button').map((b) => b.textContent)).toEqual(
+      ['Event evt:1', 'Playbook playbook:phishing', 'ATT&CK technique attack:T1', 'CVE cve:C'])
+    expect(container.textContent).toContain('evt:9: not found in the evidence')
+    expect(container.querySelector('img')).toBeNull()
+  })
+})
+
+describe('action', () => {
+  it('shows exactly what will change', () => {
+    show({})
+    expect(screen.getByRole('table').textContent).toContain('Firewall rule192.0.2.1nonedeny')
+    expect((screen.getByText('Approve') as HTMLButtonElement).disabled).toBe(true) // no comment yet
+  })
+  it('gives an analyst no button', () => {
+    show({}, { username: 'a', role: 'analyst' })
+    expect(screen.queryByRole('button')).toBeNull()
+  })
+  it('explains a forbidden and an expired action', () => {
+    show({ policy_valid: false, policy_reasons: ['Protected host'] })
+    expect(screen.getByText(/Protected host/)).toBeTruthy()
+    cleanup()
+    show({ state: 'approved', expired: true, expires_at: '2020-01-01T00:00:00Z' })
+    expect(screen.getByText('Approval expired')).toBeTruthy()
+    expect(screen.queryByText('Execute in sandbox')).toBeNull()
+  })
+})
+
+it('shows the mock banner only when something is a mock', () => {
+  render(<MockBanner backends={[]} />)
+  expect(screen.queryByText('Mock data')).toBeNull()
+  render(<MockBanner backends={['engine']} />)
+  expect(screen.getByText('Mock data')).toBeTruthy()
+})
