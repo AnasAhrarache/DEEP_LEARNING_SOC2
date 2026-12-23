@@ -1,3 +1,5 @@
 -r base.txt
-# Person 3: add platform and security dependencies here
-# Example: fastapi>=0.111,<1  uvicorn>=0.30,<1
+# API
+fastapi>=0.115,<1
+uvicorn>=0.30,<1
+argon2-cffi>=23.1,<26
