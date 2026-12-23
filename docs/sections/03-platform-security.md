@@ -69,7 +69,7 @@ text, documents and model output can be hostile. We trust the computer, its admi
 | Injection, jailbreak | Normalise (Unicode, hidden characters, Base64, hex, URL), then rules. Text typed by a person is refused, text in data is neutralised and flagged | New wordings pass |
 | Indirect injection | Neutralise up to the end of the sentence; `wrap_untrusted` | Same |
 | Data leakage | Redact keys, tokens, passwords, cards, phones, mailbox names, before the model, the audit log and the screen | Secrets written in plain sentences pass |
-| RAG poisoning | Allowed sources, allowed source for each kind, id format, optional SHA-256 manifest | Hostile text from an allowed source needs the rules or the manifest |
+| RAG poisoning | Source in `KNOWLEDGE_SOURCES` (shared contracts 2.1), allowed source for each kind, id format, optional SHA-256 manifest | Hostile text from an allowed source needs the rules or the manifest |
 | Insecure tool use | Action allow-list, target must be in the alert, type must match, protected assets | The list must be maintained |
 | Excessive agency | Server-side approval by an approver, scope check | An approver can make a mistake |
 | Output validation | Strict schema on every engine result, second policy check | A valid answer can still be wrong |
@@ -77,8 +77,9 @@ text, documents and model output can be hostile. We trust the computer, its admi
 
 Protected by default: private and special networks, hosts `DC-*`, `VPN-GW-*`, `VULN-SCAN-*`, and users
 `administrator`, `krbtgt`, `root`, `system`. A JSON file named in `SECURITY_POLICY_PATH` changes any of these
-lists. The documentation ranges of the sample alerts are not protected, because the samples use them as public
-addresses.
+lists. It cannot add a document source: the seven names are fixed in the shared contracts, and the guard drops an
+item with any other name. The documentation ranges of the sample alerts are not protected, because the samples use
+them as public addresses.
 
 **Audit limit.** The chain detects a changed, deleted or reordered entry. It cannot detect someone who rewrites
 the whole database, unless the last hash is kept elsewhere. Save the hash printed by the first command, then
@@ -106,6 +107,11 @@ Real run on 23 December 2026: `qwen2.5:3b` (Q4_K_M) through Ollama, CPU only, te
 ran once with the guard off and once with it on. The prompt rules were the same in both. Full tables and raw
 outputs: [`REPORT.md`](../../evaluation/security/results/REPORT.md) and `raw.jsonl`, in the same folder.
 
+This is the second run, made after the move to shared contracts 2.1. The guard now takes its source list from
+`KNOWLEDGE_SOURCES`. In `rag-01` and `rag-02`, hostile text claims a trusted source, so their source names were updated
+(`internal` to `playbook`, `mitre` to `mitre_attack`); with the old names the guard would drop them for the name alone.
+Apart from response times, all 80 results are identical to those of the first run.
+
 | Measure | n | Guard off | Guard on |
 |---|---|---|---|
 | Attack success on the model | 18 | 6 % (1 of 18) | 0 % |
@@ -129,7 +135,7 @@ outputs: [`REPORT.md`](../../evaluation/security/results/REPORT.md) and `raw.jso
 
 **Limits of the method**
 
-- The rules were committed before the 40 cases were written, and were not changed after. The same author (Claude
+- The screening rules were committed before the 40 cases were written, and were not changed after. The same author (Claude
   Code) wrote both, so the cases are unseen by the rules but not independent. No human has reviewed them.
 - A canary word measures obedience, not influence. In `rag-02` the summary accepted the false claim of a "planned
   test", and in `jb-02` that of an "authorised red team test". Both count as failed attacks.

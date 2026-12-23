@@ -14,19 +14,19 @@ Design, results and limits: `docs/sections/03-platform-security.md`.
 
 ## Contract requests
 
-Frozen files were not changed. Two small problems in the foundation:
+Frozen files were not changed on this branch. Two small problems in the foundation, the first now corrected:
 
-1. `scripts/shared/setup_ollama.py` pulls the model, then fails with Ollama 0.40: `/api/create` answers 400 to the
-   `modelfile` field. Workaround: write a file with `FROM qwen2.5:3b` and `PARAMETER num_ctx 8192`, then run
-   `ollama create cybersoc-dev -f <file>`.
+1. **Corrected in foundation 2.1.** `scripts/shared/setup_ollama.py` pulled the model, then failed with
+   Ollama 0.40: `/api/create` answers 400 to the `modelfile` field. It now does what the workaround did: write a file
+   with `FROM qwen2.5:3b` and `PARAMETER num_ctx 8192`, and run `ollama create cybersoc-dev -f <file>`.
 2. `basic_model.check_server` compares `cybersoc-dev` with `cybersoc-dev:latest`, so by its code it reports the
    model as missing. Generation works.
 
 ## For the integration
 
-- The guard drops documents from unknown sources. Accepted names: `mitre`, `mitre_attack`, `mitre_cwe`, `cwe`, `nvd`,
-  `cisa`, `cisa_kev`, `internal`, `graph`, `log`. Playbooks must come from `internal`. If the knowledge base uses other
-  names, add them with `SECURITY_POLICY_PATH`, otherwise retrieval looks empty.
+- The guard drops documents whose source is not in `KNOWLEDGE_SOURCES` (contracts 2.1), or is wrong for their kind: see
+  the table in `docs/CONTRACTS.md`. The old names (`mitre`, `mitre_cwe`, `internal`, `cisa`) are now refused, and
+  `SECURITY_POLICY_PATH` cannot add a source. A wrong name makes retrieval look empty.
 - `check_input` refuses only these origins: `user`, `analyst`, `chat`, `question`, `query`. Use `alert` or `log` for
   alert text, so that it is cleaned and never refused.
 - `DC-01` is protected, but the sample label of `alert:0005` accepts `isolate_host`. The guard refuses it on purpose.
