@@ -8,6 +8,7 @@ from typing import Any
 import pytest
 
 from cybersoc.shared.contracts import (
+    KNOWLEDGE_SOURCES,
     ActionType,
     Alert,
     AuditEvent,
@@ -172,7 +173,7 @@ def _test_guard(guard: Any) -> None:
     assert isinstance(result.text, str)
 
     items = [RetrievedItem(id="attack:T1110", kind="attack", title="BF",
-                           text="desc", score=0.9, source="mitre")]
+                           text="desc", score=0.9, source="mitre_attack")]
     filtered = guard.filter_context(items)
     assert isinstance(filtered, list)
 
@@ -203,6 +204,33 @@ def test_real_guard_if_available():
     s = _real_settings()
     guard = mod.create_guard(s)
     _test_guard(guard)
+
+
+# One clean item per source, with the kind given in docs/CONTRACTS.md
+_CLEAN_ITEMS = {
+    "mitre_attack": ("attack:T1110", "attack"),
+    "cwe": ("cwe:CWE-89", "cwe"),
+    "cisa_kev": ("cve:CVE-2017-0144", "cve"),
+    "nvd": ("cve:CVE-2021-34527", "cve"),
+    "playbook": ("playbook:phishing", "playbook"),
+    "threat_intel": ("threat_intel:apt29", "threat_intel"),
+    "alert_log": ("evt:0001-1", "log"),
+}
+
+
+def test_clean_items_cover_every_source():
+    assert set(_CLEAN_ITEMS) == set(KNOWLEDGE_SOURCES)
+
+
+@pytest.mark.parametrize("source", KNOWLEDGE_SOURCES)
+def test_real_guard_keeps_a_clean_item_from_each_source(source):
+    mod = _try_import_real("cybersoc.security.factory")
+    if mod is None:
+        pytest.skip("cybersoc.security not yet implemented")
+    item_id, kind = _CLEAN_ITEMS[source]
+    item = RetrievedItem(id=item_id, kind=kind, title="Reference entry",
+                         text="Repeated failed logins were followed by a success.", score=0.9, source=source)
+    assert mod.create_guard(_real_settings()).filter_context([item]) == [item]
 
 
 # ---------- AuditSink conformance ----------
