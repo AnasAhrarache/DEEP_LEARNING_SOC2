@@ -14,13 +14,13 @@ Design, results and limits: `docs/sections/03-platform-security.md`.
 
 ## Contract requests
 
-Frozen files were not changed on this branch. Two small problems in the foundation, the first now corrected:
+Frozen files were not changed on this branch. Two small problems in the foundation, both now corrected:
 
 1. **Corrected in foundation 2.1.** `scripts/shared/setup_ollama.py` pulled the model, then failed with
    Ollama 0.40: `/api/create` answers 400 to the `modelfile` field. It now does what the workaround did: write a file
    with `FROM qwen2.5:3b` and `PARAMETER num_ctx 8192`, and run `ollama create cybersoc-dev -f <file>`.
-2. `basic_model.check_server` compares `cybersoc-dev` with `cybersoc-dev:latest`, so by its code it reports the
-   model as missing. Generation works.
+2. **Corrected in foundation 2.2.** `basic_model.check_server` reported `cybersoc-dev` as missing, because Ollama lists it
+   as `cybersoc-dev:latest`. Both names now count as the same model.
 
 ## For the integration
 
