@@ -1,0 +1,48 @@
+{"id": "q01", "group": "mitigations", "question": "Which mitigations does ATT&CK list for Indicator Removal?", "relevant_ids": ["attack:M1022", "attack:M1029", "attack:M1041"]}
+{"id": "q02", "group": "mitigations", "question": "Which mitigations does ATT&CK list for Distributed Component Object Model?", "relevant_ids": ["attack:M1026", "attack:M1030", "attack:M1042", "attack:M1048"]}
+{"id": "q03", "group": "mitigations", "question": "Which mitigations does ATT&CK list for Code Repositories?", "relevant_ids": ["attack:M1017", "attack:M1018", "attack:M1032", "attack:M1047"]}
+{"id": "q04", "group": "mitigations", "question": "Which mitigations does ATT&CK list for Compromise Software Supply Chain?", "relevant_ids": ["attack:M1016", "attack:M1051"]}
+{"id": "q05", "group": "mitigations", "question": "Which mitigations does ATT&CK list for Office Test?", "relevant_ids": ["attack:M1040", "attack:M1054"]}
+{"id": "q06", "group": "mitigations", "question": "Which mitigations does ATT&CK list for Taint Shared Content?", "relevant_ids": ["attack:M1022", "attack:M1038", "attack:M1049", "attack:M1050"]}
+{"id": "q07", "group": "tactic", "question": "Which tactic does the technique Proc Memory belong to?", "relevant_ids": ["attack:TA0004", "attack:TA0005"]}
+{"id": "q08", "group": "tactic", "question": "Which tactic does the technique Cloud Firewall belong to?", "relevant_ids": ["attack:TA0112"]}
+{"id": "q09", "group": "tactic", "question": "Which tactic does the technique Social Media Accounts belong to?", "relevant_ids": ["attack:TA0042"]}
+{"id": "q10", "group": "tactic", "question": "Which tactic does the technique Exfiltration Over Physical Medium belong to?", "relevant_ids": ["attack:TA0010"]}
+{"id": "q11", "group": "software", "question": "Which techniques does TRAILBLAZE use?", "relevant_ids": ["attack:T1055.012", "attack:T1057", "attack:T1070.004", "attack:T1106"]}
+{"id": "q12", "group": "software", "question": "Which techniques does Out1 use?", "relevant_ids": ["attack:T1005", "attack:T1027", "attack:T1059.003", "attack:T1071.001", "attack:T1114.001"]}
+{"id": "q13", "group": "software", "question": "Which techniques does NetTraveler use?", "relevant_ids": ["attack:T1010", "attack:T1056.001"]}
+{"id": "q14", "group": "software", "question": "Which techniques does PsExec use?", "relevant_ids": ["attack:T1021.002", "attack:T1136.002", "attack:T1543.003", "attack:T1569.002", "attack:T1570"]}
+{"id": "q15", "group": "subtechniques", "question": "What are the sub-techniques of Proxy?", "relevant_ids": ["attack:T1090.001", "attack:T1090.002", "attack:T1090.003", "attack:T1090.004"]}
+{"id": "q16", "group": "subtechniques", "question": "What are the sub-techniques of Domain or Tenant Policy Modification?", "relevant_ids": ["attack:T1484.001", "attack:T1484.002"]}
+{"id": "q17", "group": "subtechniques", "question": "What are the sub-techniques of Resource Hijacking?", "relevant_ids": ["attack:T1496.001", "attack:T1496.002", "attack:T1496.003", "attack:T1496.004"]}
+{"id": "q18", "group": "subtechniques", "question": "What are the sub-techniques of Forge Web Credentials?", "relevant_ids": ["attack:T1606.001", "attack:T1606.002"]}
+{"id": "q19", "group": "cve_weakness", "question": "Which weakness is the cause of CVE-2025-27038?", "relevant_ids": ["cwe:CWE-416"]}
+{"id": "q20", "group": "cve_weakness", "question": "Which weakness is the cause of CVE-2013-1675?", "relevant_ids": ["cwe:CWE-119"]}
+{"id": "q21", "group": "cve_weakness", "question": "Which weakness is the cause of CVE-2024-57728?", "relevant_ids": ["cwe:CWE-22"]}
+{"id": "q22", "group": "cve_weakness", "question": "Which weakness is the cause of CVE-2020-0618?", "relevant_ids": ["cwe:CWE-502"]}
+{"id": "q23", "group": "cve_weakness", "question": "Which weakness is the cause of CVE-2026-20230?", "relevant_ids": ["cwe:CWE-918"]}
+{"id": "q24", "group": "cve_weakness", "question": "Which weakness is the cause of CVE-2025-61757?", "relevant_ids": ["cwe:CWE-306"]}
+{"id": "q25", "group": "product_weakness", "question": "Which exploited vulnerabilities of Veritas Backup Exec Agent are caused by Improper Authentication?", "relevant_ids": ["cve:CVE-2021-27876", "cve:CVE-2021-27877", "cve:CVE-2021-27878"]}
+{"id": "q26", "group": "product_weakness", "question": "Which exploited vulnerabilities of Mozilla Firefox and Thunderbird are caused by Concurrent Execution using Shared Resource with Improper Synchronization ('Race Condition')?", "relevant_ids": ["cve:CVE-2020-6819", "cve:CVE-2020-6820"]}
+{"id": "q27", "group": "product_weakness", "question": "Which exploited vulnerabilities of Microsoft Internet Explorer are caused by Improper Control of Generation of Code ('Code Injection')?", "relevant_ids": ["cve:CVE-2013-1347", "cve:CVE-2013-3163"]}
+{"id": "q28", "group": "product_weakness", "question": "Which exploited vulnerabilities of Craft CMS Craft CMS are caused by Improper Control of Generation of Code ('Code Injection')?", "relevant_ids": ["cve:CVE-2024-56145", "cve:CVE-2025-23209", "cve:CVE-2025-32432"]}
+{"id": "q29", "group": "product_weakness", "question": "Which exploited vulnerabilities of Microsoft SharePoint are caused by Deserialization of Untrusted Data?", "relevant_ids": ["cve:CVE-2024-38094", "cve:CVE-2025-53770", "cve:CVE-2026-20963", "cve:CVE-2026-50522", "cve:CVE-2026-58644"]}
+{"id": "q30", "group": "product_weakness", "question": "Which exploited vulnerabilities of PHP Group PHP are caused by Improper Handling of Exceptional Conditions?", "relevant_ids": ["cve:CVE-2026-109618", "cve:CVE-2026-109619"]}
+{"id": "q31", "group": "description", "question": "How do attackers read Windows passwords from the memory of the process that handles logins?", "relevant_ids": ["attack:T1003.001"]}
+{"id": "q32", "group": "description", "question": "Trying one or two common passwords against a long list of accounts to avoid lockouts", "relevant_ids": ["attack:T1110.003"]}
+{"id": "q33", "group": "description", "question": "Encrypting the files of a victim so that systems become unavailable and a payment can be demanded", "relevant_ids": ["attack:T1486"]}
+{"id": "q34", "group": "description", "question": "Sending an email with a harmful document to a chosen person to get a first foothold", "relevant_ids": ["attack:T1566.001"]}
+{"id": "q35", "group": "description", "question": "Hiding communication with an attacker's server inside normal web browsing traffic", "relevant_ids": ["attack:T1071.001"]}
+{"id": "q36", "group": "description", "question": "Logging in with a stolen password hash instead of the clear password", "relevant_ids": ["attack:T1550.002"]}
+{"id": "q37", "group": "description", "question": "Placing a small script on a web server to keep access to it", "relevant_ids": ["attack:T1505.003"]}
+{"id": "q38", "group": "description", "question": "Uploading stolen files to an online drive instead of the usual control server", "relevant_ids": ["attack:T1567.002"]}
+{"id": "q39", "group": "description", "question": "A program builds a database query from user input without filtering it", "relevant_ids": ["cwe:CWE-89"]}
+{"id": "q40", "group": "description", "question": "A program writes data past the end of the memory reserved for it", "relevant_ids": ["cwe:CWE-787"]}
+{"id": "q41", "group": "playbook", "question": "What should we do when many failed logins are followed by a successful one?", "relevant_ids": ["playbook:brute_force"]}
+{"id": "q42", "group": "playbook", "question": "A user opened a macro document from an unknown sender. What are the response steps?", "relevant_ids": ["playbook:phishing"]}
+{"id": "q43", "group": "playbook", "question": "How can we tell an authorised vulnerability scan from a real attack?", "relevant_ids": ["playbook:soc_playbook"]}
+{"id": "q44", "group": "playbook", "question": "One account opens remote desktop sessions to several servers within minutes. What do we check?", "relevant_ids": ["playbook:lateral_movement"]}
+{"id": "q45", "group": "playbook", "question": "How do we react to a very large upload of confidential files to an unapproved site?", "relevant_ids": ["playbook:exfiltration"]}
+{"id": "q46", "group": "playbook", "question": "What do we do when an implant is found in a system process of a workstation?", "relevant_ids": ["playbook:endpoint_alerts"]}
+{"id": "q47", "group": "playbook", "question": "No specific playbook fits and several stages of an attack are visible. How do we proceed?", "relevant_ids": ["playbook:incident_response"]}
+{"id": "q48", "group": "playbook", "question": "When is it right to take no action on an alert?", "relevant_ids": ["playbook:soc_playbook"]}
