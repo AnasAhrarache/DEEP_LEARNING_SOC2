@@ -3,11 +3,12 @@ from __future__ import annotations
 
 from typing import Any
 
-from cybersoc.security.redaction import redact_value
+from cybersoc.security.redaction import Redactor
 
 
 class AuditReader:
-    def __init__(self, sink: Any) -> None:
+    def __init__(self, sink: Any, redactor: Redactor) -> None:
+        self._redactor = redactor
         self._sink = sink
         self.persistent = hasattr(sink, "entries") and hasattr(sink, "verify")
 
@@ -18,12 +19,15 @@ class AuditReader:
                                       limit=limit, before=before)
         # The mock keeps events in memory, without a chain.
         rows = [{"seq": n, "timestamp": None, "hash": None, "prev_hash": None,
-                 **redact_value(event.model_dump(mode="json"))}
+                 **self._redactor.value(event.model_dump(mode="json"))}
                 for n, event in enumerate(list(getattr(self._sink, "events", [])), 1)]
         return [r for r in reversed(rows)
                 if (not investigation_ids or r["investigation_id"] in investigation_ids)
                 and (not event_type or r["event_type"] == event_type)
                 and (not before or r["seq"] < before)][:limit]
+
+    def count(self, event_type: str) -> int:
+        return len(self.entries(investigation_ids=None, event_type=event_type, limit=1_000_000, before=None))
 
     def verify(self, expected_head: str | None = None) -> dict[str, Any]:
         if self.persistent:

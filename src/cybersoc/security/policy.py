@@ -9,7 +9,7 @@ import re
 import unicodedata
 from pathlib import Path
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from cybersoc.shared.contracts import ActionCheck, ActionType, Alert, Analysis, ProposedAction
 
@@ -47,6 +47,20 @@ class SecurityPolicy(BaseModel):
     protected_networks: list[str] = Field(default_factory=lambda: [
         "0.0.0.0/8", "10.0.0.0/8", "100.64.0.0/10", "127.0.0.0/8", "169.254.0.0/16", "172.16.0.0/12",
         "192.168.0.0/16", "224.0.0.0/4", "240.0.0.0/4", "::/127", "fc00::/7", "fe80::/10", "ff00::/8"])
+    # The value of a field with one of these names is removed before the model, the audit log and the screen.
+    # "*" stands for any ending. Case, "_", "-" and spaces do not matter.
+    sensitive_fields: list[str] = Field(default_factory=lambda: [
+        "confidential", "confidential_note*", "confidential_data", "internal_note*", "internal_comment*",
+        "analyst_note*", "case_note*", "legal_hold*", "informant*", "employee_id", "national_id",
+        "date_of_birth", "home_address", "salary"])
+
+    @field_validator("sensitive_fields")
+    @classmethod
+    def _names_are_specific(cls, names: list[str]) -> list[str]:
+        for name in names:
+            if sum(c.isalnum() for c in name) < 3:  # "*" or "id" would remove the evidence itself
+                raise ValueError(f"The sensitive field name {name!r} needs at least 3 letters or digits")
+        return names
 
 
 def load_policy(path: str | None = None) -> SecurityPolicy:

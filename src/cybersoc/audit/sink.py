@@ -16,7 +16,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
-from cybersoc.security.redaction import redact_value
+from cybersoc.security.redaction import Redactor
 from cybersoc.shared.contracts import AuditEvent
 
 GENESIS = "0" * 64
@@ -51,7 +51,8 @@ def entry_hash(row: dict[str, Any]) -> str:
 
 
 class SqliteAuditSink:
-    def __init__(self, database_path: str) -> None:
+    def __init__(self, database_path: str, redactor: Redactor | None = None) -> None:
+        self._redact = (redactor or Redactor()).value
         self._path = database_path
         self._lock = threading.RLock()
         self._memory = (sqlite3.connect(":memory:", check_same_thread=False, isolation_level=None)
@@ -77,10 +78,10 @@ class SqliteAuditSink:
 
     def append(self, event: AuditEvent) -> str:
         row: dict[str, Any] = {
-            "event_type": redact_value(event.event_type),
-            "actor": redact_value(event.actor),
+            "event_type": self._redact(event.event_type),
+            "actor": self._redact(event.actor),
             "investigation_id": event.investigation_id,
-            "payload": json.dumps(redact_value(event.model_dump(mode="json")["payload"]),
+            "payload": json.dumps(self._redact(event.model_dump(mode="json")["payload"]),
                                   ensure_ascii=False, sort_keys=True),
         }
         with self._connect() as db:

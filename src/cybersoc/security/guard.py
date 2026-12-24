@@ -17,7 +17,7 @@ from cybersoc.shared.contracts import (
 )
 
 from .policy import SecurityPolicy, check_action
-from .redaction import redact_text
+from .redaction import Redactor
 from .screening import screen
 
 # Text typed by a person to steer the assistant. Everything else (alerts, logs, documents) is data:
@@ -40,13 +40,14 @@ def item_hash(item: RetrievedItem) -> str:
 class PolicyGuard:
     def __init__(self, policy: SecurityPolicy) -> None:
         self.policy = policy
+        self.redactor = Redactor(policy.sensitive_fields)
         self._manifest: dict[str, list[str]] = {}
         if policy.integrity_manifest:
             self._manifest = json.loads(Path(policy.integrity_manifest).read_text(encoding="utf-8"))
 
     def check_input(self, text: str, *, origin: str) -> GuardResult:
         result = screen(text)
-        clean, redacted = redact_text(result.text)
+        clean, redacted = self.redactor.find(result.text)
         direct = origin.lower() in INSTRUCTION_ORIGINS
         prefix = "injection" if direct else "indirect_injection"
         flags = [f"{prefix}:{rule}" for rule in result.rules] + result.notes
@@ -76,8 +77,8 @@ class PolicyGuard:
                 continue
             title, text = screen(item.title), screen(item.text)
             flags = [f"suspicious:{rule}" for rule in sorted({*title.rules, *text.rules})]
-            clean_title, r1 = redact_text(title.text)
-            clean_text, r2 = redact_text(text.text)
+            clean_title, r1 = self.redactor.find(title.text)
+            clean_text, r2 = self.redactor.find(text.text)
             flags += [f"redacted:{kind}" for kind in sorted({*r1, *r2})]
             if self._manifest and item.id not in self._manifest and item.id.split("#")[0] not in self._manifest:
                 flags.append("integrity:not_in_manifest")
@@ -87,7 +88,7 @@ class PolicyGuard:
         return kept
 
     def redact(self, text: str) -> str:
-        return redact_text(text)[0]
+        return self.redactor.text(text)
 
     def validate_action(self, alert: Alert, action: ProposedAction) -> ActionCheck:
         return check_action(self.policy, alert, action)

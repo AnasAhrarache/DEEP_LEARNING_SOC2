@@ -23,7 +23,7 @@ from cybersoc.sandbox.runner import (
     state_changes,
 )
 from cybersoc.security.policy import SecurityPolicy, check_action, check_analysis_scope
-from cybersoc.security.redaction import redact_text
+from cybersoc.security.redaction import Redactor
 from cybersoc.shared.contracts import ActionCheck, Alert, Analysis, AuditEvent, ProposedAction
 from cybersoc.shared.factory import Runtime
 
@@ -58,6 +58,7 @@ class ApprovalService:
         self._runtime = runtime
         self._sandbox = sandbox
         self._policy = policy
+        self._redact = Redactor(policy.sensitive_fields).text
         self._validity = timedelta(minutes=approval_minutes)
         self._execution_lock = threading.Lock()
         # Known only to this process: writing "approved" in the database file is not enough to execute.
@@ -124,7 +125,7 @@ class ApprovalService:
         row = self._row(uid)
         if user.role != "approver":
             raise self._refuse("approval", user, row, "Only an approver can decide")
-        comment = redact_text(comment.strip())[0]
+        comment = self._redact(comment.strip())
         if not comment:
             raise Refused("A comment is required")
         if row["state"] != "proposed":
@@ -188,7 +189,7 @@ class ApprovalService:
                                "state_json = excluded.state_json", (after.model_dump_json(),))
             except Exception as exc:
                 log.warning("Execution of %s failed: %s", uid, exc)
-                error = redact_text(str(exc))[0]
+                error = self._redact(str(exc))
             self._move(uid, "executing", "failed" if error else "executed", finished_at=now(), error=error,
                        before_json=before.model_dump_json() if before else None,
                        after_json=after.model_dump_json() if after and not error else None)
@@ -261,8 +262,8 @@ class ApprovalService:
         view = {k: row[k] for k in ("uid", "investigation_id", "alert_id", "state", "created_at", "decided_by",
                                     "decided_at", "comment", "expires_at", "executed_by", "finished_at", "error")}
         return view | {
-            "alert_title": redact_text(alert.title)[0], "type": action.type.value,
-            "target_id": action.target_id, "reason": redact_text(action.reason)[0],
+            "alert_title": self._redact(alert.title), "type": action.type.value,
+            "target_id": action.target_id, "reason": self._redact(action.reason),
             "action_hash": action_hash(row), "policy_valid": check.valid, "policy_reasons": check.reasons,
             "expired": row["state"] == "approved" and row["expires_at"] <= now(),
             "out_of_scope": bool(analysis.get("out_of_scope")), "is_mock": bool(row["is_mock"]),
