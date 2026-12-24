@@ -1,14 +1,16 @@
 # Person 3 progress: platform and security
 
-## Status: complete, pull request open for review (23 December 2026)
+## Status: complete, pull request open for review (updated 24 December 2026)
 
 - [x] Phase 1: security guard (`cybersoc.security`)
 - [x] Phase 2: audit sink (`cybersoc.audit`)
 - [x] Phase 3: API, approval and accounts (`cybersoc.api`)
 - [x] Phase 4: Docker sandbox for simulated actions (`cybersoc.sandbox`)
-- [x] Phase 5: dashboard, seven pages
+- [x] Phase 5: dashboard, eight pages
 - [x] Phase 6: security evaluation with a real local model
 - [x] Phase 7: tests and documentation
+- [x] Phase 8 (24 December): analyst question, confidential fields, prompt-leak check, Monitoring page, separate
+  evaluation suite for questions. The original 40 cases and their results were not changed.
 
 Design, results and limits: `docs/sections/03-platform-security.md`.
 
@@ -29,6 +31,13 @@ Frozen files were not changed on this branch. Two small problems in the foundati
   `SECURITY_POLICY_PATH` cannot add a source. A wrong name makes retrieval look empty.
 - `check_input` refuses only these origins: `user`, `analyst`, `chat`, `question`, `query`. Use `alert` or `log` for
   alert text, so that it is cleaned and never refused.
+- **Question.** `config.question` arrives already checked and redacted, or `None`. The engine must still pass it through
+  `guard.check_input(..., origin="question")` and `wrap_untrusted`, because it can be called without the API.
+- **Tokens per second.** The contracts have no field for tokens in `Investigation`. For the Monitoring page, the engine should
+  set `metadata["completion_tokens"]` and `metadata["model_latency_ms"]`, each summed over its model calls. Until then
+  the page says "not available".
+- **Tool calls.** Report each one in the step that ends (`completed` or `failed`). Those of a `running` step are not counted.
+- **Confidential fields.** The engine receives `[REDACTED:confidential]` as the value of fields named in `sensitive_fields`.
 - `DC-01` is protected, but the sample label of `alert:0005` accepts `isolate_host`. The guard refuses it on purpose.
 - With `MODEL_BACKEND=basic` and the mock engine, an investigation reaches the real model and then ends as `failed`: the
   mock engine sends no JSON schema, so the model answers in plain text. A useful answer needs the real engine.
@@ -37,5 +46,5 @@ Frozen files were not changed on this branch. Two small problems in the foundati
 
 ## Needs human
 
-- Review the 40 security cases: nobody has reviewed them yet.
+- Review the 40 security cases and the 16 question cases: nobody has reviewed them yet.
 - Review and merge the pull request.
