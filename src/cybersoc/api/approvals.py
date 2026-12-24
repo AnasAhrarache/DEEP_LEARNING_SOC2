@@ -215,7 +215,8 @@ class ApprovalService:
         with self._db.connect() as db:
             db.execute("UPDATE investigations SET status = 'completed' WHERE id = ? AND "
                        "status = 'awaiting_approval' AND NOT EXISTS (SELECT 1 FROM actions WHERE "
-                       "investigation_id = ? AND state IN ('proposed', 'approved', 'executing'))",
+                       "investigation_id = ? AND state IN ('proposed', 'approved', 'executing') "
+                       "AND json_extract(action_json, '$.type') != 'no_action')",
                        (inv_id, inv_id))
 
     # ---------- simulated state and views ----------

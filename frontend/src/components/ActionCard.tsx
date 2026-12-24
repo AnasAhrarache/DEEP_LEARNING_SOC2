@@ -86,7 +86,8 @@ export function ActionCard({ action, user, onChange, showAlert = false }: {
       {action.error && <div className="note note-bad" role="alert">{action.error}</div>}
       {error && <div className="note note-bad" role="alert">{error}</div>}
 
-      {action.state === 'proposed' && (approver ? (
+      {action.state === 'proposed' && action.type === 'no_action' && <p className="muted">There is nothing to approve.</p>}
+      {action.state === 'proposed' && action.type !== 'no_action' && (approver ? (
         <form className="decision" onSubmit={(e) => e.preventDefault()}>
           <label>Comment (required)
             <input value={comment} maxLength={1000} onChange={(e) => setComment(e.target.value)} />

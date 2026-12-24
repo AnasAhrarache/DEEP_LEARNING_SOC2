@@ -8,7 +8,7 @@ const OPEN = ['proposed', 'approved', 'executing']
 export function Approvals({ user, system }: { user: User; system: System | null }) {
   const [closed, setClosed] = useState(false)
   const { data, error, loading, reload } = useLoad<Action[]>('/actions', 5000)
-  const items = data?.filter((a) => (OPEN.includes(a.state) && !a.expired) !== closed)
+  const items = data?.filter((a) => a.type !== 'no_action' && (OPEN.includes(a.state) && !a.expired) !== closed)
   return (
     <Page title="Approvals" aside={
       <label className="row tight">Show<select value={closed ? 'closed' : 'open'} onChange={(e) => setClosed(e.target.value === 'closed')}>

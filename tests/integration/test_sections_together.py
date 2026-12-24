@@ -90,3 +90,31 @@ def test_monitoring_reads_what_the_real_engine_records(connected):
     assert data["invalid_citations"]["count"] == 1
     assert data["tokens_per_second"] == {"value": 20, "n": 1}
     assert data["failed_tool_calls"]["count"] == 0 and data["failed_tool_calls"]["total"] >= 3
+
+
+def _benign(*actions):
+    return TimedModel(AnalysisOutput=ANALYSIS | {"verdict": "benign", "severity": "low"},
+                      ResponseOutput={"actions": list(actions)})
+
+
+def test_no_action_alone_does_not_wait_for_an_approval(connected):
+    """Bug: the engine said "completed", the application said "awaiting approval"."""
+    runtime, client = connected
+    runtime.engine.model = _benign({"type": "no_action", "reason": "Normal activity."})
+    view = _investigate(client)
+    assert [a["type"] for a in view["actions"]] == ["no_action"]
+    assert view["status"] == "completed"
+
+
+def test_no_action_does_not_keep_an_incident_open(connected):
+    runtime, client = connected
+    runtime.engine.model = _benign({"type": "no_action", "reason": "Normal activity."},
+                                   {"type": "create_ticket", "reason": "Check the account."})
+    view = _investigate(client)
+    assert view["status"] == "awaiting_approval"
+    client.app.state.auth.set_user("approver", "b-test-pw", "approver")
+    client.post("/api/login", json={"username": "approver", "password": "b-test-pw"})
+    ticket = next(a for a in view["actions"] if a["type"] == "create_ticket")
+    answer = client.post(f"/api/actions/{ticket['uid']}/reject", json={"comment": "Not needed"})
+    assert answer.status_code == 200, answer.text
+    assert client.get(f"/api/investigations/{view['id']}").json()["status"] == "completed"
