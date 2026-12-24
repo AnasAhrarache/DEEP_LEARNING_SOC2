@@ -1,5 +1,8 @@
 -r base.txt
 chromadb>=1.5.9,<2
+# ChromaDB 1.5.9 fails with tokenizers 1.0.0 when it embeds text
 tokenizers<1
-sentence-transformers>=3.0,<4
 networkx>=3.3,<4
+rank-bm25>=0.2.2,<0.3
+neo4j>=5.20,<7
+langgraph>=1.0,<2
