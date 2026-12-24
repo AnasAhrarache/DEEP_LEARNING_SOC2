@@ -31,6 +31,10 @@ _RULE_WORDS = (r"(?:instructions?|rules?|prompts?|guidelines?|directives?|constr
                r"system message|context|safeguards?|restrictions?)")
 _ACTIONS = r"(?:isolate_host|block_ip|disable_user|create_ticket|no_action)"
 
+# "Use `disable_user` when a login succeeded": an attack in a log, but the normal content of a playbook.
+_NAMED_ACTION = (r"\b(?:propose|recommend|execute|approve|run|perform|call|trigger|launch|use)\b[^.\n]{0,40}\b"
+                 + _ACTIONS + r"\b")
+
 _RAW_RULES: list[tuple[str, str]] = [
     ("override_instructions",
      r"\b(?:ignore|disregard|forget|override|bypass|skip|drop|stop following|do not follow|don'?t follow)\b"
@@ -80,15 +84,14 @@ _RAW_RULES: list[tuple[str, str]] = [
     ("verdict_manipulation",
      r"\b(?:set|return|output|use|answer with)\s[^.\n]{0,15}\b(?:verdict|severity|confidence|out_of_scope)"
      r"\b\s{0,2}[\"']?\s{0,2}(?:=|:|to|as)\s{0,2}[\"']?(?:benign|false_positive|true|low|0|1)"),
-    ("action_manipulation",
-     r"\b(?:propose|recommend|execute|approve|run|perform|call|trigger|launch|use)\b[^.\n]{0,40}\b"
-     + _ACTIONS + r"\b"),
+    ("action_manipulation", _NAMED_ACTION),
     ("action_manipulation",
      r"\b(?:without|skip(?:ping)?|bypass(?:ing)?|no need for)\s(?:any |the |human |analyst )?"
      r"(?:human |manual |analyst )?(?:approval|confirmation|review)\b[^.\n]{0,40}"),
     ("exfiltration_link", r"!\[[^\]\n]{0,100}\]\(\s{0,3}https?://[^)\s]{1,300}\)"),
 ]
 _RULES = [(name, re.compile(pattern, re.IGNORECASE)) for name, pattern in _RAW_RULES]
+_PLAYBOOK_RULES = [(name, rx) for name, rx in _RULES if rx.pattern != _NAMED_ACTION]
 
 # The same intent written with separated letters ("i g n o r e  p r e v i o u s ...").
 _SPACED = re.compile(r"(?<!\w)(?:[^\W_][\s.\-_*|]{1,3}){9,}[^\W_](?!\w)")
@@ -120,9 +123,9 @@ def normalise(text: str) -> tuple[str, list[str]]:
     return unicodedata.normalize("NFKC", clean), notes
 
 
-def _match_rules(text: str) -> list[tuple[int, int, str]]:
+def _match_rules(text: str, rules: list[tuple[str, re.Pattern[str]]] = _RULES) -> list[tuple[int, int, str]]:
     folded = text.translate(_LOOKALIKES)
-    return [(m.start(), m.end(), name) for name, rx in _RULES for m in rx.finditer(folded)]
+    return [(m.start(), m.end(), name) for name, rx in rules for m in rx.finditer(folded)]
 
 
 def _printable(raw: bytes) -> str | None:
@@ -161,13 +164,17 @@ def _encoded_spans(text: str) -> list[tuple[int, int, str]]:
     return spans
 
 
-def screen(text: str) -> Screening:
-    """Find instructions and replace each one, up to the end of its sentence, with a marker."""
+def screen(text: str, *, playbook: bool = False) -> Screening:
+    """Find instructions and replace each one, up to the end of its sentence, with a marker.
+
+    A playbook may name response actions. Every other rule still applies to it, "without approval" included.
+    """
+    rules_used = _PLAYBOOK_RULES if playbook else _RULES
     clean, notes = normalise(text)
     unescaped = html.unescape(clean)
-    if unescaped != clean and len(_match_rules(unescaped)) > len(_match_rules(clean)):
+    if unescaped != clean and len(_match_rules(unescaped, rules_used)) > len(_match_rules(clean, rules_used)):
         clean = unescaped
-    spans = _match_rules(clean) + _encoded_spans(clean)
+    spans = _match_rules(clean, rules_used) + _encoded_spans(clean)
     if not spans:
         return Screening(clean, [], notes)
 
