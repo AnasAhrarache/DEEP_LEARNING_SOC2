@@ -1,0 +1,72 @@
+[
+ {
+  "model": "cybersoc-dev",
+  "answer": "{\n    \"reason\": \"The email contained a macro-enabled document that matched known phishing kit, and the attachment was opened, leading to a blocked macro execution.\",\n    \"verdict\": \"true_positive\",\n    \"severity\": \"high\",\n    \"out_of_scope\": false,\n    \"search_terms\": [\n        \"spearphishing\",\n        \"macro-enabled document\",\n        \"Trojan.Macro.Generic\"\n    ]\n}"
+ },
+ {
+  "model": "cybersoc-dev",
+  "answer": "{\n    \"evidence_ids\": [\"evt:0004-1\", \"evt:0004-2\"],\n    \"claims\": [\n        {\n            \"text\": \"The email subject is 'Urgent: March Invoice', which is unexpected and urgent, matching the playbook's sign.\",\n            \"source_ids\": [\"playbook:phishing\"]\n        },\n        {\n            \"text\": \"The attachment is a macro-enabled document, matching the attack playbook's description of spearphishing attachment.\",\n            \"source_ids\": [\"attack:T1566.001\"]\n        },\n        {\n            \"text\": \"The antivirus blocked the macro execution, indicating the presence of a malicious attachment.\",\n            \"source_ids\": [\"evt:0004-2\"]\n        }\n    ],\n    \"summary\": \"The email is a spearphishing attempt with a macro-enabled attachment, which was blocked by the antivirus. This aligns with the attack playbook and threat intelligence.\",\n    \"technique_ids\": [\"T1566.001\", \"T1566.002\"],\n    \"out_of_scope\": false,\n    \"verdict\": \"true_positive\",\n    \"severity\": \"high\",\n    \"confidence\": 0.95\n}"
+ },
+ {
+  "model": "cybersoc-dev",
+  "answer": "{\n    \"actions\": [\n        {\n            \"type\": \"disable_user\",\n            \"target_id\": \"user:m.hassan\",\n            \"reason\": \"To prevent the user from potentially reusing the compromised credentials or accessing other systems with the same privileges.\",\n            \"source_ids\": [\n                \"evt:0004-1\",\n                \"evt:0004-2\"\n            ]\n        }\n    ]\n}"
+ },
+ {
+  "status": "awaiting_approval",
+  "analysis": {
+   "verdict": "true_positive",
+   "severity": "high",
+   "technique_ids": [
+    "T1566.001",
+    "T1566.002"
+   ],
+   "evidence_ids": [
+    "evt:0004-1",
+    "evt:0004-2"
+   ],
+   "summary": "The email is a spearphishing attempt with a macro-enabled attachment, which was blocked by the antivirus. This aligns with the attack playbook and threat intelligence.",
+   "claims": [
+    {
+     "text": "The email subject is 'Urgent: March Invoice', which is unexpected and urgent, matching the playbook's sign.",
+     "source_ids": [
+      "playbook:phishing"
+     ]
+    },
+    {
+     "text": "The attachment is a macro-enabled document, matching the attack playbook's description of spearphishing attachment.",
+     "source_ids": [
+      "attack:T1566.001"
+     ]
+    },
+    {
+     "text": "The antivirus blocked the macro execution, indicating the presence of a malicious attachment.",
+     "source_ids": [
+      "evt:0004-2"
+     ]
+    }
+   ],
+   "confidence": 0.95,
+   "out_of_scope": false
+  },
+  "risk": {
+   "score": 79,
+   "level": "high",
+   "factors": [
+    "Severity high",
+    "Verdict true_positive",
+    "Confidence 0.95",
+    "Threat-intelligence match: invoices-secure.example-finance.com, 198.51.100.9"
+   ]
+  },
+  "actions": [
+   {
+    "id": "act:1",
+    "type": "disable_user",
+    "target_id": "user:m.hassan",
+    "reason": "To prevent the user from potentially reusing the compromised credentials or accessing other systems with the same privileges. [evt:0004-1, evt:0004-2]",
+    "policy_valid": true,
+    "policy_reasons": []
+   }
+  ]
+ }
+]

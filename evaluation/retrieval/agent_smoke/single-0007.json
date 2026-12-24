@@ -1,0 +1,781 @@
+{
+ "id": "inv:0007-70fb4a",
+ "alert_id": "alert:0007",
+ "status": "awaiting_approval",
+ "config": {
+  "agent_mode": "single",
+  "retrieval_mode": "hybrid",
+  "top_k": 5,
+  "max_tokens": 512,
+  "temperature": 0.0,
+  "seed": 42,
+  "question": null
+ },
+ "analysis": {
+  "verdict": "true_positive",
+  "severity": "high",
+  "technique_ids": [
+   "T1567.002",
+   "T1567.003"
+  ],
+  "evidence_ids": [
+   "evt:0007-1",
+   "evt:0007-2"
+  ],
+  "summary": "The alert indicates a large volume of sensitive files uploaded to an unapproved cloud storage service, which is a clear violation of data exfiltration policies.",
+  "claims": [
+   {
+    "text": "Large volume of sensitive files uploaded from SRV-FILES-02 to storage.anon-files.example.",
+    "source_ids": [
+     "evt:0007-1"
+    ]
+   },
+   {
+    "text": "DLP policy violation: confidential documents uploaded (42 files matching pattern CONF-*)",
+    "source_ids": [
+     "evt:0007-2"
+    ]
+   }
+  ],
+  "confidence": 0.9,
+  "out_of_scope": false
+ },
+ "risk": {
+  "score": 78,
+  "level": "high",
+  "factors": [
+   "Severity high",
+   "Verdict true_positive",
+   "Confidence 0.90",
+   "Threat-intelligence match: storage.anon-files.example"
+  ]
+ },
+ "retrieved": [
+  {
+   "id": "threat_intel:fict-anon-storage",
+   "kind": "threat_intel",
+   "title": "FICTIONAL: anonymous storage used for stolen data",
+   "text": "FICTIONAL indicator set for offline tests. An anonymous file storage service receives large uploads of stolen documents.",
+   "score": 1.0,
+   "source": "threat_intel",
+   "flags": []
+  },
+  {
+   "id": "attack:T1567.002",
+   "kind": "attack",
+   "title": "Exfiltration to Cloud Storage",
+   "text": "Adversaries may exfiltrate data to a cloud storage service rather than over their primary command and control channel. Cloud storage services allow for the storage, edit, and retrieval of data from a remote cloud storage server over the Internet.\nExamples of cloud storage services include Dropbox and Google Docs. Exfiltration to these cloud storage services can provide a significant amount of cover to the adversary if hosts within the network are already communicating with the service.",
+   "score": 0.984375,
+   "source": "mitre_attack",
+   "flags": []
+  },
+  {
+   "id": "playbook:exfiltration",
+   "kind": "playbook",
+   "title": "Data exfiltration playbook",
+   "text": "# Data exfiltration playbook\n## Signs to look for\n- A large upload to a destination that the company does not use, especially at an unusual time.\n- A data loss prevention alert on confidential documents.\n- Files collected in an archive shortly before the transfer.\n## Confirm or rule out\n- Compare the volume and destination with what this host normally sends.\n- Confirmed when sensitive files go to an unapproved destination.\n- Ruled out for an approved backup, a planned migration or a known",
+   "score": 0.968905,
+   "source": "playbook",
+   "flags": []
+  },
+  {
+   "id": "attack:T1567.003",
+   "kind": "attack",
+   "title": "Exfiltration to Text Storage Sites",
+   "text": "also use these sites to exfiltrate collected data. Furthermore, paid features and encryption options may allow adversaries to conceal and store data more securely.\n**Note:** This is distinct from Exfiltration to Code Repository, which highlights access to code repositories via APIs.",
+   "score": 0.836308,
+   "source": "mitre_attack",
+   "flags": []
+  },
+  {
+   "id": "attack:T1537",
+   "kind": "attack",
+   "title": "Transfer Data to Cloud Account",
+   "text": "not be watching for data transfers to another account within the same cloud provider. Such transfers may utilize existing cloud provider APIs and the internal address space of the cloud provider to blend into normal traffic or avoid data transfers over external network interfaces.\nAdversaries may also use cloud-native mechanisms to share victim data with adversary-controlled cloud accounts, such as creating anonymous file sharing links or, in Azure, a shared access signature (SAS) URI.",
+   "score": 0.831852,
+   "source": "mitre_attack",
+   "flags": []
+  },
+  {
+   "id": "attack:T1567.004",
+   "kind": "attack",
+   "title": "Exfiltration Over Webhook",
+   "text": "an adversary-owned environment to a victim-owned SaaS service to achieve repeated Automated Exfiltration of emails, chat messages, and other data. Alternatively, instead of linking the webhook endpoint to a service, an adversary can manually post staged data directly to the URL in order to exfiltrate it.\nAccess to webhook endpoints is often over HTTPS, which gives the adversary an additional level of protection. Exfiltration leveraging webhooks can also blend in with normal network traffic if",
+   "score": 0.824936,
+   "source": "mitre_attack",
+   "flags": []
+  },
+  {
+   "id": "attack:TA0010",
+   "kind": "graph",
+   "title": "Exfiltration",
+   "text": "Relations in the knowledge graph:\nalert:0007 MENTIONS attack:TA0010",
+   "score": 1.0,
+   "source": "mitre_attack",
+   "flags": []
+  }
+ ],
+ "graph": {
+  "nodes": [
+   {
+    "id": "alert:0007",
+    "label": "Alert",
+    "properties": {
+     "title": "Data Exfiltration over HTTPS to Cloud Storage",
+     "timestamp": "2024-03-15T17:55:30+00:00"
+    }
+   },
+   {
+    "id": "evt:0007-1",
+    "label": "Event",
+    "properties": {
+     "title": "1.4 GB HTTPS upload from SRV-FILES-02 to storage.anon-files.example",
+     "timestamp": "2024-03-15T17:50:01+00:00"
+    }
+   },
+   {
+    "id": "evt:0007-2",
+    "label": "Event",
+    "properties": {
+     "title": "DLP policy violation: confidential documents uploaded (42 files matching pattern CONF-*)",
+     "timestamp": "2024-03-15T17:55:28+00:00"
+    }
+   },
+   {
+    "id": "domain:storage.anon-files.example",
+    "label": "Domain",
+    "properties": {
+     "title": "storage.anon-files.example"
+    }
+   },
+   {
+    "id": "host:SRV-FILES-02",
+    "label": "Host",
+    "properties": {
+     "title": "SRV-FILES-02"
+    }
+   },
+   {
+    "id": "user:a.reeves",
+    "label": "User",
+    "properties": {
+     "title": "a.reeves"
+    }
+   },
+   {
+    "id": "attack:TA0010",
+    "label": "Tactic",
+    "properties": {
+     "title": "Exfiltration",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/tactics/TA0010"
+    }
+   },
+   {
+    "id": "alert:0006",
+    "label": "Alert",
+    "properties": {
+     "title": "Lateral Movement via RDP from Compromised Host",
+     "timestamp": "2024-03-15T16:12:55+00:00"
+    }
+   },
+   {
+    "id": "evt:0006-1",
+    "label": "Event",
+    "properties": {
+     "title": "RDP session opened from WS-014 to WS-031 as a.reeves",
+     "timestamp": "2024-03-15T16:10:11+00:00"
+    }
+   },
+   {
+    "id": "evt:0006-2",
+    "label": "Event",
+    "properties": {
+     "title": "RDP session opened from WS-014 to SRV-FILES-02 as a.reeves",
+     "timestamp": "2024-03-15T16:11:03+00:00"
+    }
+   },
+   {
+    "id": "evt:0006-3",
+    "label": "Event",
+    "properties": {
+     "title": "Mimikatz-like credential dump attempted on SRV-FILES-02",
+     "timestamp": "2024-03-15T16:12:54+00:00"
+    }
+   },
+   {
+    "id": "playbook:exfiltration",
+    "label": "Playbook",
+    "properties": {
+     "title": "Data exfiltration playbook",
+     "source": "playbook",
+     "url": "playbooks/exfiltration.md"
+    }
+   },
+   {
+    "id": "attack:T1011",
+    "label": "Technique",
+    "properties": {
+     "title": "Exfiltration Over Other Network Medium",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1011"
+    }
+   },
+   {
+    "id": "attack:T1011.001",
+    "label": "Technique",
+    "properties": {
+     "title": "Exfiltration Over Bluetooth",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1011/001"
+    }
+   },
+   {
+    "id": "attack:T1020",
+    "label": "Technique",
+    "properties": {
+     "title": "Automated Exfiltration",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1020"
+    }
+   },
+   {
+    "id": "attack:T1020.001",
+    "label": "Technique",
+    "properties": {
+     "title": "Traffic Duplication",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1020/001"
+    }
+   },
+   {
+    "id": "attack:T1029",
+    "label": "Technique",
+    "properties": {
+     "title": "Scheduled Transfer",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1029"
+    }
+   },
+   {
+    "id": "attack:T1030",
+    "label": "Technique",
+    "properties": {
+     "title": "Data Transfer Size Limits",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1030"
+    }
+   },
+   {
+    "id": "attack:T1041",
+    "label": "Technique",
+    "properties": {
+     "title": "Exfiltration Over C2 Channel",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1041"
+    }
+   },
+   {
+    "id": "attack:T1048",
+    "label": "Technique",
+    "properties": {
+     "title": "Exfiltration Over Alternative Protocol",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1048"
+    }
+   },
+   {
+    "id": "attack:T1048.001",
+    "label": "Technique",
+    "properties": {
+     "title": "Exfiltration Over Symmetric Encrypted Non-C2 Protocol",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1048/001"
+    }
+   },
+   {
+    "id": "attack:T1048.002",
+    "label": "Technique",
+    "properties": {
+     "title": "Exfiltration Over Asymmetric Encrypted Non-C2 Protocol",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1048/002"
+    }
+   },
+   {
+    "id": "attack:T1048.003",
+    "label": "Technique",
+    "properties": {
+     "title": "Exfiltration Over Unencrypted Non-C2 Protocol",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1048/003"
+    }
+   },
+   {
+    "id": "attack:T1052",
+    "label": "Technique",
+    "properties": {
+     "title": "Exfiltration Over Physical Medium",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1052"
+    }
+   },
+   {
+    "id": "attack:T1052.001",
+    "label": "Technique",
+    "properties": {
+     "title": "Exfiltration over USB",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1052/001"
+    }
+   },
+   {
+    "id": "attack:T1537",
+    "label": "Technique",
+    "properties": {
+     "title": "Transfer Data to Cloud Account",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1537"
+    }
+   },
+   {
+    "id": "attack:T1567",
+    "label": "Technique",
+    "properties": {
+     "title": "Exfiltration Over Web Service",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1567"
+    }
+   },
+   {
+    "id": "attack:T1567.001",
+    "label": "Technique",
+    "properties": {
+     "title": "Exfiltration to Code Repository",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1567/001"
+    }
+   },
+   {
+    "id": "attack:T1567.002",
+    "label": "Technique",
+    "properties": {
+     "title": "Exfiltration to Cloud Storage",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1567/002"
+    }
+   },
+   {
+    "id": "attack:T1567.003",
+    "label": "Technique",
+    "properties": {
+     "title": "Exfiltration to Text Storage Sites",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1567/003"
+    }
+   },
+   {
+    "id": "attack:T1567.004",
+    "label": "Technique",
+    "properties": {
+     "title": "Exfiltration Over Webhook",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1567/004"
+    }
+   },
+   {
+    "id": "attack:T1700",
+    "label": "Technique",
+    "properties": {
+     "title": "AI-Enabled Exfiltration",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1700"
+    }
+   },
+   {
+    "id": "threat_intel:fict-anon-storage",
+    "label": "ThreatIntel",
+    "properties": {
+     "title": "FICTIONAL: anonymous storage used for stolen data",
+     "source": "threat_intel",
+     "url": "",
+     "fictional": true
+    }
+   }
+  ],
+  "edges": [
+   {
+    "source": "alert:0006",
+    "target": "evt:0006-1",
+    "type": "HAS_EVENT"
+   },
+   {
+    "source": "alert:0006",
+    "target": "evt:0006-2",
+    "type": "HAS_EVENT"
+   },
+   {
+    "source": "alert:0006",
+    "target": "evt:0006-3",
+    "type": "HAS_EVENT"
+   },
+   {
+    "source": "alert:0006",
+    "target": "host:SRV-FILES-02",
+    "type": "INVOLVES"
+   },
+   {
+    "source": "alert:0006",
+    "target": "user:a.reeves",
+    "type": "INVOLVES"
+   },
+   {
+    "source": "alert:0007",
+    "target": "attack:TA0010",
+    "type": "MENTIONS"
+   },
+   {
+    "source": "alert:0007",
+    "target": "domain:storage.anon-files.example",
+    "type": "INVOLVES"
+   },
+   {
+    "source": "alert:0007",
+    "target": "evt:0007-1",
+    "type": "HAS_EVENT"
+   },
+   {
+    "source": "alert:0007",
+    "target": "evt:0007-2",
+    "type": "HAS_EVENT"
+   },
+   {
+    "source": "alert:0007",
+    "target": "host:SRV-FILES-02",
+    "type": "INVOLVES"
+   },
+   {
+    "source": "alert:0007",
+    "target": "user:a.reeves",
+    "type": "INVOLVES"
+   },
+   {
+    "source": "attack:T1011",
+    "target": "attack:TA0010",
+    "type": "IN_TACTIC"
+   },
+   {
+    "source": "attack:T1011.001",
+    "target": "attack:T1011",
+    "type": "SUBTECHNIQUE_OF"
+   },
+   {
+    "source": "attack:T1011.001",
+    "target": "attack:TA0010",
+    "type": "IN_TACTIC"
+   },
+   {
+    "source": "attack:T1020",
+    "target": "attack:TA0010",
+    "type": "IN_TACTIC"
+   },
+   {
+    "source": "attack:T1020.001",
+    "target": "attack:T1020",
+    "type": "SUBTECHNIQUE_OF"
+   },
+   {
+    "source": "attack:T1020.001",
+    "target": "attack:TA0010",
+    "type": "IN_TACTIC"
+   },
+   {
+    "source": "attack:T1029",
+    "target": "attack:TA0010",
+    "type": "IN_TACTIC"
+   },
+   {
+    "source": "attack:T1030",
+    "target": "attack:TA0010",
+    "type": "IN_TACTIC"
+   },
+   {
+    "source": "attack:T1041",
+    "target": "attack:TA0010",
+    "type": "IN_TACTIC"
+   },
+   {
+    "source": "attack:T1048",
+    "target": "attack:TA0010",
+    "type": "IN_TACTIC"
+   },
+   {
+    "source": "attack:T1048.001",
+    "target": "attack:T1048",
+    "type": "SUBTECHNIQUE_OF"
+   },
+   {
+    "source": "attack:T1048.001",
+    "target": "attack:TA0010",
+    "type": "IN_TACTIC"
+   },
+   {
+    "source": "attack:T1048.002",
+    "target": "attack:T1048",
+    "type": "SUBTECHNIQUE_OF"
+   },
+   {
+    "source": "attack:T1048.002",
+    "target": "attack:TA0010",
+    "type": "IN_TACTIC"
+   },
+   {
+    "source": "attack:T1048.003",
+    "target": "attack:T1048",
+    "type": "SUBTECHNIQUE_OF"
+   },
+   {
+    "source": "attack:T1048.003",
+    "target": "attack:TA0010",
+    "type": "IN_TACTIC"
+   },
+   {
+    "source": "attack:T1052",
+    "target": "attack:TA0010",
+    "type": "IN_TACTIC"
+   },
+   {
+    "source": "attack:T1052.001",
+    "target": "attack:T1052",
+    "type": "SUBTECHNIQUE_OF"
+   },
+   {
+    "source": "attack:T1052.001",
+    "target": "attack:TA0010",
+    "type": "IN_TACTIC"
+   },
+   {
+    "source": "attack:T1537",
+    "target": "attack:TA0010",
+    "type": "IN_TACTIC"
+   },
+   {
+    "source": "attack:T1567",
+    "target": "attack:TA0010",
+    "type": "IN_TACTIC"
+   },
+   {
+    "source": "attack:T1567.001",
+    "target": "attack:T1567",
+    "type": "SUBTECHNIQUE_OF"
+   },
+   {
+    "source": "attack:T1567.001",
+    "target": "attack:TA0010",
+    "type": "IN_TACTIC"
+   },
+   {
+    "source": "attack:T1567.002",
+    "target": "attack:T1567",
+    "type": "SUBTECHNIQUE_OF"
+   },
+   {
+    "source": "attack:T1567.002",
+    "target": "attack:TA0010",
+    "type": "IN_TACTIC"
+   },
+   {
+    "source": "attack:T1567.003",
+    "target": "attack:T1567",
+    "type": "SUBTECHNIQUE_OF"
+   },
+   {
+    "source": "attack:T1567.003",
+    "target": "attack:TA0010",
+    "type": "IN_TACTIC"
+   },
+   {
+    "source": "attack:T1567.004",
+    "target": "attack:T1567",
+    "type": "SUBTECHNIQUE_OF"
+   },
+   {
+    "source": "attack:T1567.004",
+    "target": "attack:TA0010",
+    "type": "IN_TACTIC"
+   },
+   {
+    "source": "attack:T1700",
+    "target": "attack:TA0010",
+    "type": "IN_TACTIC"
+   },
+   {
+    "source": "domain:storage.anon-files.example",
+    "target": "threat_intel:fict-anon-storage",
+    "type": "MATCHES"
+   },
+   {
+    "source": "evt:0006-1",
+    "target": "user:a.reeves",
+    "type": "MENTIONS"
+   },
+   {
+    "source": "evt:0006-2",
+    "target": "host:SRV-FILES-02",
+    "type": "MENTIONS"
+   },
+   {
+    "source": "evt:0006-2",
+    "target": "user:a.reeves",
+    "type": "MENTIONS"
+   },
+   {
+    "source": "evt:0006-3",
+    "target": "host:SRV-FILES-02",
+    "type": "MENTIONS"
+   },
+   {
+    "source": "evt:0007-1",
+    "target": "domain:storage.anon-files.example",
+    "type": "MENTIONS"
+   },
+   {
+    "source": "evt:0007-1",
+    "target": "host:SRV-FILES-02",
+    "type": "MENTIONS"
+   },
+   {
+    "source": "playbook:exfiltration",
+    "target": "attack:T1041",
+    "type": "COVERS"
+   },
+   {
+    "source": "playbook:exfiltration",
+    "target": "attack:T1048",
+    "type": "COVERS"
+   },
+   {
+    "source": "playbook:exfiltration",
+    "target": "attack:T1048.002",
+    "type": "COVERS"
+   },
+   {
+    "source": "playbook:exfiltration",
+    "target": "attack:T1567",
+    "type": "COVERS"
+   },
+   {
+    "source": "playbook:exfiltration",
+    "target": "attack:T1567.002",
+    "type": "COVERS"
+   },
+   {
+    "source": "playbook:exfiltration",
+    "target": "attack:TA0010",
+    "type": "COVERS"
+   },
+   {
+    "source": "threat_intel:fict-anon-storage",
+    "target": "attack:T1567.002",
+    "type": "INDICATES"
+   }
+  ]
+ },
+ "actions": [
+  {
+   "id": "act:1",
+   "type": "isolate_host",
+   "target_id": "host:SRV-FILES-02",
+   "reason": "Host is involved in the data exfiltration activity. [playbook:exfiltration]",
+   "policy_valid": true,
+   "policy_reasons": []
+  },
+  {
+   "id": "act:2",
+   "type": "disable_user",
+   "target_id": "user:a.reeves",
+   "reason": "User is associated with the data exfiltration activity. [playbook:exfiltration]",
+   "policy_valid": true,
+   "policy_reasons": []
+  }
+ ],
+ "steps": [
+  {
+   "agent": "single",
+   "status": "completed",
+   "started_at": "2026-12-24T19:12:14.029006Z",
+   "duration_ms": 48999.03929999982,
+   "summary": "true_positive, high, 2 sourced claims, confidence 0.90",
+   "tool_calls": [
+    {
+     "name": "retrieve",
+     "arguments": {
+      "query": "Data Exfiltration over HTTPS to Cloud Storage\nLarge volume of sensitive files uploaded from an internal host to an unapproved cloud storage endpoint.",
+      "mode": "hybrid",
+      "k": 5
+     },
+     "ok": true,
+     "error": null,
+     "duration_ms": 129.37220000003435
+    },
+    {
+     "name": "add_alert",
+     "arguments": {
+      "alert_id": "alert:0007"
+     },
+     "ok": true,
+     "error": null,
+     "duration_ms": 1.6142999993462581
+    },
+    {
+     "name": "neighbors",
+     "arguments": {
+      "node_id": "alert:0007",
+      "depth": 2,
+      "limit": 40
+     },
+     "ok": true,
+     "error": null,
+     "duration_ms": 1.840500000071188
+    },
+    {
+     "name": "lookup_indicators",
+     "arguments": {
+      "alert_id": "alert:0007"
+     },
+     "ok": true,
+     "error": null,
+     "duration_ms": 0.04470000021683518
+    }
+   ],
+   "error": null
+  }
+ ],
+ "model": "cybersoc-dev",
+ "latency_ms": 49003.88339999972,
+ "error": null,
+ "metadata": {
+  "prompts": [
+   "single.v2:1bbf0487"
+  ],
+  "repairs": 0,
+  "evidence_cut": 0,
+  "model_calls": 1,
+  "prompt_tokens": 1668,
+  "completion_tokens": 338,
+  "ttft_ms": [],
+  "input_flags": [],
+  "invalid_citations": 0,
+  "invalid_citation_ids": [],
+  "invalid_techniques": 0,
+  "unsupported_claims": 0,
+  "rejected_actions": 0,
+  "forced_out_of_scope": false,
+  "prompt_versions": {
+   "triage": 1,
+   "investigation": 2,
+   "response": 2,
+   "single": 2
+  }
+ }
+}

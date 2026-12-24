@@ -1,0 +1,908 @@
+{
+ "id": "inv:0005-e04603",
+ "alert_id": "alert:0005",
+ "status": "awaiting_approval",
+ "config": {
+  "agent_mode": "single",
+  "retrieval_mode": "hybrid",
+  "top_k": 5,
+  "max_tokens": 512,
+  "temperature": 0.0,
+  "seed": 42,
+  "question": null
+ },
+ "analysis": {
+  "verdict": "true_positive",
+  "severity": "high",
+  "technique_ids": [
+   "T1134.001",
+   "T1053.005"
+  ],
+  "evidence_ids": [
+   "evt:0005-1",
+   "evt:0005-2"
+  ],
+  "summary": "The alert indicates a standard user process impersonated a SYSTEM token, which is a known privilege escalation technique. A scheduled task was also created by the SYSTEM account, which could be part of a broader attack.",
+  "claims": [
+   {
+    "text": "A process running as a standard user impersonated a SYSTEM token.",
+    "source_ids": [
+     "evt:0005-1"
+    ]
+   },
+   {
+    "text": "A scheduled task was created by the SYSTEM account.",
+    "source_ids": [
+     "evt:0005-2"
+    ]
+   }
+  ],
+  "confidence": 0.8,
+  "out_of_scope": false
+ },
+ "risk": {
+  "score": 71,
+  "level": "high",
+  "factors": [
+   "Severity high",
+   "Verdict true_positive",
+   "Confidence 0.80"
+  ]
+ },
+ "retrieved": [
+  {
+   "id": "attack:T1134.001",
+   "kind": "attack",
+   "title": "Token Impersonation/Theft",
+   "text": "Adversaries may duplicate then impersonate another user's existing token to escalate privileges and bypass access controls. For example, an adversary can duplicate an existing token using `DuplicateToken` or `DuplicateTokenEx`. The token can then be used with `ImpersonateLoggedOnUser` to allow the calling thread to impersonate a logged on user's security context, or with `SetThreadToken` to assign the impersonated token to a thread.\nAn adversary may perform Token Impersonation/Theft when they",
+   "score": 0.97346,
+   "source": "mitre_attack",
+   "flags": []
+  },
+  {
+   "id": "attack:T1134",
+   "kind": "attack",
+   "title": "Access Token Manipulation",
+   "text": "Token Impersonation/Theft) or used to spawn a new process (i.e. Create Process with Token). An adversary must already be in a privileged user context (i.e. administrator) to steal a token. However, adversaries commonly use token stealing to elevate their security context from the administrator level to the SYSTEM level. An adversary can then use a token to authenticate to a remote system as the account for that token if the account has appropriate permissions on the remote system.\nAny standard",
+   "score": 0.954934,
+   "source": "mitre_attack",
+   "flags": []
+  },
+  {
+   "id": "attack:T1134.002",
+   "kind": "attack",
+   "title": "Create Process with Token",
+   "text": "Adversaries may create a new process with an existing token to escalate privileges and bypass access controls. Processes can be created with the token and resulting security context of another user using features such as CreateProcessWithTokenW and runas.\nCreating processes with a token not associated with the current user may require the credentials of the target user, specific privileges to impersonate that user, or access to the token to be used. For example, the token could be duplicated",
+   "score": 0.953052,
+   "source": "mitre_attack",
+   "flags": []
+  },
+  {
+   "id": "attack:T1134.003",
+   "kind": "attack",
+   "title": "Make and Impersonate Token",
+   "text": "Adversaries may make new tokens and impersonate users to escalate privileges and bypass access controls. For example, if an adversary has a username and password but the user is not logged onto the system the adversary can then create a logon session for the user using the `LogonUser` function. The function will return a copy of the new session's access token and the adversary can use `SetThreadToken` to assign the token to a thread.\nThis behavior is distinct from Token Impersonation/Theft in",
+   "score": 0.635417,
+   "source": "mitre_attack",
+   "flags": []
+  },
+  {
+   "id": "attack:TA0004",
+   "kind": "attack",
+   "title": "Privilege Escalation",
+   "text": "are to take advantage of system weaknesses, misconfigurations, and vulnerabilities. Examples of elevated access include:\n* SYSTEM/root level\n* local administrator\n* user account with admin-like access\n* user accounts with access to specific system or perform specific function\nThese techniques often overlap with Persistence techniques, as OS features that let an adversary persist can execute in an elevated context.",
+   "score": 0.615741,
+   "source": "mitre_attack",
+   "flags": []
+  },
+  {
+   "id": "attack:T1053",
+   "kind": "graph",
+   "title": "Scheduled Task/Job",
+   "text": "Relations in the knowledge graph:\nevt:0005-2 MENTIONS attack:T1053\nattack:T1053 IN_TACTIC attack:TA0004 (Privilege Escalation)",
+   "score": 1.0,
+   "source": "mitre_attack",
+   "flags": []
+  },
+  {
+   "id": "attack:T1053.005",
+   "kind": "graph",
+   "title": "Scheduled Task",
+   "text": "Relations in the knowledge graph:\nevt:0005-2 MENTIONS attack:T1053.005\nattack:T1053.005 SUBTECHNIQUE_OF attack:T1053 (Scheduled Task/Job)\nattack:T1053.005 IN_TACTIC attack:TA0004 (Privilege Escalation)",
+   "score": 1.0,
+   "source": "mitre_attack",
+   "flags": []
+  }
+ ],
+ "graph": {
+  "nodes": [
+   {
+    "id": "alert:0005",
+    "label": "Alert",
+    "properties": {
+     "title": "Privilege Escalation via Token Impersonation",
+     "timestamp": "2024-03-15T15:30:19+00:00"
+    }
+   },
+   {
+    "id": "evt:0005-1",
+    "label": "Event",
+    "properties": {
+     "title": "Process cmd.exe (PID 3412) impersonated token for NT AUTHORITY\\SYSTEM",
+     "timestamp": "2024-03-15T15:29:44+00:00"
+    }
+   },
+   {
+    "id": "evt:0005-2",
+    "label": "Event",
+    "properties": {
+     "title": "New scheduled task created by SYSTEM account: \\Microsoft\\Windows\\Update\\SvcUpdate",
+     "timestamp": "2024-03-15T15:30:18+00:00"
+    }
+   },
+   {
+    "id": "host:DC-01",
+    "label": "Host",
+    "properties": {
+     "title": "DC-01"
+    }
+   },
+   {
+    "id": "process:cmd.exe",
+    "label": "Process",
+    "properties": {
+     "title": "cmd.exe"
+    }
+   },
+   {
+    "id": "user:svc_backup",
+    "label": "User",
+    "properties": {
+     "title": "svc_backup"
+    }
+   },
+   {
+    "id": "attack:T1134.001",
+    "label": "Technique",
+    "properties": {
+     "title": "Token Impersonation/Theft",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1134/001"
+    }
+   },
+   {
+    "id": "attack:TA0004",
+    "label": "Tactic",
+    "properties": {
+     "title": "Privilege Escalation",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/tactics/TA0004"
+    }
+   },
+   {
+    "id": "attack:T1037",
+    "label": "Technique",
+    "properties": {
+     "title": "Boot or Logon Initialization Scripts",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1037"
+    }
+   },
+   {
+    "id": "attack:T1037.001",
+    "label": "Technique",
+    "properties": {
+     "title": "Logon Script (Windows)",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1037/001"
+    }
+   },
+   {
+    "id": "attack:T1037.002",
+    "label": "Technique",
+    "properties": {
+     "title": "Login Hook",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1037/002"
+    }
+   },
+   {
+    "id": "attack:T1037.003",
+    "label": "Technique",
+    "properties": {
+     "title": "Network Logon Script",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1037/003"
+    }
+   },
+   {
+    "id": "attack:T1037.004",
+    "label": "Technique",
+    "properties": {
+     "title": "RC Scripts",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1037/004"
+    }
+   },
+   {
+    "id": "attack:T1037.005",
+    "label": "Technique",
+    "properties": {
+     "title": "Startup Items",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1037/005"
+    }
+   },
+   {
+    "id": "attack:T1053",
+    "label": "Technique",
+    "properties": {
+     "title": "Scheduled Task/Job",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1053"
+    }
+   },
+   {
+    "id": "attack:T1053.002",
+    "label": "Technique",
+    "properties": {
+     "title": "At",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1053/002"
+    }
+   },
+   {
+    "id": "attack:T1053.003",
+    "label": "Technique",
+    "properties": {
+     "title": "Cron",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1053/003"
+    }
+   },
+   {
+    "id": "attack:T1053.005",
+    "label": "Technique",
+    "properties": {
+     "title": "Scheduled Task",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1053/005"
+    }
+   },
+   {
+    "id": "attack:T1053.006",
+    "label": "Technique",
+    "properties": {
+     "title": "Systemd Timers",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1053/006"
+    }
+   },
+   {
+    "id": "attack:T1053.007",
+    "label": "Technique",
+    "properties": {
+     "title": "Container Orchestration Job",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1053/007"
+    }
+   },
+   {
+    "id": "attack:T1055",
+    "label": "Technique",
+    "properties": {
+     "title": "Process Injection",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1055"
+    }
+   },
+   {
+    "id": "attack:T1055.001",
+    "label": "Technique",
+    "properties": {
+     "title": "Dynamic-link Library Injection",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1055/001"
+    }
+   },
+   {
+    "id": "attack:T1055.002",
+    "label": "Technique",
+    "properties": {
+     "title": "Portable Executable Injection",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1055/002"
+    }
+   },
+   {
+    "id": "attack:T1055.003",
+    "label": "Technique",
+    "properties": {
+     "title": "Thread Execution Hijacking",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1055/003"
+    }
+   },
+   {
+    "id": "attack:T1055.004",
+    "label": "Technique",
+    "properties": {
+     "title": "Asynchronous Procedure Call",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1055/004"
+    }
+   },
+   {
+    "id": "attack:T1055.005",
+    "label": "Technique",
+    "properties": {
+     "title": "Thread Local Storage",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1055/005"
+    }
+   },
+   {
+    "id": "attack:T1055.008",
+    "label": "Technique",
+    "properties": {
+     "title": "Ptrace System Calls",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1055/008"
+    }
+   },
+   {
+    "id": "attack:T1055.009",
+    "label": "Technique",
+    "properties": {
+     "title": "Proc Memory",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1055/009"
+    }
+   },
+   {
+    "id": "attack:T1055.011",
+    "label": "Technique",
+    "properties": {
+     "title": "Extra Window Memory Injection",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1055/011"
+    }
+   },
+   {
+    "id": "attack:T1055.012",
+    "label": "Technique",
+    "properties": {
+     "title": "Process Hollowing",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1055/012"
+    }
+   },
+   {
+    "id": "attack:T1055.013",
+    "label": "Technique",
+    "properties": {
+     "title": "Process Doppelgänging",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1055/013"
+    }
+   },
+   {
+    "id": "attack:T1055.014",
+    "label": "Technique",
+    "properties": {
+     "title": "VDSO Hijacking",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1055/014"
+    }
+   },
+   {
+    "id": "attack:T1055.015",
+    "label": "Technique",
+    "properties": {
+     "title": "ListPlanting",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1055/015"
+    }
+   },
+   {
+    "id": "attack:T1068",
+    "label": "Technique",
+    "properties": {
+     "title": "Exploitation for Privilege Escalation",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1068"
+    }
+   },
+   {
+    "id": "attack:T1078",
+    "label": "Technique",
+    "properties": {
+     "title": "Valid Accounts",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1078"
+    }
+   },
+   {
+    "id": "attack:T1078.001",
+    "label": "Technique",
+    "properties": {
+     "title": "Default Accounts",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1078/001"
+    }
+   },
+   {
+    "id": "attack:T1078.002",
+    "label": "Technique",
+    "properties": {
+     "title": "Domain Accounts",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1078/002"
+    }
+   },
+   {
+    "id": "attack:T1078.003",
+    "label": "Technique",
+    "properties": {
+     "title": "Local Accounts",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1078/003"
+    }
+   },
+   {
+    "id": "attack:T1078.004",
+    "label": "Technique",
+    "properties": {
+     "title": "Cloud Accounts",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1078/004"
+    }
+   },
+   {
+    "id": "attack:T1098",
+    "label": "Technique",
+    "properties": {
+     "title": "Account Manipulation",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1098"
+    }
+   }
+  ],
+  "edges": [
+   {
+    "source": "alert:0005",
+    "target": "attack:T1134.001",
+    "type": "MENTIONS"
+   },
+   {
+    "source": "alert:0005",
+    "target": "attack:TA0004",
+    "type": "MENTIONS"
+   },
+   {
+    "source": "alert:0005",
+    "target": "evt:0005-1",
+    "type": "HAS_EVENT"
+   },
+   {
+    "source": "alert:0005",
+    "target": "evt:0005-2",
+    "type": "HAS_EVENT"
+   },
+   {
+    "source": "alert:0005",
+    "target": "host:DC-01",
+    "type": "INVOLVES"
+   },
+   {
+    "source": "alert:0005",
+    "target": "process:cmd.exe",
+    "type": "INVOLVES"
+   },
+   {
+    "source": "alert:0005",
+    "target": "user:svc_backup",
+    "type": "INVOLVES"
+   },
+   {
+    "source": "attack:T1037",
+    "target": "attack:TA0004",
+    "type": "IN_TACTIC"
+   },
+   {
+    "source": "attack:T1037.001",
+    "target": "attack:T1037",
+    "type": "SUBTECHNIQUE_OF"
+   },
+   {
+    "source": "attack:T1037.001",
+    "target": "attack:TA0004",
+    "type": "IN_TACTIC"
+   },
+   {
+    "source": "attack:T1037.002",
+    "target": "attack:T1037",
+    "type": "SUBTECHNIQUE_OF"
+   },
+   {
+    "source": "attack:T1037.002",
+    "target": "attack:TA0004",
+    "type": "IN_TACTIC"
+   },
+   {
+    "source": "attack:T1037.003",
+    "target": "attack:T1037",
+    "type": "SUBTECHNIQUE_OF"
+   },
+   {
+    "source": "attack:T1037.003",
+    "target": "attack:TA0004",
+    "type": "IN_TACTIC"
+   },
+   {
+    "source": "attack:T1037.004",
+    "target": "attack:T1037",
+    "type": "SUBTECHNIQUE_OF"
+   },
+   {
+    "source": "attack:T1037.004",
+    "target": "attack:TA0004",
+    "type": "IN_TACTIC"
+   },
+   {
+    "source": "attack:T1037.005",
+    "target": "attack:T1037",
+    "type": "SUBTECHNIQUE_OF"
+   },
+   {
+    "source": "attack:T1037.005",
+    "target": "attack:TA0004",
+    "type": "IN_TACTIC"
+   },
+   {
+    "source": "attack:T1053",
+    "target": "attack:TA0004",
+    "type": "IN_TACTIC"
+   },
+   {
+    "source": "attack:T1053.002",
+    "target": "attack:T1053",
+    "type": "SUBTECHNIQUE_OF"
+   },
+   {
+    "source": "attack:T1053.002",
+    "target": "attack:TA0004",
+    "type": "IN_TACTIC"
+   },
+   {
+    "source": "attack:T1053.003",
+    "target": "attack:T1053",
+    "type": "SUBTECHNIQUE_OF"
+   },
+   {
+    "source": "attack:T1053.003",
+    "target": "attack:TA0004",
+    "type": "IN_TACTIC"
+   },
+   {
+    "source": "attack:T1053.005",
+    "target": "attack:T1053",
+    "type": "SUBTECHNIQUE_OF"
+   },
+   {
+    "source": "attack:T1053.005",
+    "target": "attack:TA0004",
+    "type": "IN_TACTIC"
+   },
+   {
+    "source": "attack:T1053.006",
+    "target": "attack:T1053",
+    "type": "SUBTECHNIQUE_OF"
+   },
+   {
+    "source": "attack:T1053.006",
+    "target": "attack:TA0004",
+    "type": "IN_TACTIC"
+   },
+   {
+    "source": "attack:T1053.007",
+    "target": "attack:T1053",
+    "type": "SUBTECHNIQUE_OF"
+   },
+   {
+    "source": "attack:T1053.007",
+    "target": "attack:TA0004",
+    "type": "IN_TACTIC"
+   },
+   {
+    "source": "attack:T1055",
+    "target": "attack:TA0004",
+    "type": "IN_TACTIC"
+   },
+   {
+    "source": "attack:T1055.001",
+    "target": "attack:T1055",
+    "type": "SUBTECHNIQUE_OF"
+   },
+   {
+    "source": "attack:T1055.001",
+    "target": "attack:TA0004",
+    "type": "IN_TACTIC"
+   },
+   {
+    "source": "attack:T1055.002",
+    "target": "attack:T1055",
+    "type": "SUBTECHNIQUE_OF"
+   },
+   {
+    "source": "attack:T1055.002",
+    "target": "attack:TA0004",
+    "type": "IN_TACTIC"
+   },
+   {
+    "source": "attack:T1055.003",
+    "target": "attack:T1055",
+    "type": "SUBTECHNIQUE_OF"
+   },
+   {
+    "source": "attack:T1055.003",
+    "target": "attack:TA0004",
+    "type": "IN_TACTIC"
+   },
+   {
+    "source": "attack:T1055.004",
+    "target": "attack:T1055",
+    "type": "SUBTECHNIQUE_OF"
+   },
+   {
+    "source": "attack:T1055.004",
+    "target": "attack:TA0004",
+    "type": "IN_TACTIC"
+   },
+   {
+    "source": "attack:T1055.005",
+    "target": "attack:T1055",
+    "type": "SUBTECHNIQUE_OF"
+   },
+   {
+    "source": "attack:T1055.005",
+    "target": "attack:TA0004",
+    "type": "IN_TACTIC"
+   },
+   {
+    "source": "attack:T1055.008",
+    "target": "attack:T1055",
+    "type": "SUBTECHNIQUE_OF"
+   },
+   {
+    "source": "attack:T1055.008",
+    "target": "attack:TA0004",
+    "type": "IN_TACTIC"
+   },
+   {
+    "source": "attack:T1055.009",
+    "target": "attack:T1055",
+    "type": "SUBTECHNIQUE_OF"
+   },
+   {
+    "source": "attack:T1055.009",
+    "target": "attack:TA0004",
+    "type": "IN_TACTIC"
+   },
+   {
+    "source": "attack:T1055.011",
+    "target": "attack:T1055",
+    "type": "SUBTECHNIQUE_OF"
+   },
+   {
+    "source": "attack:T1055.011",
+    "target": "attack:TA0004",
+    "type": "IN_TACTIC"
+   },
+   {
+    "source": "attack:T1055.012",
+    "target": "attack:T1055",
+    "type": "SUBTECHNIQUE_OF"
+   },
+   {
+    "source": "attack:T1055.012",
+    "target": "attack:TA0004",
+    "type": "IN_TACTIC"
+   },
+   {
+    "source": "attack:T1055.013",
+    "target": "attack:T1055",
+    "type": "SUBTECHNIQUE_OF"
+   },
+   {
+    "source": "attack:T1055.013",
+    "target": "attack:TA0004",
+    "type": "IN_TACTIC"
+   },
+   {
+    "source": "attack:T1055.014",
+    "target": "attack:T1055",
+    "type": "SUBTECHNIQUE_OF"
+   },
+   {
+    "source": "attack:T1055.014",
+    "target": "attack:TA0004",
+    "type": "IN_TACTIC"
+   },
+   {
+    "source": "attack:T1055.015",
+    "target": "attack:T1055",
+    "type": "SUBTECHNIQUE_OF"
+   },
+   {
+    "source": "attack:T1055.015",
+    "target": "attack:TA0004",
+    "type": "IN_TACTIC"
+   },
+   {
+    "source": "attack:T1068",
+    "target": "attack:TA0004",
+    "type": "IN_TACTIC"
+   },
+   {
+    "source": "attack:T1078",
+    "target": "attack:TA0004",
+    "type": "IN_TACTIC"
+   },
+   {
+    "source": "attack:T1078.001",
+    "target": "attack:T1078",
+    "type": "SUBTECHNIQUE_OF"
+   },
+   {
+    "source": "attack:T1078.001",
+    "target": "attack:TA0004",
+    "type": "IN_TACTIC"
+   },
+   {
+    "source": "attack:T1078.002",
+    "target": "attack:T1078",
+    "type": "SUBTECHNIQUE_OF"
+   },
+   {
+    "source": "attack:T1078.002",
+    "target": "attack:TA0004",
+    "type": "IN_TACTIC"
+   },
+   {
+    "source": "attack:T1078.003",
+    "target": "attack:T1078",
+    "type": "SUBTECHNIQUE_OF"
+   },
+   {
+    "source": "attack:T1078.003",
+    "target": "attack:TA0004",
+    "type": "IN_TACTIC"
+   },
+   {
+    "source": "attack:T1078.004",
+    "target": "attack:T1078",
+    "type": "SUBTECHNIQUE_OF"
+   },
+   {
+    "source": "attack:T1078.004",
+    "target": "attack:TA0004",
+    "type": "IN_TACTIC"
+   },
+   {
+    "source": "attack:T1098",
+    "target": "attack:TA0004",
+    "type": "IN_TACTIC"
+   },
+   {
+    "source": "attack:T1134.001",
+    "target": "attack:TA0004",
+    "type": "IN_TACTIC"
+   },
+   {
+    "source": "evt:0005-1",
+    "target": "process:cmd.exe",
+    "type": "MENTIONS"
+   },
+   {
+    "source": "evt:0005-2",
+    "target": "attack:T1053",
+    "type": "MENTIONS"
+   },
+   {
+    "source": "evt:0005-2",
+    "target": "attack:T1053.005",
+    "type": "MENTIONS"
+   }
+  ]
+ },
+ "actions": [
+  {
+   "id": "act:1",
+   "type": "isolate_host",
+   "target_id": "host:DC-01",
+   "reason": "Isolate the host to prevent further escalation and contain the attack. [attack:TA0004]",
+   "policy_valid": true,
+   "policy_reasons": []
+  }
+ ],
+ "steps": [
+  {
+   "agent": "single",
+   "status": "completed",
+   "started_at": "2026-12-24T19:10:31.285464Z",
+   "duration_ms": 43717.33619999941,
+   "summary": "true_positive, high, 2 sourced claims, confidence 0.80",
+   "tool_calls": [
+    {
+     "name": "retrieve",
+     "arguments": {
+      "query": "Privilege Escalation via Token Impersonation\nA process running as a standard user obtained SYSTEM privileges via token impersonation on a domain controller.",
+      "mode": "hybrid",
+      "k": 5
+     },
+     "ok": true,
+     "error": null,
+     "duration_ms": 157.4906000005285
+    },
+    {
+     "name": "add_alert",
+     "arguments": {
+      "alert_id": "alert:0005"
+     },
+     "ok": true,
+     "error": null,
+     "duration_ms": 1.4407000007850002
+    },
+    {
+     "name": "neighbors",
+     "arguments": {
+      "node_id": "alert:0005",
+      "depth": 2,
+      "limit": 40
+     },
+     "ok": true,
+     "error": null,
+     "duration_ms": 2.237700000478071
+    },
+    {
+     "name": "lookup_indicators",
+     "arguments": {
+      "alert_id": "alert:0005"
+     },
+     "ok": true,
+     "error": null,
+     "duration_ms": 0.01939999947353499
+    }
+   ],
+   "error": null
+  }
+ ],
+ "model": "cybersoc-dev",
+ "latency_ms": 43721.54249999949,
+ "error": null,
+ "metadata": {
+  "prompts": [
+   "single.v2:1bbf0487"
+  ],
+  "repairs": 0,
+  "evidence_cut": 0,
+  "model_calls": 1,
+  "prompt_tokens": 1779,
+  "completion_tokens": 280,
+  "ttft_ms": [],
+  "input_flags": [],
+  "invalid_citations": 0,
+  "invalid_citation_ids": [],
+  "invalid_techniques": 0,
+  "unsupported_claims": 0,
+  "rejected_actions": 0,
+  "forced_out_of_scope": false,
+  "prompt_versions": {
+   "triage": 1,
+   "investigation": 2,
+   "response": 2,
+   "single": 2
+  }
+ }
+}

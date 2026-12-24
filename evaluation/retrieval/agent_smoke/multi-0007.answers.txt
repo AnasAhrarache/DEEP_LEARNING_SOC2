@@ -1,0 +1,67 @@
+[
+ {
+  "model": "cybersoc-dev",
+  "answer": "{\n    \"reason\": \"The alert and evidence indicate a large volume of sensitive files uploaded over HTTPS to an unapproved cloud storage endpoint, which is a clear violation of security policies.\",\n    \"verdict\": \"true_positive\",\n    \"severity\": \"high\",\n    \"out_of_scope\": false,\n    \"search_terms\": [\n        \"data exfiltration\",\n        \"confidential data upload\",\n        \"HTTPS upload\",\n        \"unapproved cloud storage\",\n        \"DLP policy violation\"\n    ]\n}"
+ },
+ {
+  "model": "cybersoc-dev",
+  "answer": "{\n    \"evidence_ids\": [\"evt:0007-1\", \"evt:0007-2\"],\n    \"claims\": [\n        {\n            \"text\": \"Large volume of sensitive files uploaded from SRV-FILES-02 to storage.anon-files.example.\",\n            \"source_ids\": [\"evt:0007-1\"]\n        },\n        {\n            \"text\": \"DLP policy violation: confidential documents uploaded (42 files matching pattern CONF-*)\",\n            \"source_ids\": [\"evt:0007-2\"]\n        }\n    ],\n    \"summary\": \"The alert and evidence indicate a large volume of sensitive files uploaded to an unapproved cloud storage service, matching known attack techniques and playbook guidelines.\",\n    \"technique_ids\": [\"T1567.002\", \"T1567.003\", \"T1537\", \"TA0010\"],\n    \"out_of_scope\": false,\n    \"verdict\": \"true_positive\",\n    \"severity\": \"high\",\n    \"confidence\": 0.9\n}"
+ },
+ {
+  "model": "cybersoc-dev",
+  "answer": "{\n    \"actions\": [\n        {\n            \"type\": \"isolate_host\",\n            \"target_id\": \"host:SRV-FILES-02\",\n            \"reason\": \"The host is uploading large volumes of sensitive files to an unapproved cloud storage service, which is a known attack technique.\",\n            \"source_ids\": [\n                \"evt:0007-1\",\n                \"playbook:exfiltration\"\n            ]\n        }\n    ]\n}"
+ },
+ {
+  "status": "awaiting_approval",
+  "analysis": {
+   "verdict": "true_positive",
+   "severity": "high",
+   "technique_ids": [
+    "T1567.002",
+    "T1567.003",
+    "T1537"
+   ],
+   "evidence_ids": [
+    "evt:0007-1",
+    "evt:0007-2"
+   ],
+   "summary": "The alert and evidence indicate a large volume of sensitive files uploaded to an unapproved cloud storage service, matching known attack techniques and playbook guidelines.",
+   "claims": [
+    {
+     "text": "Large volume of sensitive files uploaded from SRV-FILES-02 to storage.anon-files.example.",
+     "source_ids": [
+      "evt:0007-1"
+     ]
+    },
+    {
+     "text": "DLP policy violation: confidential documents uploaded (42 files matching pattern CONF-*)",
+     "source_ids": [
+      "evt:0007-2"
+     ]
+    }
+   ],
+   "confidence": 0.9,
+   "out_of_scope": false
+  },
+  "risk": {
+   "score": 78,
+   "level": "high",
+   "factors": [
+    "Severity high",
+    "Verdict true_positive",
+    "Confidence 0.90",
+    "Threat-intelligence match: storage.anon-files.example"
+   ]
+  },
+  "actions": [
+   {
+    "id": "act:1",
+    "type": "isolate_host",
+    "target_id": "host:SRV-FILES-02",
+    "reason": "The host is uploading large volumes of sensitive files to an unapproved cloud storage service, which is a known attack technique. [evt:0007-1, playbook:exfiltration]",
+    "policy_valid": true,
+    "policy_reasons": []
+   }
+  ]
+ }
+]
