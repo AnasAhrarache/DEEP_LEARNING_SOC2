@@ -31,6 +31,8 @@ KNOWLEDGE_SOURCES = ("mitre_attack", "cwe", "cisa_kev", "nvd", "playbook", "thre
 
 `Alert.source` is a different field: it names the tool that raised the alert and stays free text.
 
+**Analyst question (since version 2.2):** `InvestigationConfig.question` is optional, `None` by default, and limited to 1,000 characters. A person typed it, so it is **untrusted**: pass it through `guard.check_input(question, origin="question")`, stop if the result is not allowed, and put the returned text in the prompt only through `wrap_untrusted`. It never changes the verdict on the alert.
+
 ## ID formats
 
 | Object | Format | Example |

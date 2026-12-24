@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 
 import pytest
+from pydantic import ValidationError
 
 from cybersoc.shared.contracts import (
     Alert,
@@ -41,6 +42,14 @@ def test_investigation_config_defaults():
     assert cfg.top_k == 5
     assert cfg.temperature == 0
     assert cfg.seed == 42
+
+
+def test_investigation_config_question_is_optional_and_limited():
+    assert InvestigationConfig().question is None
+    cfg = InvestigationConfig(question="q" * 1000)
+    assert InvestigationConfig.model_validate_json(cfg.model_dump_json()) == cfg
+    with pytest.raises(ValidationError):
+        InvestigationConfig(question="q" * 1001)
 
 
 def test_model_response_roundtrip():
