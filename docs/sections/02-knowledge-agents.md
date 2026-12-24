@@ -11,6 +11,7 @@ python scripts/knowledge/import_data.py     # ATT&CK, CWE and KEV -> data/knowle
 python scripts/knowledge/build_index.py     # ChromaDB index (downloads MiniLM once, about 80 MB)
 python evaluation/retrieval/run_eval.py     # retrieval comparison
 python scripts/knowledge/agent_smoke.py     # 11 sample alerts with a real local model
+python scripts/knowledge/demo.py            # try it by hand: search, graph, or one alert
 ```
 
 On Windows, `scripts/knowledge/finish_local.ps1` runs all of them, and the Neo4j test. To use this section in the
