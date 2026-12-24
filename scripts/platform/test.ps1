@@ -1,4 +1,4 @@
-# All checks of the platform section, side by side. Use -SkipDocker when Docker is not running:
+# All checks of the connected sections, side by side. Use -SkipDocker when Docker is not running:
 # the sandbox and end-to-end tests are then reported as not run.
 param([switch]$SkipDocker)
 $ErrorActionPreference = "Stop"
@@ -10,6 +10,8 @@ $first = @(
     @("Ruff", $python, "-m ruff check src tests evaluation/security scripts/platform", $root),
     @("Contract, guard and audit tests", $python, "$pytest $fast tests/contract tests/platform/test_guard.py tests/platform/test_audit.py", $root),
     @("API and approval tests", $python, "$pytest $fast tests/platform/test_api.py tests/platform/test_approvals.py", $root),
+    @("Knowledge tests", $python, "$pytest $fast tests/knowledge", $root),
+    @("Integration tests", $python, "$pytest $fast tests/integration", $root),
     @("ESLint", "cmd.exe", "/c npm run lint", "$root\frontend"),
     @("Type check and build", "cmd.exe", "/c npm run build", "$root\frontend"),
     @("Dashboard tests", "cmd.exe", "/c npm test", "$root\frontend"))

@@ -6,7 +6,7 @@ function Assert-Success($what) { if ($LASTEXITCODE -ne 0) { throw "$what failed 
 try {
     if (-not (Test-Path .venv)) { python -m venv .venv; Assert-Success "Creating .venv" }
     $python = "$root\.venv\Scripts\python.exe"
-    & $python -m pip install --quiet --disable-pip-version-check -r requirements/dev.txt -r requirements/platform.txt -e .
+    & $python -m pip install --quiet --disable-pip-version-check -r requirements/dev.txt -r requirements/knowledge.txt -r requirements/platform.txt -e .
     Assert-Success "Installing the Python packages"
 
     if (-not (Test-Path .env)) {
