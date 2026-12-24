@@ -5,7 +5,7 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
-CONTRACT_VERSION = "2.1"
+CONTRACT_VERSION = "2.2"
 
 # The only playbook ids allowed: "playbook:<id>", one Markdown file each, written by Person 2
 PLAYBOOK_IDS = ("incident_response", "phishing", "soc_playbook", "endpoint_alerts",
@@ -196,6 +196,7 @@ class InvestigationConfig(Contract):
     max_tokens: int = Field(default=512, ge=16, le=4096)
     temperature: float = 0
     seed: int = 42
+    question: str | None = Field(default=None, max_length=1000)  # analyst's question: UNTRUSTED
 
 
 class Investigation(Contract):
