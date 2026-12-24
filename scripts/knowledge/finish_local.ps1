@@ -27,7 +27,7 @@ if (-not (Test-Path $Py)) {
     & $Base -m venv .venv
 }
 & $Py -m pip install --quiet -r requirements/dev.txt -r requirements/knowledge.txt -e .
-if ($LASTEXITCODE -ne 0) { Write-Host 'The libraries did not install. Send this text to Claude.' -ForegroundColor Red; exit 1 }
+if ($LASTEXITCODE -ne 0) { Write-Host 'The libraries did not install. Read the error above.' -ForegroundColor Red; exit 1 }
 
 Step '3/7 Knowledge and index' 'downloads ATT&CK, CWE, exploited CVEs and the MiniLM model, then builds the search index.'
 & $Py scripts/knowledge/import_data.py
@@ -111,7 +111,7 @@ if ($LASTEXITCODE -ne 0) {
 
 Write-Host ''
 if ($script:Problems.Count) {
-    Write-Host 'Finished with problems. Send these lines to Claude:' -ForegroundColor Yellow
+    Write-Host 'Finished with problems:' -ForegroundColor Yellow
     $script:Problems | ForEach-Object { Write-Host " - $_" -ForegroundColor Yellow }
     exit 1
 }
