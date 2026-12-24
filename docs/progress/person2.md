@@ -1,6 +1,6 @@
 # Person 2 progress: knowledge and agents
 
-## Status: code finished, one local check to run again
+## Status: finished, ready for review
 
 ## Phases
 
@@ -20,7 +20,7 @@
 | Index with the real MiniLM embedder | Done, 6,945 chunks |
 | Neo4j gives the same results as NetworkX | Passed |
 | Retrieval comparison | Done: `evaluation/retrieval/results/REPORT.md` |
-| 11 sample alerts with a real model, both agent modes | First run showed a bug, now fixed: `agent_smoke_first_run/`. The second run is **not run** until `agent_smoke/` exists |
+| 11 sample alerts with a real model, both agent modes | Done: `agent_smoke/README.md`. The first run showed a bug and is kept in `agent_smoke_first_run/`. Prompts version 3 came later and are **not run** with a real model yet |
 
 ## Checked together with Person 3's branch (37d8829)
 
@@ -40,5 +40,4 @@ None. Notes for the integration:
 
 ## Needs human
 
-- Run `scripts/knowledge/finish_local.ps1` again on the PC. It only repeats the run with the real model.
 - Read the seven playbooks. No human has reviewed them yet.

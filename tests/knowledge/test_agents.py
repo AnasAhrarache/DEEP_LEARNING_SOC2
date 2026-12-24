@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import re
 import time
 
 import pytest
@@ -148,6 +149,19 @@ def test_invented_citations_are_removed_and_counted(make, alert):
     assert [c.source_ids for c in inv.analysis.claims] == [["playbook:brute_force", "evt:0042-2"]]
     m = inv.metadata
     assert (m["invalid_citations"], m["unsupported_claims"], m["invalid_techniques"]) == (2, 2, 1)
+    assert m["claims_without_event"] == 0
+
+
+def test_a_claim_that_cites_only_a_document_is_counted(make, alert):
+    claims = [{"text": "The user is an administrator.", "source_ids": ["playbook:brute_force"]}]
+    inv = make(ScriptedModel(AnalysisOutput=GOOD["AnalysisOutput"] | {"claims": claims})).investigate(alert, _config())
+    assert inv.metadata["claims_without_event"] == 1
+
+
+def test_prompts_give_no_real_technique_as_an_example():
+    """With "T1110" as an example, a small model also used it for alerts that were not brute force."""
+    from cybersoc.agents.prompts import VERSIONS, load_prompt
+    assert not [n for n in VERSIONS if re.search(r"T\d{4}", load_prompt(n)[0])]
 
 
 @pytest.mark.parametrize("schema", [TriageOutput, AnalysisOutput, ResponseOutput, SingleOutput])

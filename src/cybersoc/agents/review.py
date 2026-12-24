@@ -32,6 +32,7 @@ class ReviewCounts:
     invalid_citation_ids: list[str] = field(default_factory=list)
     invalid_techniques: int = 0
     unsupported_claims: int = 0
+    claims_without_event: int = 0  # kept, but they rest on documents only: read them with care
     rejected_actions: int = 0
     forced_out_of_scope: bool = False
 
@@ -63,6 +64,7 @@ def review_analysis(output: AnalysisOutput, alert: Alert, items: list[RetrievedI
         sources = _valid_ids(claim.source_ids, allowed, counts)
         if sources:
             claims.append(Claim(text=guard.redact(claim.text), source_ids=sources))
+            counts.claims_without_event += events.isdisjoint(sources)
         else:
             counts.unsupported_claims += 1
     techniques = []

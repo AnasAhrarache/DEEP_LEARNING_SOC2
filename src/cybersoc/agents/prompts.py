@@ -9,7 +9,7 @@ from cybersoc.shared.contracts import ActionType, Alert, Message, RetrievedItem
 from cybersoc.shared.prompt_rules import SOC_RULES, wrap_untrusted
 
 PROMPT_DIR = Path(__file__).resolve().parents[3] / "prompts"
-VERSIONS = {"triage": 1, "investigation": 2, "response": 2, "single": 2}
+VERSIONS = {"triage": 1, "investigation": 3, "response": 2, "single": 3}
 TARGET_TYPES = {ActionType.BLOCK_IP: "ip", ActionType.ISOLATE_HOST: "host", ActionType.DISABLE_USER: "user"}
 SAFE_ACTIONS = (ActionType.CREATE_TICKET, ActionType.NO_ACTION)
 CHARS_PER_TOKEN = 3.0  # careful estimate: logs and ids use more tokens than plain English (about 4)
