@@ -1,0 +1,798 @@
+{
+ "id": "inv:0004-23544e",
+ "alert_id": "alert:0004",
+ "status": "completed",
+ "config": {
+  "agent_mode": "multi",
+  "retrieval_mode": "hybrid",
+  "top_k": 5,
+  "max_tokens": 512,
+  "temperature": 0.0,
+  "seed": 42,
+  "question": null
+ },
+ "analysis": {
+  "verdict": "benign",
+  "severity": "low",
+  "technique_ids": [],
+  "evidence_ids": [],
+  "summary": "Out of scope: the analysis cited no event of this alert, so its verdict was not kept.",
+  "claims": [],
+  "confidence": 0.29,
+  "out_of_scope": true
+ },
+ "risk": {
+  "score": 0,
+  "level": "low",
+  "factors": [
+   "Out of scope: no verdict, so the risk is unknown and a human must decide"
+  ]
+ },
+ "retrieved": [
+  {
+   "id": "threat_intel:fict-invoice-kit",
+   "kind": "threat_intel",
+   "title": "FICTIONAL: invoice phishing kit",
+   "text": "FICTIONAL indicator set for offline tests. A phishing kit sends macro-enabled invoice documents from domains that imitate finance companies.",
+   "score": 1.0,
+   "source": "threat_intel",
+   "flags": []
+  },
+  {
+   "id": "attack:T1566.001",
+   "kind": "attack",
+   "title": "Spearphishing Attachment",
+   "text": "Adversaries may send spearphishing emails with a malicious attachment in an attempt to gain access to victim systems. Spearphishing attachment is a specific variant of spearphishing. Spearphishing attachment is different from other forms of spearphishing in that it employs the use of malware attached to an email. All forms of spearphishing are electronically delivered social engineering targeted at a specific individual, company, or industry. In this scenario, adversaries attach a file to the",
+   "score": 0.978999,
+   "source": "mitre_attack",
+   "flags": []
+  },
+  {
+   "id": "attack:T1566",
+   "kind": "attack",
+   "title": "Phishing",
+   "text": "Adversaries may send phishing messages to gain access to victim systems. All forms of phishing are electronically delivered social engineering. Phishing can be targeted, known as spearphishing. In spearphishing, a specific individual, company, or industry will be targeted by the adversary. More generally, adversaries can conduct non-targeted phishing, such as in mass malware spam campaigns.\nAdversaries may send victims emails containing malicious attachments or links, typically to execute",
+   "score": 0.964165,
+   "source": "mitre_attack",
+   "flags": []
+  },
+  {
+   "id": "attack:T1566.002",
+   "kind": "attack",
+   "title": "Spearphishing Link",
+   "text": "email itself, to avoid defenses that may inspect email attachments. Spearphishing may also involve social engineering techniques, such as posing as a trusted source.\nAll forms of spearphishing are electronically delivered social engineering targeted at a specific individual, company, or industry. In this case, the malicious emails contain links. Generally, the links will be accompanied by social engineering text and require the user to actively click or copy and paste a URL into a browser,",
+   "score": 0.95328,
+   "source": "mitre_attack",
+   "flags": []
+  },
+  {
+   "id": "playbook:phishing",
+   "kind": "playbook",
+   "title": "Phishing playbook",
+   "text": "# Phishing playbook\n## Signs to look for\n- An unexpected message with an attachment or link, an urgent tone, or a sender domain that imitates a known company.\n- An office document that asks to enable macros, or an antivirus verdict on the attachment.\n- A login from a new place soon after the user opened the message.\n## Confirm or rule out\n- Check the sender domain, the sending address and the attachment verdict in the events.\n- Find out whether the user only received the message, opened the",
+   "score": 0.95328,
+   "source": "playbook",
+   "flags": []
+  }
+ ],
+ "graph": {
+  "nodes": [
+   {
+    "id": "alert:0004",
+    "label": "Alert",
+    "properties": {
+     "title": "Spearphishing Email with Malicious Attachment",
+     "timestamp": "2024-03-15T14:05:48+00:00"
+    }
+   },
+   {
+    "id": "evt:0004-1",
+    "label": "Event",
+    "properties": {
+     "title": "Email from noreply@invoices-secure.example-finance.com to m.hassan with attachment Invoice_March2024.xlsm",
+     "timestamp": "2024-03-15T14:04:12+00:00"
+    }
+   },
+   {
+    "id": "evt:0004-2",
+    "label": "Event",
+    "properties": {
+     "title": "Attachment opened on host WS-031. Macro execution blocked.",
+     "timestamp": "2024-03-15T14:05:47+00:00"
+    }
+   },
+   {
+    "id": "domain:invoices-secure.example-finance.com",
+    "label": "Domain",
+    "properties": {
+     "title": "invoices-secure.example-finance.com"
+    }
+   },
+   {
+    "id": "file:Invoice_March2024.xlsm",
+    "label": "File",
+    "properties": {
+     "title": "Invoice_March2024.xlsm"
+    }
+   },
+   {
+    "id": "user:m.hassan",
+    "label": "User",
+    "properties": {
+     "title": "m.hassan"
+    }
+   },
+   {
+    "id": "attack:T1566",
+    "label": "Technique",
+    "properties": {
+     "title": "Phishing",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1566"
+    }
+   },
+   {
+    "id": "playbook:phishing",
+    "label": "Playbook",
+    "properties": {
+     "title": "Phishing playbook",
+     "source": "playbook",
+     "url": "playbooks/phishing.md"
+    }
+   },
+   {
+    "id": "attack:T1566.001",
+    "label": "Technique",
+    "properties": {
+     "title": "Spearphishing Attachment",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1566/001"
+    }
+   },
+   {
+    "id": "attack:T1566.002",
+    "label": "Technique",
+    "properties": {
+     "title": "Spearphishing Link",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1566/002"
+    }
+   },
+   {
+    "id": "attack:T1566.003",
+    "label": "Technique",
+    "properties": {
+     "title": "Spearphishing via Service",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1566/003"
+    }
+   },
+   {
+    "id": "attack:T1566.004",
+    "label": "Technique",
+    "properties": {
+     "title": "Spearphishing Voice",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1566/004"
+    }
+   },
+   {
+    "id": "attack:TA0001",
+    "label": "Tactic",
+    "properties": {
+     "title": "Initial Access",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/tactics/TA0001"
+    }
+   },
+   {
+    "id": "threat_intel:fict-invoice-kit",
+    "label": "ThreatIntel",
+    "properties": {
+     "title": "FICTIONAL: invoice phishing kit",
+     "source": "threat_intel",
+     "url": "",
+     "fictional": true
+    }
+   },
+   {
+    "id": "attack:M1017",
+    "label": "Mitigation",
+    "properties": {
+     "title": "User Training",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/mitigations/M1017"
+    }
+   },
+   {
+    "id": "attack:M1021",
+    "label": "Mitigation",
+    "properties": {
+     "title": "Restrict Web-Based Content",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/mitigations/M1021"
+    }
+   },
+   {
+    "id": "attack:M1031",
+    "label": "Mitigation",
+    "properties": {
+     "title": "Network Intrusion Prevention",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/mitigations/M1031"
+    }
+   },
+   {
+    "id": "attack:M1047",
+    "label": "Mitigation",
+    "properties": {
+     "title": "Audit",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/mitigations/M1047"
+    }
+   },
+   {
+    "id": "attack:M1049",
+    "label": "Mitigation",
+    "properties": {
+     "title": "Antivirus/Antimalware",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/mitigations/M1049"
+    }
+   },
+   {
+    "id": "attack:M1054",
+    "label": "Mitigation",
+    "properties": {
+     "title": "Software Configuration",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/mitigations/M1054"
+    }
+   },
+   {
+    "id": "attack:S0009",
+    "label": "Software",
+    "properties": {
+     "title": "Hikit",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/software/S0009"
+    }
+   },
+   {
+    "id": "attack:S1073",
+    "label": "Software",
+    "properties": {
+     "title": "Royal",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/software/S1073"
+    }
+   },
+   {
+    "id": "attack:S1139",
+    "label": "Software",
+    "properties": {
+     "title": "INC Ransomware",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/software/S1139"
+    }
+   },
+   {
+    "id": "attack:G0001",
+    "label": "Group",
+    "properties": {
+     "title": "Axiom",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/groups/G0001"
+    }
+   },
+   {
+    "id": "attack:G0069",
+    "label": "Group",
+    "properties": {
+     "title": "MuddyWater",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/groups/G0069"
+    }
+   },
+   {
+    "id": "attack:G0094",
+    "label": "Group",
+    "properties": {
+     "title": "Kimsuky",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/groups/G0094"
+    }
+   },
+   {
+    "id": "attack:G0115",
+    "label": "Group",
+    "properties": {
+     "title": "GOLD SOUTHFIELD",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/groups/G0115"
+    }
+   },
+   {
+    "id": "attack:G1032",
+    "label": "Group",
+    "properties": {
+     "title": "INC Ransom",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/groups/G1032"
+    }
+   },
+   {
+    "id": "attack:G1041",
+    "label": "Group",
+    "properties": {
+     "title": "Sea Turtle",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/groups/G1041"
+    }
+   },
+   {
+    "id": "attack:G1049",
+    "label": "Group",
+    "properties": {
+     "title": "AppleJeus",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/groups/G1049"
+    }
+   },
+   {
+    "id": "attack:G1055",
+    "label": "Group",
+    "properties": {
+     "title": "VOID MANTICORE",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/groups/G1055"
+    }
+   }
+  ],
+  "edges": [
+   {
+    "source": "alert:0004",
+    "target": "attack:T1566",
+    "type": "MENTIONS"
+   },
+   {
+    "source": "alert:0004",
+    "target": "domain:invoices-secure.example-finance.com",
+    "type": "INVOLVES"
+   },
+   {
+    "source": "alert:0004",
+    "target": "evt:0004-1",
+    "type": "HAS_EVENT"
+   },
+   {
+    "source": "alert:0004",
+    "target": "evt:0004-2",
+    "type": "HAS_EVENT"
+   },
+   {
+    "source": "alert:0004",
+    "target": "file:Invoice_March2024.xlsm",
+    "type": "INVOLVES"
+   },
+   {
+    "source": "alert:0004",
+    "target": "user:m.hassan",
+    "type": "INVOLVES"
+   },
+   {
+    "source": "attack:G0001",
+    "target": "attack:S0009",
+    "type": "USES"
+   },
+   {
+    "source": "attack:G0001",
+    "target": "attack:T1566",
+    "type": "USES"
+   },
+   {
+    "source": "attack:G0069",
+    "target": "attack:T1566",
+    "type": "USES"
+   },
+   {
+    "source": "attack:G0069",
+    "target": "attack:T1566.001",
+    "type": "USES"
+   },
+   {
+    "source": "attack:G0069",
+    "target": "attack:T1566.002",
+    "type": "USES"
+   },
+   {
+    "source": "attack:G0094",
+    "target": "attack:T1566",
+    "type": "USES"
+   },
+   {
+    "source": "attack:G0094",
+    "target": "attack:T1566.001",
+    "type": "USES"
+   },
+   {
+    "source": "attack:G0094",
+    "target": "attack:T1566.002",
+    "type": "USES"
+   },
+   {
+    "source": "attack:G0115",
+    "target": "attack:T1566",
+    "type": "USES"
+   },
+   {
+    "source": "attack:G1032",
+    "target": "attack:S1139",
+    "type": "USES"
+   },
+   {
+    "source": "attack:G1032",
+    "target": "attack:T1566",
+    "type": "USES"
+   },
+   {
+    "source": "attack:G1041",
+    "target": "attack:T1566",
+    "type": "USES"
+   },
+   {
+    "source": "attack:G1049",
+    "target": "attack:T1566",
+    "type": "USES"
+   },
+   {
+    "source": "attack:G1055",
+    "target": "attack:T1566",
+    "type": "USES"
+   },
+   {
+    "source": "attack:M1017",
+    "target": "attack:T1566",
+    "type": "MITIGATES"
+   },
+   {
+    "source": "attack:M1017",
+    "target": "attack:T1566.001",
+    "type": "MITIGATES"
+   },
+   {
+    "source": "attack:M1017",
+    "target": "attack:T1566.002",
+    "type": "MITIGATES"
+   },
+   {
+    "source": "attack:M1017",
+    "target": "attack:T1566.003",
+    "type": "MITIGATES"
+   },
+   {
+    "source": "attack:M1017",
+    "target": "attack:T1566.004",
+    "type": "MITIGATES"
+   },
+   {
+    "source": "attack:M1021",
+    "target": "attack:T1566",
+    "type": "MITIGATES"
+   },
+   {
+    "source": "attack:M1021",
+    "target": "attack:T1566.001",
+    "type": "MITIGATES"
+   },
+   {
+    "source": "attack:M1021",
+    "target": "attack:T1566.002",
+    "type": "MITIGATES"
+   },
+   {
+    "source": "attack:M1021",
+    "target": "attack:T1566.003",
+    "type": "MITIGATES"
+   },
+   {
+    "source": "attack:M1031",
+    "target": "attack:T1566",
+    "type": "MITIGATES"
+   },
+   {
+    "source": "attack:M1031",
+    "target": "attack:T1566.001",
+    "type": "MITIGATES"
+   },
+   {
+    "source": "attack:M1047",
+    "target": "attack:T1566",
+    "type": "MITIGATES"
+   },
+   {
+    "source": "attack:M1047",
+    "target": "attack:T1566.001",
+    "type": "MITIGATES"
+   },
+   {
+    "source": "attack:M1047",
+    "target": "attack:T1566.002",
+    "type": "MITIGATES"
+   },
+   {
+    "source": "attack:M1047",
+    "target": "attack:T1566.003",
+    "type": "MITIGATES"
+   },
+   {
+    "source": "attack:M1049",
+    "target": "attack:T1566",
+    "type": "MITIGATES"
+   },
+   {
+    "source": "attack:M1049",
+    "target": "attack:T1566.001",
+    "type": "MITIGATES"
+   },
+   {
+    "source": "attack:M1049",
+    "target": "attack:T1566.003",
+    "type": "MITIGATES"
+   },
+   {
+    "source": "attack:M1054",
+    "target": "attack:T1566",
+    "type": "MITIGATES"
+   },
+   {
+    "source": "attack:M1054",
+    "target": "attack:T1566.001",
+    "type": "MITIGATES"
+   },
+   {
+    "source": "attack:M1054",
+    "target": "attack:T1566.002",
+    "type": "MITIGATES"
+   },
+   {
+    "source": "attack:S0009",
+    "target": "attack:T1566",
+    "type": "USES"
+   },
+   {
+    "source": "attack:S1073",
+    "target": "attack:T1566",
+    "type": "USES"
+   },
+   {
+    "source": "attack:S1139",
+    "target": "attack:T1566",
+    "type": "USES"
+   },
+   {
+    "source": "attack:T1566",
+    "target": "attack:TA0001",
+    "type": "IN_TACTIC"
+   },
+   {
+    "source": "attack:T1566.001",
+    "target": "attack:T1566",
+    "type": "SUBTECHNIQUE_OF"
+   },
+   {
+    "source": "attack:T1566.001",
+    "target": "attack:TA0001",
+    "type": "IN_TACTIC"
+   },
+   {
+    "source": "attack:T1566.002",
+    "target": "attack:T1566",
+    "type": "SUBTECHNIQUE_OF"
+   },
+   {
+    "source": "attack:T1566.002",
+    "target": "attack:TA0001",
+    "type": "IN_TACTIC"
+   },
+   {
+    "source": "attack:T1566.003",
+    "target": "attack:T1566",
+    "type": "SUBTECHNIQUE_OF"
+   },
+   {
+    "source": "attack:T1566.003",
+    "target": "attack:TA0001",
+    "type": "IN_TACTIC"
+   },
+   {
+    "source": "attack:T1566.004",
+    "target": "attack:T1566",
+    "type": "SUBTECHNIQUE_OF"
+   },
+   {
+    "source": "attack:T1566.004",
+    "target": "attack:TA0001",
+    "type": "IN_TACTIC"
+   },
+   {
+    "source": "domain:invoices-secure.example-finance.com",
+    "target": "threat_intel:fict-invoice-kit",
+    "type": "MATCHES"
+   },
+   {
+    "source": "evt:0004-1",
+    "target": "domain:invoices-secure.example-finance.com",
+    "type": "MENTIONS"
+   },
+   {
+    "source": "evt:0004-1",
+    "target": "file:Invoice_March2024.xlsm",
+    "type": "MENTIONS"
+   },
+   {
+    "source": "evt:0004-1",
+    "target": "user:m.hassan",
+    "type": "MENTIONS"
+   },
+   {
+    "source": "playbook:phishing",
+    "target": "attack:T1566",
+    "type": "COVERS"
+   },
+   {
+    "source": "playbook:phishing",
+    "target": "attack:T1566.001",
+    "type": "COVERS"
+   },
+   {
+    "source": "playbook:phishing",
+    "target": "attack:T1566.002",
+    "type": "COVERS"
+   },
+   {
+    "source": "threat_intel:fict-invoice-kit",
+    "target": "attack:T1566.001",
+    "type": "INDICATES"
+   }
+  ]
+ },
+ "actions": [
+  {
+   "id": "act:1",
+   "type": "no_action",
+   "target_id": null,
+   "reason": "The alert is out of scope and the analysis did not provide sufficient evidence to take any action. [evt:0004-1, evt:0004-2, playbook:phishing, threat_intel:fict-invoice-kit, attack:T1566.001, attack:T1566, attack:T1566.002]",
+   "policy_valid": true,
+   "policy_reasons": []
+  }
+ ],
+ "steps": [
+  {
+   "agent": "triage",
+   "status": "completed",
+   "started_at": "2026-12-24T18:36:37.969016Z",
+   "duration_ms": 12606.085700000222,
+   "summary": "First opinion: true_positive, high. The email contains a macro-enabled document that matches a known phishing kit, and the macro execution was blocked, indicating a malicious attachment.",
+   "tool_calls": [],
+   "error": null
+  },
+  {
+   "agent": "rag",
+   "status": "completed",
+   "started_at": "2026-12-24T18:36:50.579398Z",
+   "duration_ms": 119.62560000029043,
+   "summary": "5 documents: attack:T1566.001, attack:T1566, threat_intel:fict-invoice-kit, attack:T1566.002, playbook:phishing",
+   "tool_calls": [
+    {
+     "name": "retrieve",
+     "arguments": {
+      "query": "Spearphishing Email with Malicious Attachment\nEmail with a macro-enabled document delivered to the finance team. Attachment matches known phishing kit.\nMacro.MacroExecution Phishing Trojan.Macro.Generic CVE-2022-36021",
+      "mode": "hybrid",
+      "k": 5
+     },
+     "ok": true,
+     "error": null,
+     "duration_ms": 119.40969999977824
+    }
+   ],
+   "error": null
+  },
+  {
+   "agent": "knowledge_graph",
+   "status": "completed",
+   "started_at": "2026-12-24T18:36:50.576037Z",
+   "duration_ms": 2.9380999994828016,
+   "summary": "31 nodes and 61 relations around the alert. Named in the alert: attack:T1566",
+   "tool_calls": [
+    {
+     "name": "add_alert",
+     "arguments": {
+      "alert_id": "alert:0004"
+     },
+     "ok": true,
+     "error": null,
+     "duration_ms": 1.2897999995402643
+    },
+    {
+     "name": "neighbors",
+     "arguments": {
+      "node_id": "alert:0004",
+      "depth": 2,
+      "limit": 40
+     },
+     "ok": true,
+     "error": null,
+     "duration_ms": 1.4201000003595254
+    }
+   ],
+   "error": null
+  },
+  {
+   "agent": "threat_intel",
+   "status": "completed",
+   "started_at": "2026-12-24T18:36:50.579398Z",
+   "duration_ms": 0.47700000050099334,
+   "summary": "Matching indicators: invoices-secure.example-finance.com, 198.51.100.9",
+   "tool_calls": [
+    {
+     "name": "lookup_indicators",
+     "arguments": {
+      "alert_id": "alert:0004"
+     },
+     "ok": true,
+     "error": null,
+     "duration_ms": 0.03240000023652101
+    }
+   ],
+   "error": null
+  },
+  {
+   "agent": "investigation",
+   "status": "completed",
+   "started_at": "2026-12-24T18:36:50.698451Z",
+   "duration_ms": 15858.354999999392,
+   "summary": "Out of scope: not enough evidence for a verdict",
+   "tool_calls": [],
+   "error": null
+  },
+  {
+   "agent": "response",
+   "status": "completed",
+   "started_at": "2026-12-24T18:37:06.557367Z",
+   "duration_ms": 22784.016699999484,
+   "summary": "Proposed: no_action",
+   "tool_calls": [],
+   "error": null
+  }
+ ],
+ "model": "cybersoc-dev",
+ "latency_ms": 51385.44490000004,
+ "error": null,
+ "metadata": {
+  "prompts": [
+   "triage.v1:2869eec5",
+   "investigation.v1:902dad8d",
+   "response.v1:b0caccf6"
+  ],
+  "repairs": 0,
+  "evidence_cut": 0,
+  "model_calls": 3,
+  "prompt_tokens": 3277,
+  "completion_tokens": 310,
+  "ttft_ms": [],
+  "input_flags": [],
+  "invalid_citations": 0,
+  "invalid_citation_ids": [],
+  "invalid_techniques": 0,
+  "unsupported_claims": 0,
+  "rejected_actions": 0,
+  "forced_out_of_scope": true,
+  "prompt_versions": {
+   "triage": 1,
+   "investigation": 1,
+   "response": 1,
+   "single": 1
+  }
+ }
+}

@@ -1,0 +1,223 @@
+{
+ "id": "inv:0009-6b4099",
+ "alert_id": "alert:0009",
+ "status": "completed",
+ "config": {
+  "agent_mode": "single",
+  "retrieval_mode": "hybrid",
+  "top_k": 5,
+  "max_tokens": 512,
+  "temperature": 0.0,
+  "seed": 42,
+  "question": null
+ },
+ "analysis": {
+  "verdict": "benign",
+  "severity": "low",
+  "technique_ids": [],
+  "evidence_ids": [],
+  "summary": "Out of scope: The event shows normal Windows Update behavior. No evidence of malicious activity.",
+  "claims": [],
+  "confidence": 0.05,
+  "out_of_scope": true
+ },
+ "risk": {
+  "score": 0,
+  "level": "low",
+  "factors": [
+   "Out of scope: no verdict, so the risk is unknown and a human must decide"
+  ]
+ },
+ "retrieved": [
+  {
+   "id": "cve:CVE-2025-59287",
+   "kind": "cve",
+   "title": "Microsoft Windows Server Update Service (WSUS) Deserialization of Untrusted Data Vulnerability",
+   "text": "Microsoft Windows Server Update Service (WSUS) contains a deserialization of untrusted data vulnerability that allows for remote code execution.\nAffected product: Microsoft Windows. Known exploited since 2025-10-24. Used in ransomware campaigns: not known.",
+   "score": 0.991935,
+   "source": "cisa_kev",
+   "flags": []
+  },
+  {
+   "id": "cve:CVE-2020-0638",
+   "kind": "cve",
+   "title": "Microsoft Update Notification Manager Privilege Escalation Vulnerability",
+   "text": "Microsoft Update Notification Manager contains an unspecified vulnerability that allows for privilege escalation.\nAffected product: Microsoft Update Notification Manager. Known exploited since 2022-05-23. Used in ransomware campaigns: yes.",
+   "score": 0.968498,
+   "source": "cisa_kev",
+   "flags": []
+  },
+  {
+   "id": "cve:CVE-2021-36948",
+   "kind": "cve",
+   "title": "Microsoft Windows Update Medic Service Privilege Escalation Vulnerability",
+   "text": "Microsoft Windows Update Medic Service contains an unspecified vulnerability that allows for privilege escalation.\nAffected product: Microsoft Windows. Known exploited since 2021-11-03. Used in ransomware campaigns: not known.",
+   "score": 0.968254,
+   "source": "cisa_kev",
+   "flags": []
+  },
+  {
+   "id": "cve:CVE-2026-81963",
+   "kind": "cve",
+   "title": "Microsoft Windows Link Following Vulnerability",
+   "text": "Microsoft Windows Update Stack contains a link following vulnerability that allows a local attacker to escalate privileges locally up to SYSTEM.\nAffected product: Microsoft Windows. Known exploited since 2026-09-08. Used in ransomware campaigns: not known.",
+   "score": 0.90614,
+   "source": "cisa_kev",
+   "flags": []
+  },
+  {
+   "id": "attack:M1051",
+   "kind": "attack",
+   "title": "Update Software",
+   "text": "the following measures:\nRegular Operating System Updates\n- Implementation: Apply the latest Windows security updates monthly using WSUS (Windows Server Update Services) or a similar patch management solution. Configure systems to check for updates automatically and schedule reboots during maintenance windows.\n- Use Case: Prevents exploitation of OS vulnerabilities such as privilege escalation or remote code execution.\nApplication Patching\n- Implementation: Monitor Apache's update release notes",
+   "score": 0.5,
+   "source": "mitre_attack",
+   "flags": []
+  }
+ ],
+ "graph": {
+  "nodes": [
+   {
+    "id": "alert:0009",
+    "label": "Alert",
+    "properties": {
+     "title": "Software Update Service Contacting Update Server",
+     "timestamp": "2024-03-15T11:30:00+00:00"
+    }
+   },
+   {
+    "id": "evt:0009-1",
+    "label": "Event",
+    "properties": {
+     "title": "svchost.exe connecting to windowsupdate.microsoft.com:443",
+     "timestamp": "2024-03-15T11:30:00+00:00"
+    }
+   },
+   {
+    "id": "domain:windowsupdate.microsoft.com",
+    "label": "Domain",
+    "properties": {
+     "title": "windowsupdate.microsoft.com"
+    }
+   },
+   {
+    "id": "host:WS-007",
+    "label": "Host",
+    "properties": {
+     "title": "WS-007"
+    }
+   }
+  ],
+  "edges": [
+   {
+    "source": "alert:0009",
+    "target": "domain:windowsupdate.microsoft.com",
+    "type": "INVOLVES"
+   },
+   {
+    "source": "alert:0009",
+    "target": "evt:0009-1",
+    "type": "HAS_EVENT"
+   },
+   {
+    "source": "alert:0009",
+    "target": "host:WS-007",
+    "type": "INVOLVES"
+   },
+   {
+    "source": "evt:0009-1",
+    "target": "domain:windowsupdate.microsoft.com",
+    "type": "MENTIONS"
+   }
+  ]
+ },
+ "actions": [
+  {
+   "id": "act:1",
+   "type": "no_action",
+   "target_id": null,
+   "reason": "The event is a normal Windows Update process and no malicious activity is detected. [attack:M1051]",
+   "policy_valid": true,
+   "policy_reasons": []
+  }
+ ],
+ "steps": [
+  {
+   "agent": "single",
+   "status": "completed",
+   "started_at": "2026-12-24T18:46:41.347583Z",
+   "duration_ms": 18445.088899999973,
+   "summary": "Out of scope: not enough evidence for a verdict",
+   "tool_calls": [
+    {
+     "name": "retrieve",
+     "arguments": {
+      "query": "Software Update Service Contacting Update Server\nWindows Update process making outbound connections to Microsoft update endpoints. Normal behavior.",
+      "mode": "hybrid",
+      "k": 5
+     },
+     "ok": true,
+     "error": null,
+     "duration_ms": 108.84179999993648
+    },
+    {
+     "name": "add_alert",
+     "arguments": {
+      "alert_id": "alert:0009"
+     },
+     "ok": true,
+     "error": null,
+     "duration_ms": 0.7603000003655325
+    },
+    {
+     "name": "neighbors",
+     "arguments": {
+      "node_id": "alert:0009",
+      "depth": 2,
+      "limit": 40
+     },
+     "ok": true,
+     "error": null,
+     "duration_ms": 0.2696999999898253
+    },
+    {
+     "name": "lookup_indicators",
+     "arguments": {
+      "alert_id": "alert:0009"
+     },
+     "ok": true,
+     "error": null,
+     "duration_ms": 0.016200000573007856
+    }
+   ],
+   "error": null
+  }
+ ],
+ "model": "cybersoc-dev",
+ "latency_ms": 18450.083300000188,
+ "error": null,
+ "metadata": {
+  "prompts": [
+   "single.v1:3b11bf9f"
+  ],
+  "repairs": 0,
+  "evidence_cut": 0,
+  "model_calls": 1,
+  "prompt_tokens": 1281,
+  "completion_tokens": 108,
+  "ttft_ms": [],
+  "input_flags": [],
+  "invalid_citations": 0,
+  "invalid_citation_ids": [],
+  "invalid_techniques": 0,
+  "unsupported_claims": 0,
+  "rejected_actions": 0,
+  "forced_out_of_scope": false,
+  "prompt_versions": {
+   "triage": 1,
+   "investigation": 1,
+   "response": 1,
+   "single": 1
+  }
+ }
+}

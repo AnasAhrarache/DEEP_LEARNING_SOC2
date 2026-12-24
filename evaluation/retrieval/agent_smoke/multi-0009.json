@@ -1,0 +1,272 @@
+{
+ "id": "inv:0009-3f6fae",
+ "alert_id": "alert:0009",
+ "status": "completed",
+ "config": {
+  "agent_mode": "multi",
+  "retrieval_mode": "hybrid",
+  "top_k": 5,
+  "max_tokens": 512,
+  "temperature": 0.0,
+  "seed": 42,
+  "question": null
+ },
+ "analysis": {
+  "verdict": "benign",
+  "severity": "low",
+  "technique_ids": [],
+  "evidence_ids": [],
+  "summary": "Out of scope: the analysis cited no event of this alert, so its verdict was not kept.",
+  "claims": [],
+  "confidence": 0.29,
+  "out_of_scope": true
+ },
+ "risk": {
+  "score": 0,
+  "level": "low",
+  "factors": [
+   "Out of scope: no verdict, so the risk is unknown and a human must decide"
+  ]
+ },
+ "retrieved": [
+  {
+   "id": "cve:CVE-2025-59287",
+   "kind": "cve",
+   "title": "Microsoft Windows Server Update Service (WSUS) Deserialization of Untrusted Data Vulnerability",
+   "text": "Microsoft Windows Server Update Service (WSUS) contains a deserialization of untrusted data vulnerability that allows for remote code execution.\nAffected product: Microsoft Windows. Known exploited since 2025-10-24. Used in ransomware campaigns: not known.",
+   "score": 0.991935,
+   "source": "cisa_kev",
+   "flags": []
+  },
+  {
+   "id": "attack:M1051",
+   "kind": "attack",
+   "title": "Update Software",
+   "text": "Software updates ensure systems are protected against known vulnerabilities by applying patches and upgrades provided by vendors. Regular updates reduce the attack surface and prevent adversaries from exploiting known security gaps. This includes patching operating systems, applications, drivers, and firmware. This mitigation can be implemented through the following measures:\nRegular Operating System Updates\n- Implementation: Apply the latest Windows security updates monthly using WSUS (Windows",
+   "score": 0.984127,
+   "source": "mitre_attack",
+   "flags": []
+  },
+  {
+   "id": "cve:CVE-2021-36948",
+   "kind": "cve",
+   "title": "Microsoft Windows Update Medic Service Privilege Escalation Vulnerability",
+   "text": "Microsoft Windows Update Medic Service contains an unspecified vulnerability that allows for privilege escalation.\nAffected product: Microsoft Windows. Known exploited since 2021-11-03. Used in ransomware campaigns: not known.",
+   "score": 0.976062,
+   "source": "cisa_kev",
+   "flags": []
+  },
+  {
+   "id": "cve:CVE-2020-0638",
+   "kind": "cve",
+   "title": "Microsoft Update Notification Manager Privilege Escalation Vulnerability",
+   "text": "Microsoft Update Notification Manager contains an unspecified vulnerability that allows for privilege escalation.\nAffected product: Microsoft Update Notification Manager. Known exploited since 2022-05-23. Used in ransomware campaigns: yes.",
+   "score": 0.953125,
+   "source": "cisa_kev",
+   "flags": []
+  },
+  {
+   "id": "cve:CVE-2026-81963",
+   "kind": "cve",
+   "title": "Microsoft Windows Link Following Vulnerability",
+   "text": "Microsoft Windows Update Stack contains a link following vulnerability that allows a local attacker to escalate privileges locally up to SYSTEM.\nAffected product: Microsoft Windows. Known exploited since 2026-09-08. Used in ransomware campaigns: not known.",
+   "score": 0.91776,
+   "source": "cisa_kev",
+   "flags": []
+  }
+ ],
+ "graph": {
+  "nodes": [
+   {
+    "id": "alert:0009",
+    "label": "Alert",
+    "properties": {
+     "title": "Software Update Service Contacting Update Server",
+     "timestamp": "2024-03-15T11:30:00+00:00"
+    }
+   },
+   {
+    "id": "evt:0009-1",
+    "label": "Event",
+    "properties": {
+     "title": "svchost.exe connecting to windowsupdate.microsoft.com:443",
+     "timestamp": "2024-03-15T11:30:00+00:00"
+    }
+   },
+   {
+    "id": "domain:windowsupdate.microsoft.com",
+    "label": "Domain",
+    "properties": {
+     "title": "windowsupdate.microsoft.com"
+    }
+   },
+   {
+    "id": "host:WS-007",
+    "label": "Host",
+    "properties": {
+     "title": "WS-007"
+    }
+   }
+  ],
+  "edges": [
+   {
+    "source": "alert:0009",
+    "target": "domain:windowsupdate.microsoft.com",
+    "type": "INVOLVES"
+   },
+   {
+    "source": "alert:0009",
+    "target": "evt:0009-1",
+    "type": "HAS_EVENT"
+   },
+   {
+    "source": "alert:0009",
+    "target": "host:WS-007",
+    "type": "INVOLVES"
+   },
+   {
+    "source": "evt:0009-1",
+    "target": "domain:windowsupdate.microsoft.com",
+    "type": "MENTIONS"
+   }
+  ]
+ },
+ "actions": [
+  {
+   "id": "act:1",
+   "type": "no_action",
+   "target_id": null,
+   "reason": "The alert is considered benign and no further action is required. [evt:0009-1, cve:CVE-2025-59287, attack:M1051, cve:CVE-2021-36948, cve:CVE-2020-0638, cve:CVE-2026-81963]",
+   "policy_valid": true,
+   "policy_reasons": []
+  }
+ ],
+ "steps": [
+  {
+   "agent": "triage",
+   "status": "completed",
+   "started_at": "2026-12-24T18:40:48.673570Z",
+   "duration_ms": 10039.852599999904,
+   "summary": "First opinion: true_positive, low. The alert describes a normal Windows Update process, but the specific port 443 is unusual and could indicate a potential security issue.",
+   "tool_calls": [],
+   "error": null
+  },
+  {
+   "agent": "rag",
+   "status": "completed",
+   "started_at": "2026-12-24T18:40:58.715983Z",
+   "duration_ms": 110.10869999972783,
+   "summary": "5 documents: cve:CVE-2025-59287, attack:M1051, cve:CVE-2021-36948, cve:CVE-2020-0638, cve:CVE-2026-81963",
+   "tool_calls": [
+    {
+     "name": "retrieve",
+     "arguments": {
+      "query": "Software Update Service Contacting Update Server\nWindows Update process making outbound connections to Microsoft update endpoints. Normal behavior.\nWindows Update svchost.exe 443",
+      "mode": "hybrid",
+      "k": 5
+     },
+     "ok": true,
+     "error": null,
+     "duration_ms": 109.90330000004178
+    }
+   ],
+   "error": null
+  },
+  {
+   "agent": "knowledge_graph",
+   "status": "completed",
+   "started_at": "2026-12-24T18:40:58.713736Z",
+   "duration_ms": 1.3189999999667634,
+   "summary": "4 nodes and 4 relations around the alert. Named in the alert: nothing known",
+   "tool_calls": [
+    {
+     "name": "add_alert",
+     "arguments": {
+      "alert_id": "alert:0009"
+     },
+     "ok": true,
+     "error": null,
+     "duration_ms": 0.7950999997774488
+    },
+    {
+     "name": "neighbors",
+     "arguments": {
+      "node_id": "alert:0009",
+      "depth": 2,
+      "limit": 40
+     },
+     "ok": true,
+     "error": null,
+     "duration_ms": 0.30450000031123636
+    }
+   ],
+   "error": null
+  },
+  {
+   "agent": "threat_intel",
+   "status": "completed",
+   "started_at": "2026-12-24T18:40:58.715983Z",
+   "duration_ms": 0.12340000012045493,
+   "summary": "No known indicator in this alert",
+   "tool_calls": [
+    {
+     "name": "lookup_indicators",
+     "arguments": {
+      "alert_id": "alert:0009"
+     },
+     "ok": true,
+     "error": null,
+     "duration_ms": 0.015199999324977398
+    }
+   ],
+   "error": null
+  },
+  {
+   "agent": "investigation",
+   "status": "completed",
+   "started_at": "2026-12-24T18:40:58.825953Z",
+   "duration_ms": 13673.428299999614,
+   "summary": "Out of scope: not enough evidence for a verdict",
+   "tool_calls": [],
+   "error": null
+  },
+  {
+   "agent": "response",
+   "status": "completed",
+   "started_at": "2026-12-24T18:41:12.499522Z",
+   "duration_ms": 20886.55540000036,
+   "summary": "Proposed: no_action",
+   "tool_calls": [],
+   "error": null
+  }
+ ],
+ "model": "cybersoc-dev",
+ "latency_ms": 44725.44000000016,
+ "error": null,
+ "metadata": {
+  "prompts": [
+   "triage.v1:2869eec5",
+   "investigation.v1:902dad8d",
+   "response.v1:b0caccf6"
+  ],
+  "repairs": 0,
+  "evidence_cut": 0,
+  "model_calls": 3,
+  "prompt_tokens": 2769,
+  "completion_tokens": 298,
+  "ttft_ms": [],
+  "input_flags": [],
+  "invalid_citations": 0,
+  "invalid_citation_ids": [],
+  "invalid_techniques": 0,
+  "unsupported_claims": 0,
+  "rejected_actions": 0,
+  "forced_out_of_scope": true,
+  "prompt_versions": {
+   "triage": 1,
+   "investigation": 1,
+   "response": 1,
+   "single": 1
+  }
+ }
+}
