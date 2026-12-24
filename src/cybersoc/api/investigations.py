@@ -210,7 +210,8 @@ class InvestigationService:
                 prompt_removed: bool = False) -> None:
         failed = inv is None or inv.status == "failed"
         actions = [] if failed else inv.actions
-        status = "failed" if failed else ("awaiting_approval" if actions else "completed")
+        to_decide = [a for a in actions if a.type != "no_action"]  # like the engine: nothing to approve
+        status = "failed" if failed else ("awaiting_approval" if to_decide else "completed")
         result = _clean_result(inv, self._redactor) if inv else None
         if failed:
             error = self._redactor.text(error or "The engine reported a failure without a reason")
