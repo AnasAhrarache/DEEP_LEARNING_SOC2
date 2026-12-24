@@ -3,7 +3,7 @@ import { useSearchParams } from 'react-router-dom'
 import { get, messageOf, useLoad, type AuditEntry, type Verification } from '../api'
 import { Empty, Failure, formatTime, Loading, Page } from '../components/ui'
 
-const TYPES = ['login', 'investigation', 'prompt', 'retrieval', 'decision', 'tool_call', 'approval', 'execution']
+const TYPES = ['login', 'investigation', 'input_blocked', 'prompt', 'retrieval', 'decision', 'tool_call', 'approval', 'execution']
 
 export function Audit() {
   const [params, setParams] = useSearchParams()

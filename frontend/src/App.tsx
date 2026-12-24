@@ -9,6 +9,7 @@ import { GraphExplorer } from './pages/GraphExplorer'
 import { Incident } from './pages/Incident'
 import { Incidents } from './pages/Incidents'
 import { Login } from './pages/Login'
+import { Monitoring } from './pages/Monitoring'
 
 export function MockBanner({ backends }: { backends: string[] }) {
   if (backends.length === 0) return null
@@ -39,6 +40,7 @@ function Shell({ user, onLogout }: { user: User; onLogout: () => void }) {
         <NavLink to="/incidents">Incidents</NavLink>
         <NavLink to="/graph">Knowledge graph</NavLink>
         <NavLink to="/approvals">Approvals</NavLink>
+        <NavLink to="/monitoring">Monitoring</NavLink>
         <NavLink to="/audit">Audit log</NavLink>
         <NavLink to="/experiments">Experiments</NavLink>
         <div className="account">{user.username}<span>{user.role}</span><button onClick={onLogout}>Sign out</button></div>
@@ -52,6 +54,7 @@ function Shell({ user, onLogout }: { user: User; onLogout: () => void }) {
             <Route path="/incidents/:alertId" element={<Incident user={user} />} />
             <Route path="/graph" element={<GraphExplorer />} />
             <Route path="/approvals" element={<Approvals user={user} system={system} />} />
+            <Route path="/monitoring" element={<Monitoring />} />
             <Route path="/audit" element={<Audit />} />
             <Route path="/experiments" element={<Experiments />} />
             <Route path="*" element={<Empty>This page does not exist.</Empty>} />

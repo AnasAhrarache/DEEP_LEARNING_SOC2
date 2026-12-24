@@ -48,6 +48,7 @@ export function Incident({ user }: { user: User }) {
   const alert = useLoad<AlertDetail>(`/alerts/${encodeURIComponent(alertId)}`)
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
+  const [question, setQuestion] = useState('')
   if (alert.loading) return <Loading what="the alert" />
   if (!alert.data) return <Failure message={alert.error ?? 'Unknown alert'} retry={alert.reload} />
   const { data } = alert
@@ -58,7 +59,10 @@ export function Incident({ user }: { user: User }) {
     setBusy(true)
     setError('')
     try {
-      const { id } = await post<{ id: string }>('/investigations', { alert_id: alertId })
+      const { id } = await post<{ id: string }>('/investigations', {
+        alert_id: alertId, config: question.trim() ? { question } : {},
+      })
+      setQuestion('')
       setParams({ investigation: id })
       alert.reload()
     } catch (e) {
@@ -78,6 +82,11 @@ export function Incident({ user }: { user: User }) {
       <p className="row">{data.entities.map((e) =>
         <Link key={e.id} className="source" to={`/graph?node=${encodeURIComponent(e.id)}`}>
           <span className="source-kind">{e.type}</span> {e.value}</Link>)}</p>
+      <label className="question">Ask about this alert
+        <textarea rows={2} maxLength={1000} value={question} disabled={busy || active}
+          onChange={(e) => setQuestion(e.target.value)} aria-describedby="question-help" />
+        <span id="question-help">Optional. It is sent when you start the investigation. Instructions to the assistant are
+          refused.</span></label>
       <div className="columns">
         <div>
           {selected
@@ -120,6 +129,7 @@ function InvestigationView({ id, user, onDone }: { id: string; user: User; onDon
     <>
       {data.is_mock && <p><Badge>Mock data</Badge> At least one component of this investigation was simulated.</p>}
       {data.status === 'failed' && <Failure message={`The investigation failed. ${data.error ?? ''}`} />}
+      {data.config.question && <section className="panel"><h2>Question asked</h2><p>{data.config.question}</p></section>}
       <AnalysisView investigation={data} />
       {data.actions.length > 0 && <section>
         <h2>Proposed action</h2>
