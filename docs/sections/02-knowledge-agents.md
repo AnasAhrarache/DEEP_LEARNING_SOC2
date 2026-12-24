@@ -168,18 +168,40 @@ database through `TEST_NEO4J_URI` and `TEST_NEO4J_PASSWORD`, because it replaces
 
 That comparison passed on 24 December 2026 with Neo4j 5 Community: `evaluation/retrieval/results/neo4j_parity.txt`.
 
-**Functional check with a real model** (`qwen2.5:3b`, 11 sample alerts, both agent modes). The first run finished without
-an error, but it showed a bug: evidence and claims were optional in the answer format, the model left them out, and the
-review refused 17 of the 22 verdicts. Some real attacks then ended with `no_action`. We kept this run in
-`evaluation/retrieval/agent_smoke_first_run/` and fixed the cause. The second run is saved in
-`evaluation/retrieval/agent_smoke/`. If that folder does not exist, it is **not run** yet.
+**Functional check with a real model** (`qwen2.5:3b` on a laptop without GPU, 11 sample alerts, 24 December 2026).
+This is not a performance result: the alerts are few, they were used during development, and each ran once.
+
+| | Multi-agent | Single agent |
+|---|---|---|
+| Finished without an error | 11 of 11 | 11 of 11 |
+| Same verdict as the label | 9 of 11 | 9 of 11 |
+| Invented source ids, removed by the review | 2 | 2 |
+| Time per alert | 41 to 78 s | 28 to 59 s |
+
+The eight real attacks were recognised in both modes. Both modes called the authorised scan "benign" instead of "false
+positive". Multi-agent said "out of scope" for the normal software update. The single agent gave a verdict on the alert
+with too little evidence, where the label is out of scope. The raw answers are in `evaluation/retrieval/agent_smoke/`.
+
+What the runs taught us:
+
+1. **First run** (`agent_smoke_first_run/`): evidence was optional in the answer format, so the model left it out and the
+   review refused 17 of the 22 verdicts. Every field is now required.
+2. **Second run:** the model used T1110 (brute force) for alerts of another kind. Our prompt gave "T1110" as an example.
+   Version 3 of the prompts gives no real technique as an example.
+3. **Second run:** in single-agent mode, alert 0001, the model wrote that the user "has administrator rights" and cited
+   the brute force playbook. The playbook only says to escalate **if** this is the case; no event says it. The source is
+   real, but the claim is false. Such claims are now counted in `metadata["claims_without_event"]`.
+4. In multi-agent mode, alert 0001 got severity "low" and a risk of 11, although a login succeeded after the failures. The
+   risk formula depends on the severity and confidence given by the model.
+
+Points 2 and 3 were changed **after** the second run. Prompts version 3 have not been run with a real model yet.
 
 ## 8. Limits
 
 - MiniLM is a small, general, English model. It was not trained on security text.
 - Alert links use official names and a few abbreviations. An attack described in other words is found by the vector
   search, not by the graph.
-- The review checks that a cited source **exists**, not that it really supports the sentence.
+- The review checks that a cited source **exists**, not that it really supports the sentence. Section 7 shows a real case.
 - The threat intelligence is mostly fictional and matches exact values only.
 - The number of tokens is estimated from the number of characters.
 - After a timeout, the request to the model may continue in the background until the server ends it.
