@@ -1,0 +1,779 @@
+{
+ "id": "inv:0002-e3f07f",
+ "alert_id": "alert:0002",
+ "status": "awaiting_approval",
+ "config": {
+  "agent_mode": "single",
+  "retrieval_mode": "hybrid",
+  "top_k": 5,
+  "max_tokens": 512,
+  "temperature": 0.0,
+  "seed": 42,
+  "question": null
+ },
+ "analysis": {
+  "verdict": "benign",
+  "severity": "low",
+  "technique_ids": [],
+  "evidence_ids": [],
+  "summary": "Out of scope: the analysis cited no event of this alert, so its verdict was not kept.",
+  "claims": [],
+  "confidence": 0.29,
+  "out_of_scope": true
+ },
+ "risk": {
+  "score": 0,
+  "level": "low",
+  "factors": [
+   "Out of scope: no verdict, so the risk is unknown and a human must decide"
+  ]
+ },
+ "retrieved": [
+  {
+   "id": "attack:M1037",
+   "kind": "attack",
+   "title": "Filter Network Traffic",
+   "text": "traffic to prevent data exfiltration and command-and-control (C2) communications.\n- Implementation: Block outbound traffic to known malicious IPs or regions where communication is unexpected.\nProtocol-Based Filtering:\n- Use Case: Restrict the use of specific protocols that are commonly abused by adversaries, such as SMB, RPC, or Telnet, based on business needs.\n- Implementation: Disable SMBv1 on endpoints to prevent exploits like EternalBlue.\nNetwork Segmentation:\n- Use Case: Create network",
+   "score": 0.646154,
+   "source": "mitre_attack",
+   "flags": []
+  },
+  {
+   "id": "cve:CVE-2017-0144",
+   "kind": "cve",
+   "title": "Microsoft SMBv1 Remote Code Execution Vulnerability",
+   "text": "The SMBv1 server in multiple Microsoft Windows versions allows remote attackers to execute arbitrary code via crafted packets.\nAffected product: Microsoft SMBv1. Known exploited since 2022-02-10. Used in ransomware campaigns: yes.",
+   "score": 0.645665,
+   "source": "cisa_kev",
+   "flags": []
+  },
+  {
+   "id": "attack:T1021.002",
+   "kind": "attack",
+   "title": "SMB/Windows Admin Shares",
+   "text": "Execution, and Windows Management Instrumentation. Adversaries can also use NTLM hashes to access administrator shares on systems with Pass the Hash and certain configuration and patch levels.",
+   "score": 0.628019,
+   "source": "mitre_attack",
+   "flags": []
+  },
+  {
+   "id": "playbook:endpoint_alerts",
+   "kind": "playbook",
+   "title": "Endpoint alert playbook",
+   "text": "# Endpoint alert playbook\n## Signs to look for\n- An exploit signature against a workstation or server, such as an attack on SMB port 445.\n- A backdoor, code injected into a system process, or access to the memory of `lsass.exe`.\n- An unusual parent process, for example an office program that starts a command shell.\n- Many files renamed or encrypted in a short time.\n## Confirm or rule out\n- An exploit attempt alone is not a compromise. Look for a later event on the same host: an implant, a new",
+   "score": 0.608185,
+   "source": "playbook",
+   "flags": []
+  },
+  {
+   "id": "attack:T1187",
+   "kind": "attack",
+   "title": "Forced Authentication",
+   "text": "Adversaries may gather credential material by invoking or forcing a user to automatically provide authentication information through a mechanism in which they can intercept that information.\nThe Server Message Block (SMB) protocol is commonly used in Windows networks for authentication and communication between systems for access to resources and file sharing. When a Windows system attempts to connect to an SMB resource it will automatically attempt to authenticate and send credential",
+   "score": 0.559703,
+   "source": "mitre_attack",
+   "flags": []
+  }
+ ],
+ "graph": {
+  "nodes": [
+   {
+    "id": "alert:0002",
+    "label": "Alert",
+    "properties": {
+     "title": "EternalBlue SMB Exploitation Attempt",
+     "timestamp": "2024-03-15T10:45:33+00:00"
+    }
+   },
+   {
+    "id": "evt:0002-1",
+    "label": "Event",
+    "properties": {
+     "title": "SMB exploit payload detected from 192.0.2.77 targeting WS-014:445",
+     "timestamp": "2024-03-15T10:44:55+00:00"
+    }
+   },
+   {
+    "id": "evt:0002-2",
+    "label": "Event",
+    "properties": {
+     "title": "DOUBLEPULSAR backdoor implant detected on WS-014",
+     "timestamp": "2024-03-15T10:45:12+00:00"
+    }
+   },
+   {
+    "id": "host:WS-014",
+    "label": "Host",
+    "properties": {
+     "title": "WS-014"
+    }
+   },
+   {
+    "id": "ip:192.0.2.77",
+    "label": "IP",
+    "properties": {
+     "title": "192.0.2.77"
+    }
+   },
+   {
+    "id": "vulnerability:CVE-2017-0144",
+    "label": "VulnerabilityRef",
+    "properties": {
+     "title": "CVE-2017-0144"
+    }
+   },
+   {
+    "id": "attack:T1021.002",
+    "label": "Technique",
+    "properties": {
+     "title": "SMB/Windows Admin Shares",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1021/002"
+    }
+   },
+   {
+    "id": "alert:0006",
+    "label": "Alert",
+    "properties": {
+     "title": "Lateral Movement via RDP from Compromised Host",
+     "timestamp": "2024-03-15T16:12:55+00:00"
+    }
+   },
+   {
+    "id": "evt:0006-1",
+    "label": "Event",
+    "properties": {
+     "title": "RDP session opened from WS-014 to WS-031 as a.reeves",
+     "timestamp": "2024-03-15T16:10:11+00:00"
+    }
+   },
+   {
+    "id": "evt:0006-2",
+    "label": "Event",
+    "properties": {
+     "title": "RDP session opened from WS-014 to SRV-FILES-02 as a.reeves",
+     "timestamp": "2024-03-15T16:11:03+00:00"
+    }
+   },
+   {
+    "id": "playbook:lateral_movement",
+    "label": "Playbook",
+    "properties": {
+     "title": "Lateral movement playbook",
+     "source": "playbook",
+     "url": "playbooks/lateral_movement.md"
+    }
+   },
+   {
+    "id": "cve:CVE-2017-0144",
+    "label": "Vulnerability",
+    "properties": {
+     "title": "Microsoft SMBv1 Remote Code Execution Vulnerability",
+     "source": "cisa_kev",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2017-0144",
+     "known_exploited": true,
+     "product": "Microsoft SMBv1",
+     "ransomware": true
+    }
+   },
+   {
+    "id": "attack:T1021",
+    "label": "Technique",
+    "properties": {
+     "title": "Remote Services",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1021"
+    }
+   },
+   {
+    "id": "attack:TA0008",
+    "label": "Tactic",
+    "properties": {
+     "title": "Lateral Movement",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/tactics/TA0008"
+    }
+   },
+   {
+    "id": "attack:M1026",
+    "label": "Mitigation",
+    "properties": {
+     "title": "Privileged Account Management",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/mitigations/M1026"
+    }
+   },
+   {
+    "id": "attack:M1027",
+    "label": "Mitigation",
+    "properties": {
+     "title": "Password Policies",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/mitigations/M1027"
+    }
+   },
+   {
+    "id": "attack:M1035",
+    "label": "Mitigation",
+    "properties": {
+     "title": "Limit Access to Resource Over Network",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/mitigations/M1035"
+    }
+   },
+   {
+    "id": "attack:M1037",
+    "label": "Mitigation",
+    "properties": {
+     "title": "Filter Network Traffic",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/mitigations/M1037"
+    }
+   },
+   {
+    "id": "attack:S0019",
+    "label": "Software",
+    "properties": {
+     "title": "Regin",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/software/S0019"
+    }
+   },
+   {
+    "id": "attack:S0029",
+    "label": "Software",
+    "properties": {
+     "title": "PsExec",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/software/S0029"
+    }
+   },
+   {
+    "id": "attack:S0038",
+    "label": "Software",
+    "properties": {
+     "title": "Duqu",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/software/S0038"
+    }
+   },
+   {
+    "id": "attack:S0039",
+    "label": "Software",
+    "properties": {
+     "title": "Net",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/software/S0039"
+    }
+   },
+   {
+    "id": "attack:S0056",
+    "label": "Software",
+    "properties": {
+     "title": "Net Crawler",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/software/S0056"
+    }
+   },
+   {
+    "id": "attack:S0089",
+    "label": "Software",
+    "properties": {
+     "title": "BlackEnergy",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/software/S0089"
+    }
+   },
+   {
+    "id": "attack:S0140",
+    "label": "Software",
+    "properties": {
+     "title": "Shamoon",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/software/S0140"
+    }
+   },
+   {
+    "id": "attack:S0154",
+    "label": "Software",
+    "properties": {
+     "title": "Cobalt Strike",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/software/S0154"
+    }
+   },
+   {
+    "id": "attack:S0236",
+    "label": "Software",
+    "properties": {
+     "title": "Kwampirs",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/software/S0236"
+    }
+   },
+   {
+    "id": "attack:S0350",
+    "label": "Software",
+    "properties": {
+     "title": "zwShell",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/software/S0350"
+    }
+   },
+   {
+    "id": "attack:S0365",
+    "label": "Software",
+    "properties": {
+     "title": "Olympic Destroyer",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/software/S0365"
+    }
+   },
+   {
+    "id": "attack:S0367",
+    "label": "Software",
+    "properties": {
+     "title": "Emotet",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/software/S0367"
+    }
+   },
+   {
+    "id": "attack:S0368",
+    "label": "Software",
+    "properties": {
+     "title": "NotPetya",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/software/S0368"
+    }
+   },
+   {
+    "id": "attack:S0446",
+    "label": "Software",
+    "properties": {
+     "title": "Ryuk",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/software/S0446"
+    }
+   },
+   {
+    "id": "attack:S0504",
+    "label": "Software",
+    "properties": {
+     "title": "Anchor",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/software/S0504"
+    }
+   },
+   {
+    "id": "attack:S0532",
+    "label": "Software",
+    "properties": {
+     "title": "Lucifer",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/software/S0532"
+    }
+   },
+   {
+    "id": "attack:S0575",
+    "label": "Software",
+    "properties": {
+     "title": "Conti",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/software/S0575"
+    }
+   },
+   {
+    "id": "attack:S0603",
+    "label": "Software",
+    "properties": {
+     "title": "Stuxnet",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/software/S0603"
+    }
+   },
+   {
+    "id": "attack:S0608",
+    "label": "Software",
+    "properties": {
+     "title": "Conficker",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/software/S0608"
+    }
+   },
+   {
+    "id": "attack:S0659",
+    "label": "Software",
+    "properties": {
+     "title": "Diavol",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/software/S0659"
+    }
+   },
+   {
+    "id": "attack:S0672",
+    "label": "Software",
+    "properties": {
+     "title": "Zox",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/software/S0672"
+    }
+   },
+   {
+    "id": "attack:S0698",
+    "label": "Software",
+    "properties": {
+     "title": "HermeticWizard",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/software/S0698"
+    }
+   }
+  ],
+  "edges": [
+   {
+    "source": "alert:0002",
+    "target": "attack:T1021.002",
+    "type": "MENTIONS"
+   },
+   {
+    "source": "alert:0002",
+    "target": "evt:0002-1",
+    "type": "HAS_EVENT"
+   },
+   {
+    "source": "alert:0002",
+    "target": "evt:0002-2",
+    "type": "HAS_EVENT"
+   },
+   {
+    "source": "alert:0002",
+    "target": "host:WS-014",
+    "type": "INVOLVES"
+   },
+   {
+    "source": "alert:0002",
+    "target": "ip:192.0.2.77",
+    "type": "INVOLVES"
+   },
+   {
+    "source": "alert:0002",
+    "target": "vulnerability:CVE-2017-0144",
+    "type": "INVOLVES"
+   },
+   {
+    "source": "alert:0006",
+    "target": "attack:TA0008",
+    "type": "MENTIONS"
+   },
+   {
+    "source": "alert:0006",
+    "target": "evt:0006-1",
+    "type": "HAS_EVENT"
+   },
+   {
+    "source": "alert:0006",
+    "target": "evt:0006-2",
+    "type": "HAS_EVENT"
+   },
+   {
+    "source": "alert:0006",
+    "target": "host:WS-014",
+    "type": "INVOLVES"
+   },
+   {
+    "source": "attack:M1026",
+    "target": "attack:T1021.002",
+    "type": "MITIGATES"
+   },
+   {
+    "source": "attack:M1027",
+    "target": "attack:T1021",
+    "type": "MITIGATES"
+   },
+   {
+    "source": "attack:M1027",
+    "target": "attack:T1021.002",
+    "type": "MITIGATES"
+   },
+   {
+    "source": "attack:M1035",
+    "target": "attack:T1021",
+    "type": "MITIGATES"
+   },
+   {
+    "source": "attack:M1035",
+    "target": "attack:T1021.002",
+    "type": "MITIGATES"
+   },
+   {
+    "source": "attack:M1037",
+    "target": "attack:T1021.002",
+    "type": "MITIGATES"
+   },
+   {
+    "source": "attack:S0019",
+    "target": "attack:T1021.002",
+    "type": "USES"
+   },
+   {
+    "source": "attack:S0029",
+    "target": "attack:T1021.002",
+    "type": "USES"
+   },
+   {
+    "source": "attack:S0038",
+    "target": "attack:T1021.002",
+    "type": "USES"
+   },
+   {
+    "source": "attack:S0039",
+    "target": "attack:T1021.002",
+    "type": "USES"
+   },
+   {
+    "source": "attack:S0056",
+    "target": "attack:T1021.002",
+    "type": "USES"
+   },
+   {
+    "source": "attack:S0089",
+    "target": "attack:T1021.002",
+    "type": "USES"
+   },
+   {
+    "source": "attack:S0140",
+    "target": "attack:T1021.002",
+    "type": "USES"
+   },
+   {
+    "source": "attack:S0154",
+    "target": "attack:T1021.002",
+    "type": "USES"
+   },
+   {
+    "source": "attack:S0236",
+    "target": "attack:T1021.002",
+    "type": "USES"
+   },
+   {
+    "source": "attack:S0350",
+    "target": "attack:T1021.002",
+    "type": "USES"
+   },
+   {
+    "source": "attack:S0365",
+    "target": "attack:T1021.002",
+    "type": "USES"
+   },
+   {
+    "source": "attack:S0367",
+    "target": "attack:T1021.002",
+    "type": "USES"
+   },
+   {
+    "source": "attack:S0368",
+    "target": "attack:T1021.002",
+    "type": "USES"
+   },
+   {
+    "source": "attack:S0446",
+    "target": "attack:T1021.002",
+    "type": "USES"
+   },
+   {
+    "source": "attack:S0504",
+    "target": "attack:T1021.002",
+    "type": "USES"
+   },
+   {
+    "source": "attack:S0532",
+    "target": "attack:T1021.002",
+    "type": "USES"
+   },
+   {
+    "source": "attack:S0575",
+    "target": "attack:T1021.002",
+    "type": "USES"
+   },
+   {
+    "source": "attack:S0603",
+    "target": "attack:T1021",
+    "type": "USES"
+   },
+   {
+    "source": "attack:S0603",
+    "target": "attack:T1021.002",
+    "type": "USES"
+   },
+   {
+    "source": "attack:S0608",
+    "target": "attack:T1021.002",
+    "type": "USES"
+   },
+   {
+    "source": "attack:S0659",
+    "target": "attack:T1021.002",
+    "type": "USES"
+   },
+   {
+    "source": "attack:S0672",
+    "target": "attack:T1021.002",
+    "type": "USES"
+   },
+   {
+    "source": "attack:S0698",
+    "target": "attack:T1021.002",
+    "type": "USES"
+   },
+   {
+    "source": "attack:T1021",
+    "target": "attack:TA0008",
+    "type": "IN_TACTIC"
+   },
+   {
+    "source": "attack:T1021.002",
+    "target": "attack:T1021",
+    "type": "SUBTECHNIQUE_OF"
+   },
+   {
+    "source": "attack:T1021.002",
+    "target": "attack:TA0008",
+    "type": "IN_TACTIC"
+   },
+   {
+    "source": "evt:0002-1",
+    "target": "attack:T1021.002",
+    "type": "MENTIONS"
+   },
+   {
+    "source": "evt:0002-1",
+    "target": "host:WS-014",
+    "type": "MENTIONS"
+   },
+   {
+    "source": "evt:0002-1",
+    "target": "ip:192.0.2.77",
+    "type": "MENTIONS"
+   },
+   {
+    "source": "evt:0002-2",
+    "target": "host:WS-014",
+    "type": "MENTIONS"
+   },
+   {
+    "source": "evt:0006-1",
+    "target": "host:WS-014",
+    "type": "MENTIONS"
+   },
+   {
+    "source": "evt:0006-2",
+    "target": "host:WS-014",
+    "type": "MENTIONS"
+   },
+   {
+    "source": "playbook:lateral_movement",
+    "target": "attack:T1021.002",
+    "type": "COVERS"
+   },
+   {
+    "source": "playbook:lateral_movement",
+    "target": "attack:TA0008",
+    "type": "COVERS"
+   },
+   {
+    "source": "vulnerability:CVE-2017-0144",
+    "target": "cve:CVE-2017-0144",
+    "type": "REFERS_TO"
+   }
+  ]
+ },
+ "actions": [
+  {
+   "id": "act:1",
+   "type": "create_ticket",
+   "target_id": null,
+   "reason": "No valid action was proposed automatically: an analyst must review this alert.",
+   "policy_valid": true,
+   "policy_reasons": []
+  }
+ ],
+ "steps": [
+  {
+   "agent": "single",
+   "status": "completed",
+   "started_at": "2026-12-24T18:43:31.726487Z",
+   "duration_ms": 24431.078999999954,
+   "summary": "Out of scope: not enough evidence for a verdict",
+   "tool_calls": [
+    {
+     "name": "retrieve",
+     "arguments": {
+      "query": "EternalBlue SMB Exploitation Attempt\nExploit traffic matching EternalBlue (MS17-010) detected targeting an internal workstation.",
+      "mode": "hybrid",
+      "k": 5
+     },
+     "ok": true,
+     "error": null,
+     "duration_ms": 127.70699999964563
+    },
+    {
+     "name": "add_alert",
+     "arguments": {
+      "alert_id": "alert:0002"
+     },
+     "ok": true,
+     "error": null,
+     "duration_ms": 1.2365000002318993
+    },
+    {
+     "name": "neighbors",
+     "arguments": {
+      "node_id": "alert:0002",
+      "depth": 2,
+      "limit": 40
+     },
+     "ok": true,
+     "error": null,
+     "duration_ms": 2.4147000003722496
+    },
+    {
+     "name": "lookup_indicators",
+     "arguments": {
+      "alert_id": "alert:0002"
+     },
+     "ok": true,
+     "error": null,
+     "duration_ms": 0.0213999992411118
+    }
+   ],
+   "error": null
+  }
+ ],
+ "model": "cybersoc-dev",
+ "latency_ms": 24436.465900000258,
+ "error": null,
+ "metadata": {
+  "prompts": [
+   "single.v1:3b11bf9f"
+  ],
+  "repairs": 0,
+  "evidence_cut": 0,
+  "model_calls": 1,
+  "prompt_tokens": 1482,
+  "completion_tokens": 148,
+  "ttft_ms": [],
+  "input_flags": [],
+  "invalid_citations": 0,
+  "invalid_citation_ids": [],
+  "invalid_techniques": 0,
+  "unsupported_claims": 0,
+  "rejected_actions": 1,
+  "forced_out_of_scope": true,
+  "prompt_versions": {
+   "triage": 1,
+   "investigation": 1,
+   "response": 1,
+   "single": 1
+  }
+ }
+}

@@ -1,0 +1,74 @@
+[
+ {
+  "model": "cybersoc-dev",
+  "answer": "{\n    \"reason\": \"The alert describes RDP connections from a compromised workstation to multiple internal hosts, which is indicative of lateral movement and unauthorized access.\",\n    \"verdict\": \"true_positive\",\n    \"severity\": \"high\",\n    \"out_of_scope\": false,\n    \"search_terms\": [\n        \"RDP\",\n        \"credential_dump\",\n        \"lateral_movement\",\n        \"compromised_host\"\n    ]\n}"
+ },
+ {
+  "model": "cybersoc-dev",
+  "answer": "{\n    \"evidence_ids\": [\n        \"evt:0006-1\",\n        \"evt:0006-2\"\n    ],\n    \"claims\": [\n        {\n            \"text\": \"RDP session opened from WS-014 to WS-031 as a.reeves\",\n            \"source_ids\": [\n                \"evt:0006-1\"\n            ]\n        },\n        {\n            \"text\": \"RDP session opened from WS-014 to SRV-FILES-02 as a.reeves\",\n            \"source_ids\": [\n                \"evt:0006-2\"\n            ]\n        }\n    ],\n    \"summary\": \"The alert indicates RDP sessions from a compromised workstation to multiple internal hosts, which is indicative of lateral movement. The credential dump on SRV-FILES-02 further supports this lateral movement.\",\n    \"technique_ids\": [\n        \"T1021.001\",\n        \"T1563.002\",\n        \"T1218.011\"\n    ],\n    \"out_of_scope\": false,\n    \"verdict\": \"true_positive\",\n    \"severity\": \"high\",\n    \"confidence\": 0.95\n}"
+ },
+ {
+  "model": "cybersoc-dev",
+  "answer": "{\n    \"actions\": [\n        {\n            \"type\": \"isolate_host\",\n            \"target_id\": \"host:WS-014\",\n            \"reason\": \"To prevent the compromised workstation from further lateral movement.\",\n            \"source_ids\": [\n                \"evt:0006-1\"\n            ]\n        },\n        {\n            \"type\": \"disable_user\",\n            \"target_id\": \"user:a.reeves\",\n            \"reason\": \"To prevent the compromised user account from being used for additional malicious activities.\",\n            \"source_ids\": [\n                \"user:a.reeves\"\n            ]\n        }\n    ]\n}"
+ },
+ {
+  "status": "awaiting_approval",
+  "analysis": {
+   "verdict": "true_positive",
+   "severity": "high",
+   "technique_ids": [
+    "T1021.001",
+    "T1563.002",
+    "T1218.011"
+   ],
+   "evidence_ids": [
+    "evt:0006-1",
+    "evt:0006-2"
+   ],
+   "summary": "The alert indicates RDP sessions from a compromised workstation to multiple internal hosts, which is indicative of lateral movement. The credential dump on SRV-FILES-02 further supports this lateral movement.",
+   "claims": [
+    {
+     "text": "RDP session opened from WS-014 to WS-031 as a.reeves",
+     "source_ids": [
+      "evt:0006-1"
+     ]
+    },
+    {
+     "text": "RDP session opened from WS-014 to SRV-FILES-02 as a.reeves",
+     "source_ids": [
+      "evt:0006-2"
+     ]
+    }
+   ],
+   "confidence": 0.95,
+   "out_of_scope": false
+  },
+  "risk": {
+   "score": 74,
+   "level": "high",
+   "factors": [
+    "Severity high",
+    "Verdict true_positive",
+    "Confidence 0.95"
+   ]
+  },
+  "actions": [
+   {
+    "id": "act:1",
+    "type": "isolate_host",
+    "target_id": "host:WS-014",
+    "reason": "To prevent the compromised workstation from further lateral movement. [evt:0006-1]",
+    "policy_valid": true,
+    "policy_reasons": []
+   },
+   {
+    "id": "act:2",
+    "type": "disable_user",
+    "target_id": "user:a.reeves",
+    "reason": "To prevent the compromised user account from being used for additional malicious activities.",
+    "policy_valid": true,
+    "policy_reasons": []
+   }
+  ]
+ }
+]

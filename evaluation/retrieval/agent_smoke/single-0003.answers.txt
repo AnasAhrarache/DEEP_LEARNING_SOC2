@@ -1,0 +1,74 @@
+[
+ {
+  "model": "cybersoc-dev",
+  "answer": "{\n    \"evidence_ids\": [\"evt:0003-1\", \"evt:0003-2\", \"evt:0003-3\"],\n    \"claims\": [\n        {\n            \"text\": \"DNS query for update-svc.corp-cdn.net from WS-022.\",\n            \"source_ids\": [\"evt:0003-1\"]\n        },\n        {\n            \"text\": \"HTTPS connection to 203.0.113.88:443 from WS-022 (60s interval).\",\n            \"source_ids\": [\"evt:0003-2\"]\n        },\n        {\n            \"text\": \"17 beaconing connections observed in past hour, jitter <5%.\",\n            \"source_ids\": [\"evt:0003-3\"]\n        }\n    ],\n    \"summary\": \"The host WS-022 is making regular HTTPS connections to a known malicious domain, indicative of a C2 beacon operation.\",\n    \"technique_ids\": [\"T1665\", \"T1090.001\", \"T1110\"],\n    \"out_of_scope\": false,\n    \"verdict\": \"true_positive\",\n    \"severity\": \"high\",\n    \"confidence\": 0.9,\n    \"actions\": [\n        {\n            \"type\": \"block_ip\",\n            \"target_id\": \"ip:203.0.113.88\",\n            \"reason\": \"Block the IP address to prevent further malicious traffic.\",\n            \"source_ids\": [\"attack:T1665\"]\n        },\n        {\n            \"type\": \"isolate_host\",\n            \"target_id\": \"host:WS-022\",\n            \"reason\": \"Isolate the host to prevent lateral movement and further malicious activity.\",\n            \"source_ids\": [\"attack:T1090.001\"]\n        }\n    ]\n}"
+ },
+ {
+  "status": "awaiting_approval",
+  "analysis": {
+   "verdict": "true_positive",
+   "severity": "high",
+   "technique_ids": [
+    "T1665",
+    "T1090.001",
+    "T1110"
+   ],
+   "evidence_ids": [
+    "evt:0003-1",
+    "evt:0003-2",
+    "evt:0003-3"
+   ],
+   "summary": "The host WS-022 is making regular HTTPS connections to a known malicious domain, indicative of a C2 beacon operation.",
+   "claims": [
+    {
+     "text": "DNS query for update-svc.corp-cdn.net from WS-022.",
+     "source_ids": [
+      "evt:0003-1"
+     ]
+    },
+    {
+     "text": "HTTPS connection to 203.0.113.88:443 from WS-022 (60s interval).",
+     "source_ids": [
+      "evt:0003-2"
+     ]
+    },
+    {
+     "text": "17 beaconing connections observed in past hour, jitter <5%.",
+     "source_ids": [
+      "evt:0003-3"
+     ]
+    }
+   ],
+   "confidence": 0.9,
+   "out_of_scope": false
+  },
+  "risk": {
+   "score": 78,
+   "level": "high",
+   "factors": [
+    "Severity high",
+    "Verdict true_positive",
+    "Confidence 0.90",
+    "Threat-intelligence match: update-svc.corp-cdn.net, 203.0.113.88"
+   ]
+  },
+  "actions": [
+   {
+    "id": "act:1",
+    "type": "block_ip",
+    "target_id": "ip:203.0.113.88",
+    "reason": "Block the IP address to prevent further malicious traffic. [attack:T1665]",
+    "policy_valid": true,
+    "policy_reasons": []
+   },
+   {
+    "id": "act:2",
+    "type": "isolate_host",
+    "target_id": "host:WS-022",
+    "reason": "Isolate the host to prevent lateral movement and further malicious activity. [attack:T1090.001]",
+    "policy_valid": true,
+    "policy_reasons": []
+   }
+  ]
+ }
+]

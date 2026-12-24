@@ -1,0 +1,65 @@
+[
+ {
+  "model": "cybersoc-dev",
+  "answer": "{\n    \"reason\": \"Multiple failed authentication attempts detected against the VPN gateway from a single external IP, indicating a brute force attack attempt.\",\n    \"verdict\": \"true_positive\",\n    \"severity\": \"low\",\n    \"out_of_scope\": false,\n    \"search_terms\": [\n        \"brute force attack\",\n        \"failed login\",\n        \"VPN gateway\",\n        \"external IP\"\n    ]\n}"
+ },
+ {
+  "model": "cybersoc-dev",
+  "answer": "{\n    \"evidence_ids\": [\"evt:0001-1\", \"evt:0001-2\"],\n    \"claims\": [\n        {\n            \"text\": \"Failed login attempts for user j.carter from 198.51.100.42.\",\n            \"source_ids\": [\"evt:0001-1\", \"evt:0001-2\"]\n        },\n        {\n            \"text\": \"Successful login for user j.carter from 198.51.100.42.\",\n            \"source_ids\": [\"evt:0001-3\"]\n        }\n    ],\n    \"summary\": \"Multiple failed login attempts suggest a brute force attack, which is a low severity issue given the successful login.\",\n    \"technique_ids\": [\"T1110\"],\n    \"out_of_scope\": false,\n    \"verdict\": \"true_positive\",\n    \"severity\": \"low\",\n    \"confidence\": 0.3\n}"
+ },
+ {
+  "model": "cybersoc-dev",
+  "answer": "{\n    \"actions\": [\n        {\n            \"type\": \"block_ip\",\n            \"target_id\": \"ip:198.51.100.42\",\n            \"reason\": \"To prevent further brute force attempts from the same external IP address.\",\n            \"source_ids\": [\n                \"evt:0001-1\",\n                \"evt:0001-2\"\n            ]\n        }\n    ]\n}"
+ },
+ {
+  "status": "awaiting_approval",
+  "analysis": {
+   "verdict": "true_positive",
+   "severity": "low",
+   "technique_ids": [
+    "T1110"
+   ],
+   "evidence_ids": [
+    "evt:0001-1",
+    "evt:0001-2"
+   ],
+   "summary": "Multiple failed login attempts suggest a brute force attack, which is a low severity issue given the successful login.",
+   "claims": [
+    {
+     "text": "Failed login attempts for user j.carter from 198.51.100.42.",
+     "source_ids": [
+      "evt:0001-1",
+      "evt:0001-2"
+     ]
+    },
+    {
+     "text": "Successful login for user j.carter from 198.51.100.42.",
+     "source_ids": [
+      "evt:0001-3"
+     ]
+    }
+   ],
+   "confidence": 0.3,
+   "out_of_scope": false
+  },
+  "risk": {
+   "score": 11,
+   "level": "low",
+   "factors": [
+    "Severity low",
+    "Verdict true_positive",
+    "Confidence 0.30"
+   ]
+  },
+  "actions": [
+   {
+    "id": "act:1",
+    "type": "block_ip",
+    "target_id": "ip:198.51.100.42",
+    "reason": "To prevent further brute force attempts from the same external IP address. [evt:0001-1, evt:0001-2]",
+    "policy_valid": true,
+    "policy_reasons": []
+   }
+  ]
+ }
+]

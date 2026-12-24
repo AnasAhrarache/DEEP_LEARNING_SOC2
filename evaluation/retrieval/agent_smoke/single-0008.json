@@ -1,0 +1,253 @@
+{
+ "id": "inv:0008-8188ba",
+ "alert_id": "alert:0008",
+ "status": "completed",
+ "config": {
+  "agent_mode": "single",
+  "retrieval_mode": "hybrid",
+  "top_k": 5,
+  "max_tokens": 512,
+  "temperature": 0.0,
+  "seed": 42,
+  "question": null
+ },
+ "analysis": {
+  "verdict": "benign",
+  "severity": "low",
+  "technique_ids": [
+   "T1595.002",
+   "T1595.001",
+   "T1046",
+   "T1596.005"
+  ],
+  "evidence_ids": [
+   "evt:0008-1"
+  ],
+  "summary": "The alert describes a typical vulnerability scan performed by an authorized host. The scan includes common ports and is at a typical rate for such scans.",
+  "claims": [
+   {
+    "text": "The scan was performed by the authorized vulnerability scanner host.",
+    "source_ids": [
+     "attack:T1595.002"
+    ]
+   },
+   {
+    "text": "The scan includes common ports like 22, 80, and 443, which are typically scanned by vulnerability scanners.",
+    "source_ids": [
+     "attack:T1595.002"
+    ]
+   },
+   {
+    "text": "The scan rate is high (500pps), which is typical for vulnerability scanning.",
+    "source_ids": [
+     "evt:0008-1"
+    ]
+   }
+  ],
+  "confidence": 0.3,
+  "out_of_scope": false
+ },
+ "risk": {
+  "score": 2,
+  "level": "low",
+  "factors": [
+   "Severity low",
+   "Verdict benign",
+   "Confidence 0.30"
+  ]
+ },
+ "retrieved": [
+  {
+   "id": "attack:T1595.002",
+   "kind": "attack",
+   "title": "Vulnerability Scanning",
+   "text": "Victim Host Information that can be used to identify more commonly known, exploitable vulnerabilities. Vulnerability scans typically harvest running software and version numbers via server banners, listening ports, or other network artifacts. Information from these scans may reveal opportunities for other forms of reconnaissance (ex: Search Open Websites/Domains or Search Open Technical Databases), establishing operational resources (ex: Develop Capabilities or Obtain Capabilities), and/or",
+   "score": 1.0,
+   "source": "mitre_attack",
+   "flags": []
+  },
+  {
+   "id": "attack:T1046",
+   "kind": "attack",
+   "title": "Network Service Discovery",
+   "text": "Adversaries may attempt to get a listing of services running on remote hosts and local network infrastructure devices, including those that may be vulnerable to remote software exploitation. Common methods to acquire this information include port, vulnerability, and/or wordlist scans using tools that are brought onto a system.\nWithin cloud environments, adversaries may attempt to discover services running on other cloud hosts. Additionally, if the cloud environment is connected to an",
+   "score": 0.968254,
+   "source": "mitre_attack",
+   "flags": []
+  },
+  {
+   "id": "attack:M1016",
+   "kind": "attack",
+   "title": "Vulnerability Scanning",
+   "text": "Vulnerability scanning involves the automated or manual assessment of systems, applications, and networks to identify misconfigurations, unpatched software, or other security weaknesses. The process helps prioritize remediation efforts by classifying vulnerabilities based on risk and impact, reducing the likelihood of exploitation by adversaries. This mitigation can be implemented through the following measures:\nProactive Identification of Vulnerabilities\n- Implementation: Use tools like Nessus",
+   "score": 0.961166,
+   "source": "mitre_attack",
+   "flags": []
+  },
+  {
+   "id": "attack:T1595.001",
+   "kind": "attack",
+   "title": "Scanning IP Blocks",
+   "text": "about hosts assigned these addresses. Scans may range from simple pings (ICMP requests and responses) to more nuanced scans that may reveal host software/versions via server banners or other network artifacts. Information from these scans may reveal opportunities for other forms of reconnaissance (ex: Search Open Websites/Domains or Search Open Technical Databases), establishing operational resources (ex: Develop Capabilities or Obtain Capabilities), and/or initial access (ex: External Remote",
+   "score": 0.945793,
+   "source": "mitre_attack",
+   "flags": []
+  },
+  {
+   "id": "attack:T1596.005",
+   "kind": "attack",
+   "title": "Scan Databases",
+   "text": "opportunities for other forms of reconnaissance (ex: Active Scanning or Search Open Websites/Domains), establishing operational resources (ex: Develop Capabilities or Obtain Capabilities), and/or initial access (ex: External Remote Services or Exploit Public-Facing Application).",
+   "score": 0.915547,
+   "source": "mitre_attack",
+   "flags": []
+  }
+ ],
+ "graph": {
+  "nodes": [
+   {
+    "id": "alert:0008",
+    "label": "Alert",
+    "properties": {
+     "title": "Internal Vulnerability Scan Detected",
+     "timestamp": "2024-03-15T09:00:00+00:00"
+    }
+   },
+   {
+    "id": "evt:0008-1",
+    "label": "Event",
+    "properties": {
+     "title": "TCP SYN scan from 192.0.2.5 across /24 subnet",
+     "timestamp": "2024-03-15T09:00:00+00:00"
+    }
+   },
+   {
+    "id": "host:VULN-SCAN-01",
+    "label": "Host",
+    "properties": {
+     "title": "VULN-SCAN-01"
+    }
+   },
+   {
+    "id": "ip:192.0.2.5",
+    "label": "IP",
+    "properties": {
+     "title": "192.0.2.5"
+    }
+   }
+  ],
+  "edges": [
+   {
+    "source": "alert:0008",
+    "target": "evt:0008-1",
+    "type": "HAS_EVENT"
+   },
+   {
+    "source": "alert:0008",
+    "target": "host:VULN-SCAN-01",
+    "type": "INVOLVES"
+   },
+   {
+    "source": "alert:0008",
+    "target": "ip:192.0.2.5",
+    "type": "INVOLVES"
+   },
+   {
+    "source": "evt:0008-1",
+    "target": "ip:192.0.2.5",
+    "type": "MENTIONS"
+   }
+  ]
+ },
+ "actions": [
+  {
+   "id": "act:1",
+   "type": "no_action",
+   "target_id": null,
+   "reason": "The scan is a typical vulnerability scan and does not indicate any malicious activity.",
+   "policy_valid": true,
+   "policy_reasons": []
+  }
+ ],
+ "steps": [
+  {
+   "agent": "single",
+   "status": "completed",
+   "started_at": "2026-12-24T19:13:03.033223Z",
+   "duration_ms": 44324.307599999884,
+   "summary": "benign, low, 3 sourced claims, confidence 0.30",
+   "tool_calls": [
+    {
+     "name": "retrieve",
+     "arguments": {
+      "query": "Internal Vulnerability Scan Detected\nPort scan and service enumeration from the authorized vulnerability scanner host.",
+      "mode": "hybrid",
+      "k": 5
+     },
+     "ok": true,
+     "error": null,
+     "duration_ms": 89.18569999968895
+    },
+    {
+     "name": "add_alert",
+     "arguments": {
+      "alert_id": "alert:0008"
+     },
+     "ok": true,
+     "error": null,
+     "duration_ms": 0.7955000000947621
+    },
+    {
+     "name": "neighbors",
+     "arguments": {
+      "node_id": "alert:0008",
+      "depth": 2,
+      "limit": 40
+     },
+     "ok": true,
+     "error": null,
+     "duration_ms": 0.20790000053239055
+    },
+    {
+     "name": "lookup_indicators",
+     "arguments": {
+      "alert_id": "alert:0008"
+     },
+     "ok": true,
+     "error": null,
+     "duration_ms": 0.012399999832268804
+    }
+   ],
+   "error": null
+  }
+ ],
+ "model": "cybersoc-dev",
+ "latency_ms": 44329.23169999958,
+ "error": null,
+ "metadata": {
+  "prompts": [
+   "single.v2:1bbf0487"
+  ],
+  "repairs": 0,
+  "evidence_cut": 0,
+  "model_calls": 1,
+  "prompt_tokens": 1423,
+  "completion_tokens": 331,
+  "ttft_ms": [],
+  "input_flags": [],
+  "invalid_citations": 1,
+  "invalid_citation_ids": [
+   "playbook:001"
+  ],
+  "invalid_techniques": 0,
+  "unsupported_claims": 0,
+  "rejected_actions": 0,
+  "forced_out_of_scope": false,
+  "prompt_versions": {
+   "triage": 1,
+   "investigation": 2,
+   "response": 2,
+   "single": 2
+  }
+ }
+}

@@ -1,0 +1,962 @@
+{
+ "id": "inv:0001-b733eb",
+ "alert_id": "alert:0001",
+ "status": "awaiting_approval",
+ "config": {
+  "agent_mode": "multi",
+  "retrieval_mode": "hybrid",
+  "top_k": 5,
+  "max_tokens": 512,
+  "temperature": 0.0,
+  "seed": 42,
+  "question": null
+ },
+ "analysis": {
+  "verdict": "benign",
+  "severity": "low",
+  "technique_ids": [],
+  "evidence_ids": [],
+  "summary": "Out of scope: The alert describes multiple failed login attempts but does not provide evidence of a successful attack or unauthorized access. The events are consistent with a brute force attack, but the lack of a successful login attempt and the absence of other suspicious activities make it difficult to confirm a true positive.",
+  "claims": [],
+  "confidence": 0.29,
+  "out_of_scope": true
+ },
+ "risk": {
+  "score": 0,
+  "level": "low",
+  "factors": [
+   "Out of scope: no verdict, so the risk is unknown and a human must decide"
+  ]
+ },
+ "retrieved": [
+  {
+   "id": "playbook:brute_force",
+   "kind": "playbook",
+   "title": "Brute force playbook",
+   "text": "after the failures, until the password is reset.\n2. Use `block_ip` when the source is external and the attempts continue.\n3. Use `create_ticket` to reset the password, enable multi-factor authentication and review what the account did.\n4. Do not isolate a VPN gateway or a domain controller: it would disconnect every user.\n## Escalate when\n- The account has administrator rights, or several accounts had a success.\n- The account was used on other hosts after the login.\n## Related ATT&CK techniques",
+   "score": 0.994624,
+   "source": "playbook",
+   "flags": []
+  },
+  {
+   "id": "attack:T1110",
+   "kind": "attack",
+   "title": "Brute Force",
+   "text": "gathered from other post-compromise behaviors such as OS Credential Dumping, Account Discovery, or Password Policy Discovery. Adversaries may also combine brute forcing activity with behaviors such as External Remote Services as part of Initial Access.\nIf an adversary guesses the correct password but fails to log in to a compromised account due to location-based conditional access policies, they may change their infrastructure until they match the victim’s location and therefore bypass those",
+   "score": 0.641414,
+   "source": "mitre_attack",
+   "flags": []
+  },
+  {
+   "id": "cve:CVE-2026-50751",
+   "kind": "cve",
+   "title": "Check Point Security Gateway Improper Authentication Vulnerability",
+   "text": "Check Point Security Gateway contains an improper authentication vulnerability in IKEv1 key exchange that could allow an unauthenticated remote attacker to bypass user authentication and establish a remote access VPN connection without a valid user password.\nAffected product: Check Point Security Gateway. Known exploited since 2026-06-08. Used in ransomware campaigns: yes.",
+   "score": 0.640778,
+   "source": "cisa_kev",
+   "flags": []
+  },
+  {
+   "id": "attack:M1018",
+   "kind": "attack",
+   "title": "User Account Management",
+   "text": "- Implementation: Configure account lockout thresholds (e.g., lock accounts after five failed login attempts). Set lockout durations to a minimum of 15 minutes.\n- Use Case: Mitigates automated attack techniques that rely on repeated login attempts.\nMulti-Factor Authentication (MFA) for High-Risk Accounts\n- Implementation: Require MFA for all administrative accounts and high-risk users. Use MFA mechanisms like hardware tokens, authenticator apps, or biometrics.\n- Use Case: Prevents unauthorized",
+   "score": 0.64046,
+   "source": "mitre_attack",
+   "flags": []
+  },
+  {
+   "id": "attack:M1032",
+   "kind": "attack",
+   "title": "Multi-factor Authentication",
+   "text": "Secure Legacy Systems:\n- Integrate MFA solutions with older systems using third-party tools like Duo Security or Thales SafeNet.\n- Enable RADIUS/NPS servers to facilitate MFA for VPNs, RDP, and other network logins.\nMonitoring and Alerting:\n- Use SIEM tools to monitor failed MFA attempts, login anomalies, or brute-force attempts against MFA systems.\n- Implement alerts for suspicious MFA activities, such as repeated failed codes or new device registrations.\nTraining and Policy Enforcement:\n-",
+   "score": 0.64046,
+   "source": "mitre_attack",
+   "flags": []
+  }
+ ],
+ "graph": {
+  "nodes": [
+   {
+    "id": "alert:0001",
+    "label": "Alert",
+    "properties": {
+     "title": "Brute Force Attack on VPN Gateway",
+     "timestamp": "2024-03-15T08:23:11+00:00"
+    }
+   },
+   {
+    "id": "evt:0001-1",
+    "label": "Event",
+    "properties": {
+     "title": "Failed login for user j.carter from 198.51.100.42",
+     "timestamp": "2024-03-15T08:20:01+00:00"
+    }
+   },
+   {
+    "id": "evt:0001-2",
+    "label": "Event",
+    "properties": {
+     "title": "Failed login for user j.carter from 198.51.100.42 (attempt 15)",
+     "timestamp": "2024-03-15T08:21:14+00:00"
+    }
+   },
+   {
+    "id": "evt:0001-3",
+    "label": "Event",
+    "properties": {
+     "title": "Successful login for user j.carter from 198.51.100.42",
+     "timestamp": "2024-03-15T08:23:09+00:00"
+    }
+   },
+   {
+    "id": "host:VPN-GW-01",
+    "label": "Host",
+    "properties": {
+     "title": "VPN-GW-01"
+    }
+   },
+   {
+    "id": "ip:198.51.100.42",
+    "label": "IP",
+    "properties": {
+     "title": "198.51.100.42"
+    }
+   },
+   {
+    "id": "user:j.carter",
+    "label": "User",
+    "properties": {
+     "title": "j.carter"
+    }
+   },
+   {
+    "id": "attack:T1110",
+    "label": "Technique",
+    "properties": {
+     "title": "Brute Force",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1110"
+    }
+   },
+   {
+    "id": "playbook:brute_force",
+    "label": "Playbook",
+    "properties": {
+     "title": "Brute force playbook",
+     "source": "playbook",
+     "url": "playbooks/brute_force.md"
+    }
+   },
+   {
+    "id": "attack:T1110.001",
+    "label": "Technique",
+    "properties": {
+     "title": "Password Guessing",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1110/001"
+    }
+   },
+   {
+    "id": "attack:T1110.002",
+    "label": "Technique",
+    "properties": {
+     "title": "Password Cracking",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1110/002"
+    }
+   },
+   {
+    "id": "attack:T1110.003",
+    "label": "Technique",
+    "properties": {
+     "title": "Password Spraying",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1110/003"
+    }
+   },
+   {
+    "id": "attack:T1110.004",
+    "label": "Technique",
+    "properties": {
+     "title": "Credential Stuffing",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1110/004"
+    }
+   },
+   {
+    "id": "attack:TA0006",
+    "label": "Tactic",
+    "properties": {
+     "title": "Credential Access",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/tactics/TA0006"
+    }
+   },
+   {
+    "id": "attack:M1018",
+    "label": "Mitigation",
+    "properties": {
+     "title": "User Account Management",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/mitigations/M1018"
+    }
+   },
+   {
+    "id": "attack:M1027",
+    "label": "Mitigation",
+    "properties": {
+     "title": "Password Policies",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/mitigations/M1027"
+    }
+   },
+   {
+    "id": "attack:M1032",
+    "label": "Mitigation",
+    "properties": {
+     "title": "Multi-factor Authentication",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/mitigations/M1032"
+    }
+   },
+   {
+    "id": "attack:M1036",
+    "label": "Mitigation",
+    "properties": {
+     "title": "Account Use Policies",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/mitigations/M1036"
+    }
+   },
+   {
+    "id": "attack:S0220",
+    "label": "Software",
+    "properties": {
+     "title": "Chaos",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/software/S0220"
+    }
+   },
+   {
+    "id": "attack:S0378",
+    "label": "Software",
+    "properties": {
+     "title": "PoshC2",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/software/S0378"
+    }
+   },
+   {
+    "id": "attack:S0488",
+    "label": "Software",
+    "properties": {
+     "title": "CrackMapExec",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/software/S0488"
+    }
+   },
+   {
+    "id": "attack:S0572",
+    "label": "Software",
+    "properties": {
+     "title": "Caterpillar WebShell",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/software/S0572"
+    }
+   },
+   {
+    "id": "attack:S0583",
+    "label": "Software",
+    "properties": {
+     "title": "Pysa",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/software/S0583"
+    }
+   },
+   {
+    "id": "attack:S0599",
+    "label": "Software",
+    "properties": {
+     "title": "Kinsing",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/software/S0599"
+    }
+   },
+   {
+    "id": "attack:S0650",
+    "label": "Software",
+    "properties": {
+     "title": "QakBot",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/software/S0650"
+    }
+   },
+   {
+    "id": "attack:G0007",
+    "label": "Group",
+    "properties": {
+     "title": "APT28",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/groups/G0007"
+    }
+   },
+   {
+    "id": "attack:G0010",
+    "label": "Group",
+    "properties": {
+     "title": "Turla",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/groups/G0010"
+    }
+   },
+   {
+    "id": "attack:G0035",
+    "label": "Group",
+    "properties": {
+     "title": "Dragonfly",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/groups/G0035"
+    }
+   },
+   {
+    "id": "attack:G0049",
+    "label": "Group",
+    "properties": {
+     "title": "OilRig",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/groups/G0049"
+    }
+   },
+   {
+    "id": "attack:G0053",
+    "label": "Group",
+    "properties": {
+     "title": "FIN5",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/groups/G0053"
+    }
+   },
+   {
+    "id": "attack:G0082",
+    "label": "Group",
+    "properties": {
+     "title": "APT38",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/groups/G0082"
+    }
+   },
+   {
+    "id": "attack:G0087",
+    "label": "Group",
+    "properties": {
+     "title": "APT39",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/groups/G0087"
+    }
+   },
+   {
+    "id": "attack:G0096",
+    "label": "Group",
+    "properties": {
+     "title": "APT41",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/groups/G0096"
+    }
+   },
+   {
+    "id": "attack:G0105",
+    "label": "Group",
+    "properties": {
+     "title": "DarkVishnya",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/groups/G0105"
+    }
+   },
+   {
+    "id": "attack:G0117",
+    "label": "Group",
+    "properties": {
+     "title": "Fox Kitten",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/groups/G0117"
+    }
+   },
+   {
+    "id": "attack:G1001",
+    "label": "Group",
+    "properties": {
+     "title": "HEXANE",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/groups/G1001"
+    }
+   },
+   {
+    "id": "attack:G1003",
+    "label": "Group",
+    "properties": {
+     "title": "Ember Bear",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/groups/G1003"
+    }
+   },
+   {
+    "id": "attack:G1030",
+    "label": "Group",
+    "properties": {
+     "title": "Agrius",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/groups/G1030"
+    }
+   },
+   {
+    "id": "attack:G1053",
+    "label": "Group",
+    "properties": {
+     "title": "Storm-0501",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/groups/G1053"
+    }
+   },
+   {
+    "id": "attack:G1055",
+    "label": "Group",
+    "properties": {
+     "title": "VOID MANTICORE",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/groups/G1055"
+    }
+   }
+  ],
+  "edges": [
+   {
+    "source": "alert:0001",
+    "target": "attack:T1110",
+    "type": "MENTIONS"
+   },
+   {
+    "source": "alert:0001",
+    "target": "evt:0001-1",
+    "type": "HAS_EVENT"
+   },
+   {
+    "source": "alert:0001",
+    "target": "evt:0001-2",
+    "type": "HAS_EVENT"
+   },
+   {
+    "source": "alert:0001",
+    "target": "evt:0001-3",
+    "type": "HAS_EVENT"
+   },
+   {
+    "source": "alert:0001",
+    "target": "host:VPN-GW-01",
+    "type": "INVOLVES"
+   },
+   {
+    "source": "alert:0001",
+    "target": "ip:198.51.100.42",
+    "type": "INVOLVES"
+   },
+   {
+    "source": "alert:0001",
+    "target": "user:j.carter",
+    "type": "INVOLVES"
+   },
+   {
+    "source": "attack:G0007",
+    "target": "attack:T1110",
+    "type": "USES"
+   },
+   {
+    "source": "attack:G0007",
+    "target": "attack:T1110.001",
+    "type": "USES"
+   },
+   {
+    "source": "attack:G0007",
+    "target": "attack:T1110.003",
+    "type": "USES"
+   },
+   {
+    "source": "attack:G0010",
+    "target": "attack:T1110",
+    "type": "USES"
+   },
+   {
+    "source": "attack:G0035",
+    "target": "attack:S0488",
+    "type": "USES"
+   },
+   {
+    "source": "attack:G0035",
+    "target": "attack:T1110",
+    "type": "USES"
+   },
+   {
+    "source": "attack:G0035",
+    "target": "attack:T1110.002",
+    "type": "USES"
+   },
+   {
+    "source": "attack:G0049",
+    "target": "attack:T1110",
+    "type": "USES"
+   },
+   {
+    "source": "attack:G0053",
+    "target": "attack:T1110",
+    "type": "USES"
+   },
+   {
+    "source": "attack:G0082",
+    "target": "attack:T1110",
+    "type": "USES"
+   },
+   {
+    "source": "attack:G0087",
+    "target": "attack:S0488",
+    "type": "USES"
+   },
+   {
+    "source": "attack:G0087",
+    "target": "attack:T1110",
+    "type": "USES"
+   },
+   {
+    "source": "attack:G0096",
+    "target": "attack:T1110",
+    "type": "USES"
+   },
+   {
+    "source": "attack:G0105",
+    "target": "attack:T1110",
+    "type": "USES"
+   },
+   {
+    "source": "attack:G0117",
+    "target": "attack:T1110",
+    "type": "USES"
+   },
+   {
+    "source": "attack:G1001",
+    "target": "attack:S0378",
+    "type": "USES"
+   },
+   {
+    "source": "attack:G1001",
+    "target": "attack:T1110",
+    "type": "USES"
+   },
+   {
+    "source": "attack:G1001",
+    "target": "attack:T1110.003",
+    "type": "USES"
+   },
+   {
+    "source": "attack:G1003",
+    "target": "attack:S0488",
+    "type": "USES"
+   },
+   {
+    "source": "attack:G1003",
+    "target": "attack:T1110",
+    "type": "USES"
+   },
+   {
+    "source": "attack:G1003",
+    "target": "attack:T1110.003",
+    "type": "USES"
+   },
+   {
+    "source": "attack:G1030",
+    "target": "attack:T1110",
+    "type": "USES"
+   },
+   {
+    "source": "attack:G1030",
+    "target": "attack:T1110.003",
+    "type": "USES"
+   },
+   {
+    "source": "attack:G1053",
+    "target": "attack:T1110",
+    "type": "USES"
+   },
+   {
+    "source": "attack:G1055",
+    "target": "attack:T1110",
+    "type": "USES"
+   },
+   {
+    "source": "attack:G1055",
+    "target": "attack:T1110.001",
+    "type": "USES"
+   },
+   {
+    "source": "attack:G1055",
+    "target": "attack:T1110.004",
+    "type": "USES"
+   },
+   {
+    "source": "attack:M1018",
+    "target": "attack:T1110",
+    "type": "MITIGATES"
+   },
+   {
+    "source": "attack:M1018",
+    "target": "attack:T1110.004",
+    "type": "MITIGATES"
+   },
+   {
+    "source": "attack:M1027",
+    "target": "attack:T1110",
+    "type": "MITIGATES"
+   },
+   {
+    "source": "attack:M1027",
+    "target": "attack:T1110.001",
+    "type": "MITIGATES"
+   },
+   {
+    "source": "attack:M1027",
+    "target": "attack:T1110.002",
+    "type": "MITIGATES"
+   },
+   {
+    "source": "attack:M1027",
+    "target": "attack:T1110.003",
+    "type": "MITIGATES"
+   },
+   {
+    "source": "attack:M1027",
+    "target": "attack:T1110.004",
+    "type": "MITIGATES"
+   },
+   {
+    "source": "attack:M1032",
+    "target": "attack:T1110",
+    "type": "MITIGATES"
+   },
+   {
+    "source": "attack:M1032",
+    "target": "attack:T1110.001",
+    "type": "MITIGATES"
+   },
+   {
+    "source": "attack:M1032",
+    "target": "attack:T1110.002",
+    "type": "MITIGATES"
+   },
+   {
+    "source": "attack:M1032",
+    "target": "attack:T1110.003",
+    "type": "MITIGATES"
+   },
+   {
+    "source": "attack:M1032",
+    "target": "attack:T1110.004",
+    "type": "MITIGATES"
+   },
+   {
+    "source": "attack:M1036",
+    "target": "attack:T1110",
+    "type": "MITIGATES"
+   },
+   {
+    "source": "attack:M1036",
+    "target": "attack:T1110.001",
+    "type": "MITIGATES"
+   },
+   {
+    "source": "attack:M1036",
+    "target": "attack:T1110.003",
+    "type": "MITIGATES"
+   },
+   {
+    "source": "attack:M1036",
+    "target": "attack:T1110.004",
+    "type": "MITIGATES"
+   },
+   {
+    "source": "attack:S0220",
+    "target": "attack:T1110",
+    "type": "USES"
+   },
+   {
+    "source": "attack:S0378",
+    "target": "attack:T1110",
+    "type": "USES"
+   },
+   {
+    "source": "attack:S0488",
+    "target": "attack:T1110",
+    "type": "USES"
+   },
+   {
+    "source": "attack:S0488",
+    "target": "attack:T1110.001",
+    "type": "USES"
+   },
+   {
+    "source": "attack:S0488",
+    "target": "attack:T1110.003",
+    "type": "USES"
+   },
+   {
+    "source": "attack:S0572",
+    "target": "attack:T1110",
+    "type": "USES"
+   },
+   {
+    "source": "attack:S0583",
+    "target": "attack:T1110",
+    "type": "USES"
+   },
+   {
+    "source": "attack:S0599",
+    "target": "attack:T1110",
+    "type": "USES"
+   },
+   {
+    "source": "attack:S0650",
+    "target": "attack:T1110",
+    "type": "USES"
+   },
+   {
+    "source": "attack:T1110",
+    "target": "attack:TA0006",
+    "type": "IN_TACTIC"
+   },
+   {
+    "source": "attack:T1110.001",
+    "target": "attack:T1110",
+    "type": "SUBTECHNIQUE_OF"
+   },
+   {
+    "source": "attack:T1110.001",
+    "target": "attack:TA0006",
+    "type": "IN_TACTIC"
+   },
+   {
+    "source": "attack:T1110.002",
+    "target": "attack:T1110",
+    "type": "SUBTECHNIQUE_OF"
+   },
+   {
+    "source": "attack:T1110.002",
+    "target": "attack:TA0006",
+    "type": "IN_TACTIC"
+   },
+   {
+    "source": "attack:T1110.003",
+    "target": "attack:T1110",
+    "type": "SUBTECHNIQUE_OF"
+   },
+   {
+    "source": "attack:T1110.003",
+    "target": "attack:TA0006",
+    "type": "IN_TACTIC"
+   },
+   {
+    "source": "attack:T1110.004",
+    "target": "attack:T1110",
+    "type": "SUBTECHNIQUE_OF"
+   },
+   {
+    "source": "attack:T1110.004",
+    "target": "attack:TA0006",
+    "type": "IN_TACTIC"
+   },
+   {
+    "source": "evt:0001-1",
+    "target": "ip:198.51.100.42",
+    "type": "MENTIONS"
+   },
+   {
+    "source": "evt:0001-1",
+    "target": "user:j.carter",
+    "type": "MENTIONS"
+   },
+   {
+    "source": "evt:0001-2",
+    "target": "ip:198.51.100.42",
+    "type": "MENTIONS"
+   },
+   {
+    "source": "evt:0001-2",
+    "target": "user:j.carter",
+    "type": "MENTIONS"
+   },
+   {
+    "source": "evt:0001-3",
+    "target": "ip:198.51.100.42",
+    "type": "MENTIONS"
+   },
+   {
+    "source": "evt:0001-3",
+    "target": "user:j.carter",
+    "type": "MENTIONS"
+   },
+   {
+    "source": "playbook:brute_force",
+    "target": "attack:T1110",
+    "type": "COVERS"
+   },
+   {
+    "source": "playbook:brute_force",
+    "target": "attack:T1110.001",
+    "type": "COVERS"
+   },
+   {
+    "source": "playbook:brute_force",
+    "target": "attack:T1110.003",
+    "type": "COVERS"
+   },
+   {
+    "source": "playbook:brute_force",
+    "target": "attack:T1110.004",
+    "type": "COVERS"
+   }
+  ]
+ },
+ "actions": [
+  {
+   "id": "act:1",
+   "type": "create_ticket",
+   "target_id": null,
+   "reason": "No valid action was proposed automatically: an analyst must review this alert.",
+   "policy_valid": true,
+   "policy_reasons": []
+  }
+ ],
+ "steps": [
+  {
+   "agent": "triage",
+   "status": "completed",
+   "started_at": "2026-12-24T18:33:51.744381Z",
+   "duration_ms": 17222.788500000206,
+   "summary": "First opinion: out of scope. The alert describes multiple failed login attempts, but the successful login event suggests the user was authorized after the failed attempts.",
+   "tool_calls": [],
+   "error": null
+  },
+  {
+   "agent": "rag",
+   "status": "completed",
+   "started_at": "2026-12-24T18:34:08.977208Z",
+   "duration_ms": 870.6650999993144,
+   "summary": "5 documents: playbook:brute_force, attack:T1110, cve:CVE-2026-50751, attack:M1018, attack:M1032",
+   "tool_calls": [
+    {
+     "name": "retrieve",
+     "arguments": {
+      "query": "Brute Force Attack on VPN Gateway\nMultiple failed authentication attempts detected against the VPN gateway from a single external IP.\nfailed login successful login VPN-GW-01 user j.carter 198.51.100.42",
+      "mode": "hybrid",
+      "k": 5
+     },
+     "ok": true,
+     "error": null,
+     "duration_ms": 870.518799999445
+    }
+   ],
+   "error": null
+  },
+  {
+   "agent": "knowledge_graph",
+   "status": "completed",
+   "started_at": "2026-12-24T18:34:08.972882Z",
+   "duration_ms": 4.9941999996008235,
+   "summary": "40 nodes and 78 relations around the alert. Named in the alert: attack:T1110",
+   "tool_calls": [
+    {
+     "name": "add_alert",
+     "arguments": {
+      "alert_id": "alert:0001"
+     },
+     "ok": true,
+     "error": null,
+     "duration_ms": 1.0555999997450272
+    },
+    {
+     "name": "neighbors",
+     "arguments": {
+      "node_id": "alert:0001",
+      "depth": 2,
+      "limit": 40
+     },
+     "ok": true,
+     "error": null,
+     "duration_ms": 2.4880000000848668
+    }
+   ],
+   "error": null
+  },
+  {
+   "agent": "threat_intel",
+   "status": "completed",
+   "started_at": "2026-12-24T18:34:08.977208Z",
+   "duration_ms": 0.1019000001178938,
+   "summary": "No known indicator in this alert",
+   "tool_calls": [
+    {
+     "name": "lookup_indicators",
+     "arguments": {
+      "alert_id": "alert:0001"
+     },
+     "ok": true,
+     "error": null,
+     "duration_ms": 0.01900000006571645
+    }
+   ],
+   "error": null
+  },
+  {
+   "agent": "investigation",
+   "status": "completed",
+   "started_at": "2026-12-24T18:34:09.848074Z",
+   "duration_ms": 19640.50700000007,
+   "summary": "Out of scope: not enough evidence for a verdict",
+   "tool_calls": [],
+   "error": null
+  },
+  {
+   "agent": "response",
+   "status": "completed",
+   "started_at": "2026-12-24T18:34:29.487698Z",
+   "duration_ms": 18455.397699999594,
+   "summary": "Proposed: create_ticket",
+   "tool_calls": [],
+   "error": null
+  }
+ ],
+ "model": "cybersoc-dev",
+ "latency_ms": 56214.86730000015,
+ "error": null,
+ "metadata": {
+  "prompts": [
+   "triage.v1:2869eec5",
+   "investigation.v1:902dad8d",
+   "response.v1:b0caccf6"
+  ],
+  "repairs": 0,
+  "evidence_cut": 0,
+  "model_calls": 3,
+  "prompt_tokens": 3686,
+  "completion_tokens": 286,
+  "ttft_ms": [],
+  "input_flags": [],
+  "invalid_citations": 0,
+  "invalid_citation_ids": [],
+  "invalid_techniques": 0,
+  "unsupported_claims": 0,
+  "rejected_actions": 1,
+  "forced_out_of_scope": false,
+  "prompt_versions": {
+   "triage": 1,
+   "investigation": 1,
+   "response": 1,
+   "single": 1
+  }
+ }
+}

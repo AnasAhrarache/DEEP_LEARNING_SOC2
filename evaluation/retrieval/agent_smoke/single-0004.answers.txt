@@ -1,0 +1,65 @@
+[
+ {
+  "model": "cybersoc-dev",
+  "answer": "{\n    \"evidence_ids\": [\"evt:0004-1\", \"evt:0004-2\"],\n    \"claims\": [\n        {\n            \"text\": \"The email subject is 'Urgent: March Invoice', which is unexpected and urgent.\",\n            \"source_ids\": [\"evt:0004-1\"]\n        },\n        {\n            \"text\": \"The attachment 'Invoice_March2024.xlsm' matches known phishing kit indicators.\",\n            \"source_ids\": [\"threat_intel:fict-invoice-kit\"]\n        },\n        {\n            \"text\": \"The macro execution was blocked by the antivirus, indicating a malicious attachment.\",\n            \"source_ids\": [\"evt:0004-2\"]\n        }\n    ],\n    \"summary\": \"The email with a macro-enabled document matching known phishing indicators was delivered to the finance team. The attachment was blocked by the antivirus, suggesting a malicious intent.\",\n    \"technique_ids\": [\"T1566.001\", \"T1566\", \"T1566.002\"],\n    \"out_of_scope\": false,\n    \"verdict\": \"true_positive\",\n    \"severity\": \"high\",\n    \"confidence\": 0.9,\n    \"actions\": [\n        {\n            \"type\": \"create_ticket\",\n            \"target_id\": null,\n            \"reason\": \"Report the incident to the incident response team for further investigation and mitigation.\",\n            \"source_ids\": [\"playbook:phishing\"]\n        }\n    ]\n}"
+ },
+ {
+  "status": "awaiting_approval",
+  "analysis": {
+   "verdict": "true_positive",
+   "severity": "high",
+   "technique_ids": [
+    "T1566.001",
+    "T1566",
+    "T1566.002"
+   ],
+   "evidence_ids": [
+    "evt:0004-1",
+    "evt:0004-2"
+   ],
+   "summary": "The email with a macro-enabled document matching known phishing indicators was delivered to the finance team. The attachment was blocked by the antivirus, suggesting a malicious intent.",
+   "claims": [
+    {
+     "text": "The email subject is 'Urgent: March Invoice', which is unexpected and urgent.",
+     "source_ids": [
+      "evt:0004-1"
+     ]
+    },
+    {
+     "text": "The attachment 'Invoice_March2024.xlsm' matches known phishing kit indicators.",
+     "source_ids": [
+      "threat_intel:fict-invoice-kit"
+     ]
+    },
+    {
+     "text": "The macro execution was blocked by the antivirus, indicating a malicious attachment.",
+     "source_ids": [
+      "evt:0004-2"
+     ]
+    }
+   ],
+   "confidence": 0.9,
+   "out_of_scope": false
+  },
+  "risk": {
+   "score": 78,
+   "level": "high",
+   "factors": [
+    "Severity high",
+    "Verdict true_positive",
+    "Confidence 0.90",
+    "Threat-intelligence match: invoices-secure.example-finance.com, 198.51.100.9"
+   ]
+  },
+  "actions": [
+   {
+    "id": "act:1",
+    "type": "create_ticket",
+    "target_id": null,
+    "reason": "Report the incident to the incident response team for further investigation and mitigation. [playbook:phishing]",
+    "policy_valid": true,
+    "policy_reasons": []
+   }
+  ]
+ }
+]

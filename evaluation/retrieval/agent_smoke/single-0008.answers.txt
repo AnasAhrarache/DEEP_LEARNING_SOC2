@@ -1,0 +1,64 @@
+[
+ {
+  "model": "cybersoc-dev",
+  "answer": "{\n    \"evidence_ids\": [\"evt:0008-1\"],\n    \"claims\": [\n        {\n            \"text\": \"The scan was performed by the authorized vulnerability scanner host.\",\n            \"source_ids\": [\"attack:T1595.002\"]\n        },\n        {\n            \"text\": \"The scan includes common ports like 22, 80, and 443, which are typically scanned by vulnerability scanners.\",\n            \"source_ids\": [\"attack:T1595.002\"]\n        },\n        {\n            \"text\": \"The scan rate is high (500pps), which is typical for vulnerability scanning.\",\n            \"source_ids\": [\"evt:0008-1\"]\n        }\n    ],\n    \"summary\": \"The alert describes a typical vulnerability scan performed by an authorized host. The scan includes common ports and is at a typical rate for such scans.\",\n    \"technique_ids\": [\"T1595.002\", \"T1595.001\", \"T1046\", \"T1596.005\"],\n    \"out_of_scope\": false,\n    \"verdict\": \"benign\",\n    \"severity\": \"low\",\n    \"confidence\": 0.3,\n    \"actions\": [\n        {\n            \"type\": \"no_action\",\n            \"target_id\": null,\n            \"reason\": \"The scan is a typical vulnerability scan and does not indicate any malicious activity.\",\n            \"source_ids\": [\"playbook:001\"]\n        }\n    ]\n}"
+ },
+ {
+  "status": "completed",
+  "analysis": {
+   "verdict": "benign",
+   "severity": "low",
+   "technique_ids": [
+    "T1595.002",
+    "T1595.001",
+    "T1046",
+    "T1596.005"
+   ],
+   "evidence_ids": [
+    "evt:0008-1"
+   ],
+   "summary": "The alert describes a typical vulnerability scan performed by an authorized host. The scan includes common ports and is at a typical rate for such scans.",
+   "claims": [
+    {
+     "text": "The scan was performed by the authorized vulnerability scanner host.",
+     "source_ids": [
+      "attack:T1595.002"
+     ]
+    },
+    {
+     "text": "The scan includes common ports like 22, 80, and 443, which are typically scanned by vulnerability scanners.",
+     "source_ids": [
+      "attack:T1595.002"
+     ]
+    },
+    {
+     "text": "The scan rate is high (500pps), which is typical for vulnerability scanning.",
+     "source_ids": [
+      "evt:0008-1"
+     ]
+    }
+   ],
+   "confidence": 0.3,
+   "out_of_scope": false
+  },
+  "risk": {
+   "score": 2,
+   "level": "low",
+   "factors": [
+    "Severity low",
+    "Verdict benign",
+    "Confidence 0.30"
+   ]
+  },
+  "actions": [
+   {
+    "id": "act:1",
+    "type": "no_action",
+    "target_id": null,
+    "reason": "The scan is a typical vulnerability scan and does not indicate any malicious activity.",
+    "policy_valid": true,
+    "policy_reasons": []
+   }
+  ]
+ }
+]

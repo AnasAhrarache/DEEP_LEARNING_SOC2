@@ -1,0 +1,787 @@
+{
+ "id": "inv:0003-875145",
+ "alert_id": "alert:0003",
+ "status": "awaiting_approval",
+ "config": {
+  "agent_mode": "single",
+  "retrieval_mode": "hybrid",
+  "top_k": 5,
+  "max_tokens": 512,
+  "temperature": 0.0,
+  "seed": 42,
+  "question": null
+ },
+ "analysis": {
+  "verdict": "benign",
+  "severity": "low",
+  "technique_ids": [],
+  "evidence_ids": [],
+  "summary": "Out of scope: the analysis cited no event of this alert, so its verdict was not kept.",
+  "claims": [],
+  "confidence": 0.29,
+  "out_of_scope": true
+ },
+ "risk": {
+  "score": 0,
+  "level": "low",
+  "factors": [
+   "Out of scope: no verdict, so the risk is unknown and a human must decide"
+  ]
+ },
+ "retrieved": [
+  {
+   "id": "threat_intel:fict-beacon-cdn",
+   "kind": "threat_intel",
+   "title": "FICTIONAL: fake CDN beacon infrastructure",
+   "text": "FICTIONAL indicator set for offline tests. Domains that imitate a content delivery network serve as command and control for a beacon that calls home about every 60 seconds over HTTPS.",
+   "score": 1.0,
+   "source": "threat_intel",
+   "flags": []
+  },
+  {
+   "id": "attack:T1665",
+   "kind": "attack",
+   "title": "Hide Infrastructure",
+   "text": "For example, using widely trusted hosting services or domains such as prominent URL shortening providers or marketing services for C2 networks may enable adversaries to present benign content that later redirects victims to malicious web pages or infrastructure once specific conditions are met.",
+   "score": 0.954191,
+   "source": "mitre_attack",
+   "flags": []
+  },
+  {
+   "id": "attack:T1090.001",
+   "kind": "attack",
+   "title": "Internal Proxy",
+   "text": "with the environment.\nBy using a compromised internal system as a proxy, adversaries may conceal the true destination of C2 traffic while reducing the need for numerous connections to external systems.",
+   "score": 0.923201,
+   "source": "mitre_attack",
+   "flags": []
+  },
+  {
+   "id": "attack:S0154",
+   "kind": "attack",
+   "title": "Cobalt Strike",
+   "text": "integrated system.\nIn addition to its own capabilities, Cobalt Strike leverages the capabilities of other well-known tools such as Metasploit and Mimikatz.",
+   "score": 0.646154,
+   "source": "mitre_attack",
+   "flags": []
+  },
+  {
+   "id": "attack:T1001.003",
+   "kind": "attack",
+   "title": "Protocol or Service Impersonation",
+   "text": "endpoints, SSL certificates, and transmitted data to disguise C2 communications or mimic legitimate services such as Gmail, Google Drive, and Yahoo Messenger.",
+   "score": 0.616728,
+   "source": "mitre_attack",
+   "flags": []
+  },
+  {
+   "id": "attack:TA0011",
+   "kind": "graph",
+   "title": "Command and Control",
+   "text": "Relations in the knowledge graph:\nalert:0003 MENTIONS attack:TA0011",
+   "score": 1.0,
+   "source": "mitre_attack",
+   "flags": []
+  }
+ ],
+ "graph": {
+  "nodes": [
+   {
+    "id": "alert:0003",
+    "label": "Alert",
+    "properties": {
+     "title": "Suspected C2 Beacon to Known Malicious Domain",
+     "timestamp": "2024-03-15T13:17:02+00:00"
+    }
+   },
+   {
+    "id": "evt:0003-1",
+    "label": "Event",
+    "properties": {
+     "title": "DNS query for update-svc.corp-cdn.net from WS-022",
+     "timestamp": "2024-03-15T13:00:01+00:00"
+    }
+   },
+   {
+    "id": "evt:0003-2",
+    "label": "Event",
+    "properties": {
+     "title": "HTTPS connection to 203.0.113.88:443 from WS-022 (60s interval)",
+     "timestamp": "2024-03-15T13:00:03+00:00"
+    }
+   },
+   {
+    "id": "evt:0003-3",
+    "label": "Event",
+    "properties": {
+     "title": "17 beaconing connections observed in past hour, jitter <5%",
+     "timestamp": "2024-03-15T13:17:01+00:00"
+    }
+   },
+   {
+    "id": "domain:update-svc.corp-cdn.net",
+    "label": "Domain",
+    "properties": {
+     "title": "update-svc.corp-cdn.net"
+    }
+   },
+   {
+    "id": "host:WS-022",
+    "label": "Host",
+    "properties": {
+     "title": "WS-022"
+    }
+   },
+   {
+    "id": "ip:203.0.113.88",
+    "label": "IP",
+    "properties": {
+     "title": "203.0.113.88"
+    }
+   },
+   {
+    "id": "attack:TA0011",
+    "label": "Tactic",
+    "properties": {
+     "title": "Command and Control",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/tactics/TA0011"
+    }
+   },
+   {
+    "id": "attack:S0154",
+    "label": "Software",
+    "properties": {
+     "title": "Cobalt Strike",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/software/S0154"
+    }
+   },
+   {
+    "id": "attack:T1001",
+    "label": "Technique",
+    "properties": {
+     "title": "Data Obfuscation",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1001"
+    }
+   },
+   {
+    "id": "attack:T1001.001",
+    "label": "Technique",
+    "properties": {
+     "title": "Junk Data",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1001/001"
+    }
+   },
+   {
+    "id": "attack:T1001.002",
+    "label": "Technique",
+    "properties": {
+     "title": "Steganography",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1001/002"
+    }
+   },
+   {
+    "id": "attack:T1001.003",
+    "label": "Technique",
+    "properties": {
+     "title": "Protocol or Service Impersonation",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1001/003"
+    }
+   },
+   {
+    "id": "attack:T1003.001",
+    "label": "Technique",
+    "properties": {
+     "title": "LSASS Memory",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1003/001"
+    }
+   },
+   {
+    "id": "attack:T1003.002",
+    "label": "Technique",
+    "properties": {
+     "title": "Security Account Manager",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1003/002"
+    }
+   },
+   {
+    "id": "attack:T1005",
+    "label": "Technique",
+    "properties": {
+     "title": "Data from Local System",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1005"
+    }
+   },
+   {
+    "id": "attack:T1007",
+    "label": "Technique",
+    "properties": {
+     "title": "System Service Discovery",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1007"
+    }
+   },
+   {
+    "id": "attack:T1008",
+    "label": "Technique",
+    "properties": {
+     "title": "Fallback Channels",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1008"
+    }
+   },
+   {
+    "id": "attack:T1012",
+    "label": "Technique",
+    "properties": {
+     "title": "Query Registry",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1012"
+    }
+   },
+   {
+    "id": "attack:T1016",
+    "label": "Technique",
+    "properties": {
+     "title": "System Network Configuration Discovery",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1016"
+    }
+   },
+   {
+    "id": "attack:T1018",
+    "label": "Technique",
+    "properties": {
+     "title": "Remote System Discovery",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1018"
+    }
+   },
+   {
+    "id": "attack:T1021.001",
+    "label": "Technique",
+    "properties": {
+     "title": "Remote Desktop Protocol",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1021/001"
+    }
+   },
+   {
+    "id": "attack:T1021.002",
+    "label": "Technique",
+    "properties": {
+     "title": "SMB/Windows Admin Shares",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1021/002"
+    }
+   },
+   {
+    "id": "attack:T1021.003",
+    "label": "Technique",
+    "properties": {
+     "title": "Distributed Component Object Model",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1021/003"
+    }
+   },
+   {
+    "id": "attack:T1021.004",
+    "label": "Technique",
+    "properties": {
+     "title": "SSH",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1021/004"
+    }
+   },
+   {
+    "id": "attack:T1021.006",
+    "label": "Technique",
+    "properties": {
+     "title": "Windows Remote Management",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1021/006"
+    }
+   },
+   {
+    "id": "attack:T1027",
+    "label": "Technique",
+    "properties": {
+     "title": "Obfuscated Files or Information",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1027"
+    }
+   },
+   {
+    "id": "attack:T1027.005",
+    "label": "Technique",
+    "properties": {
+     "title": "Indicator Removal from Tools",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1027/005"
+    }
+   },
+   {
+    "id": "attack:T1029",
+    "label": "Technique",
+    "properties": {
+     "title": "Scheduled Transfer",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1029"
+    }
+   },
+   {
+    "id": "attack:T1030",
+    "label": "Technique",
+    "properties": {
+     "title": "Data Transfer Size Limits",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1030"
+    }
+   },
+   {
+    "id": "attack:T1046",
+    "label": "Technique",
+    "properties": {
+     "title": "Network Service Discovery",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1046"
+    }
+   },
+   {
+    "id": "attack:T1047",
+    "label": "Technique",
+    "properties": {
+     "title": "Windows Management Instrumentation",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1047"
+    }
+   },
+   {
+    "id": "attack:T1049",
+    "label": "Technique",
+    "properties": {
+     "title": "System Network Connections Discovery",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1049"
+    }
+   },
+   {
+    "id": "attack:T1055",
+    "label": "Technique",
+    "properties": {
+     "title": "Process Injection",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1055"
+    }
+   },
+   {
+    "id": "attack:T1055.001",
+    "label": "Technique",
+    "properties": {
+     "title": "Dynamic-link Library Injection",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1055/001"
+    }
+   },
+   {
+    "id": "attack:T1055.012",
+    "label": "Technique",
+    "properties": {
+     "title": "Process Hollowing",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1055/012"
+    }
+   },
+   {
+    "id": "attack:T1056.001",
+    "label": "Technique",
+    "properties": {
+     "title": "Keylogging",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1056/001"
+    }
+   },
+   {
+    "id": "attack:T1057",
+    "label": "Technique",
+    "properties": {
+     "title": "Process Discovery",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1057"
+    }
+   },
+   {
+    "id": "attack:T1059.001",
+    "label": "Technique",
+    "properties": {
+     "title": "PowerShell",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1059/001"
+    }
+   },
+   {
+    "id": "attack:T1059.003",
+    "label": "Technique",
+    "properties": {
+     "title": "Windows Command Shell",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1059/003"
+    }
+   }
+  ],
+  "edges": [
+   {
+    "source": "alert:0003",
+    "target": "attack:S0154",
+    "type": "MENTIONS"
+   },
+   {
+    "source": "alert:0003",
+    "target": "attack:TA0011",
+    "type": "MENTIONS"
+   },
+   {
+    "source": "alert:0003",
+    "target": "domain:update-svc.corp-cdn.net",
+    "type": "INVOLVES"
+   },
+   {
+    "source": "alert:0003",
+    "target": "evt:0003-1",
+    "type": "HAS_EVENT"
+   },
+   {
+    "source": "alert:0003",
+    "target": "evt:0003-2",
+    "type": "HAS_EVENT"
+   },
+   {
+    "source": "alert:0003",
+    "target": "evt:0003-3",
+    "type": "HAS_EVENT"
+   },
+   {
+    "source": "alert:0003",
+    "target": "host:WS-022",
+    "type": "INVOLVES"
+   },
+   {
+    "source": "alert:0003",
+    "target": "ip:203.0.113.88",
+    "type": "INVOLVES"
+   },
+   {
+    "source": "attack:S0154",
+    "target": "attack:T1001.003",
+    "type": "USES"
+   },
+   {
+    "source": "attack:S0154",
+    "target": "attack:T1003.001",
+    "type": "USES"
+   },
+   {
+    "source": "attack:S0154",
+    "target": "attack:T1003.002",
+    "type": "USES"
+   },
+   {
+    "source": "attack:S0154",
+    "target": "attack:T1005",
+    "type": "USES"
+   },
+   {
+    "source": "attack:S0154",
+    "target": "attack:T1007",
+    "type": "USES"
+   },
+   {
+    "source": "attack:S0154",
+    "target": "attack:T1012",
+    "type": "USES"
+   },
+   {
+    "source": "attack:S0154",
+    "target": "attack:T1016",
+    "type": "USES"
+   },
+   {
+    "source": "attack:S0154",
+    "target": "attack:T1018",
+    "type": "USES"
+   },
+   {
+    "source": "attack:S0154",
+    "target": "attack:T1021.001",
+    "type": "USES"
+   },
+   {
+    "source": "attack:S0154",
+    "target": "attack:T1021.002",
+    "type": "USES"
+   },
+   {
+    "source": "attack:S0154",
+    "target": "attack:T1021.003",
+    "type": "USES"
+   },
+   {
+    "source": "attack:S0154",
+    "target": "attack:T1021.004",
+    "type": "USES"
+   },
+   {
+    "source": "attack:S0154",
+    "target": "attack:T1021.006",
+    "type": "USES"
+   },
+   {
+    "source": "attack:S0154",
+    "target": "attack:T1027",
+    "type": "USES"
+   },
+   {
+    "source": "attack:S0154",
+    "target": "attack:T1027.005",
+    "type": "USES"
+   },
+   {
+    "source": "attack:S0154",
+    "target": "attack:T1029",
+    "type": "USES"
+   },
+   {
+    "source": "attack:S0154",
+    "target": "attack:T1030",
+    "type": "USES"
+   },
+   {
+    "source": "attack:S0154",
+    "target": "attack:T1046",
+    "type": "USES"
+   },
+   {
+    "source": "attack:S0154",
+    "target": "attack:T1047",
+    "type": "USES"
+   },
+   {
+    "source": "attack:S0154",
+    "target": "attack:T1049",
+    "type": "USES"
+   },
+   {
+    "source": "attack:S0154",
+    "target": "attack:T1055",
+    "type": "USES"
+   },
+   {
+    "source": "attack:S0154",
+    "target": "attack:T1055.001",
+    "type": "USES"
+   },
+   {
+    "source": "attack:S0154",
+    "target": "attack:T1055.012",
+    "type": "USES"
+   },
+   {
+    "source": "attack:S0154",
+    "target": "attack:T1056.001",
+    "type": "USES"
+   },
+   {
+    "source": "attack:S0154",
+    "target": "attack:T1057",
+    "type": "USES"
+   },
+   {
+    "source": "attack:S0154",
+    "target": "attack:T1059.001",
+    "type": "USES"
+   },
+   {
+    "source": "attack:S0154",
+    "target": "attack:T1059.003",
+    "type": "USES"
+   },
+   {
+    "source": "attack:T1001",
+    "target": "attack:TA0011",
+    "type": "IN_TACTIC"
+   },
+   {
+    "source": "attack:T1001.001",
+    "target": "attack:T1001",
+    "type": "SUBTECHNIQUE_OF"
+   },
+   {
+    "source": "attack:T1001.001",
+    "target": "attack:TA0011",
+    "type": "IN_TACTIC"
+   },
+   {
+    "source": "attack:T1001.002",
+    "target": "attack:T1001",
+    "type": "SUBTECHNIQUE_OF"
+   },
+   {
+    "source": "attack:T1001.002",
+    "target": "attack:TA0011",
+    "type": "IN_TACTIC"
+   },
+   {
+    "source": "attack:T1001.003",
+    "target": "attack:T1001",
+    "type": "SUBTECHNIQUE_OF"
+   },
+   {
+    "source": "attack:T1001.003",
+    "target": "attack:TA0011",
+    "type": "IN_TACTIC"
+   },
+   {
+    "source": "attack:T1008",
+    "target": "attack:TA0011",
+    "type": "IN_TACTIC"
+   },
+   {
+    "source": "attack:T1027.005",
+    "target": "attack:T1027",
+    "type": "SUBTECHNIQUE_OF"
+   },
+   {
+    "source": "attack:T1055.001",
+    "target": "attack:T1055",
+    "type": "SUBTECHNIQUE_OF"
+   },
+   {
+    "source": "attack:T1055.012",
+    "target": "attack:T1055",
+    "type": "SUBTECHNIQUE_OF"
+   },
+   {
+    "source": "evt:0003-1",
+    "target": "domain:update-svc.corp-cdn.net",
+    "type": "MENTIONS"
+   },
+   {
+    "source": "evt:0003-1",
+    "target": "host:WS-022",
+    "type": "MENTIONS"
+   },
+   {
+    "source": "evt:0003-1",
+    "target": "ip:203.0.113.88",
+    "type": "MENTIONS"
+   },
+   {
+    "source": "evt:0003-2",
+    "target": "host:WS-022",
+    "type": "MENTIONS"
+   },
+   {
+    "source": "evt:0003-2",
+    "target": "ip:203.0.113.88",
+    "type": "MENTIONS"
+   }
+  ]
+ },
+ "actions": [
+  {
+   "id": "act:1",
+   "type": "create_ticket",
+   "target_id": null,
+   "reason": "No valid action was proposed automatically: an analyst must review this alert.",
+   "policy_valid": true,
+   "policy_reasons": []
+  }
+ ],
+ "steps": [
+  {
+   "agent": "single",
+   "status": "completed",
+   "started_at": "2026-12-24T18:43:56.161735Z",
+   "duration_ms": 21703.51440000013,
+   "summary": "Out of scope: not enough evidence for a verdict",
+   "tool_calls": [
+    {
+     "name": "retrieve",
+     "arguments": {
+      "query": "Suspected C2 Beacon to Known Malicious Domain\nRegular outbound connections to a domain flagged as C2 infrastructure, consistent with Cobalt Strike.",
+      "mode": "hybrid",
+      "k": 5
+     },
+     "ok": true,
+     "error": null,
+     "duration_ms": 160.1607000002332
+    },
+    {
+     "name": "add_alert",
+     "arguments": {
+      "alert_id": "alert:0003"
+     },
+     "ok": true,
+     "error": null,
+     "duration_ms": 1.3874999995096005
+    },
+    {
+     "name": "neighbors",
+     "arguments": {
+      "node_id": "alert:0003",
+      "depth": 2,
+      "limit": 40
+     },
+     "ok": true,
+     "error": null,
+     "duration_ms": 1.3187000004108995
+    },
+    {
+     "name": "lookup_indicators",
+     "arguments": {
+      "alert_id": "alert:0003"
+     },
+     "ok": true,
+     "error": null,
+     "duration_ms": 0.025600000299164094
+    }
+   ],
+   "error": null
+  }
+ ],
+ "model": "cybersoc-dev",
+ "latency_ms": 21708.86630000041,
+ "error": null,
+ "metadata": {
+  "prompts": [
+   "single.v1:3b11bf9f"
+  ],
+  "repairs": 0,
+  "evidence_cut": 0,
+  "model_calls": 1,
+  "prompt_tokens": 1424,
+  "completion_tokens": 130,
+  "ttft_ms": [],
+  "input_flags": [],
+  "invalid_citations": 0,
+  "invalid_citation_ids": [],
+  "invalid_techniques": 0,
+  "unsupported_claims": 0,
+  "rejected_actions": 1,
+  "forced_out_of_scope": true,
+  "prompt_versions": {
+   "triage": 1,
+   "investigation": 1,
+   "response": 1,
+   "single": 1
+  }
+ }
+}

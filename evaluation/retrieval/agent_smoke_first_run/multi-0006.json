@@ -1,0 +1,1041 @@
+{
+ "id": "inv:0006-0ac2fc",
+ "alert_id": "alert:0006",
+ "status": "awaiting_approval",
+ "config": {
+  "agent_mode": "multi",
+  "retrieval_mode": "hybrid",
+  "top_k": 5,
+  "max_tokens": 512,
+  "temperature": 0.0,
+  "seed": 42,
+  "question": null
+ },
+ "analysis": {
+  "verdict": "benign",
+  "severity": "low",
+  "technique_ids": [],
+  "evidence_ids": [],
+  "summary": "Out of scope: the analysis cited no event of this alert, so its verdict was not kept.",
+  "claims": [],
+  "confidence": 0.29,
+  "out_of_scope": true
+ },
+ "risk": {
+  "score": 0,
+  "level": "low",
+  "factors": [
+   "Out of scope: no verdict, so the risk is unknown and a human must decide"
+  ]
+ },
+ "retrieved": [
+  {
+   "id": "playbook:lateral_movement",
+   "kind": "playbook",
+   "title": "Lateral movement playbook",
+   "text": "or rule out\n- Check whether this user normally administers these hosts, and at this time.\n- Confirmed when remote sessions come with credential dumping, a new service or an earlier compromise of the first host.\n- Ruled out for a known jump server, a deployment tool or a planned maintenance.\n## Response steps\n1. Use `isolate_host` on the host where the movement started, then on a host where credentials were dumped.\n2. Use `disable_user` on the account used for the sessions.\n3. Use",
+   "score": 1.0,
+   "source": "playbook",
+   "flags": []
+  },
+  {
+   "id": "attack:T1021.001",
+   "kind": "attack",
+   "title": "Remote Desktop Protocol",
+   "text": "Adversaries may use Valid Accounts to log into a computer using the Remote Desktop Protocol (RDP). The adversary may then perform actions as the logged-on user.\nRemote desktop is a common feature in operating systems. It allows a user to log into an interactive session with a system desktop graphical user interface on a remote system. Microsoft refers to its implementation of the Remote Desktop Protocol (RDP) as Remote Desktop Services (RDS).\nAdversaries may connect to a remote system over",
+   "score": 0.943653,
+   "source": "mitre_attack",
+   "flags": []
+  },
+  {
+   "id": "attack:TA0008",
+   "kind": "attack",
+   "title": "Lateral Movement",
+   "text": "The adversary is trying to move through your environment.\nLateral Movement consists of techniques that adversaries use to enter and control remote systems on a network. Following through on their primary objective often requires exploring the network to find their target, then pivoting through multiple systems and accounts to gain access to it. Adversaries might install their own remote access tools to accomplish Lateral Movement or use legitimate credentials with native network and operating",
+   "score": 0.650708,
+   "source": "mitre_attack",
+   "flags": []
+  },
+  {
+   "id": "attack:T1563.002",
+   "kind": "attack",
+   "title": "RDP Hijacking",
+   "text": "Adversaries may hijack a legitimate user’s remote desktop session to move laterally within an environment. Remote desktop is a common feature in operating systems. It allows a user to log into an interactive session with a system desktop graphical user interface on a remote system. Microsoft refers to its implementation of the Remote Desktop Protocol (RDP) as Remote Desktop Services (RDS).\nAdversaries may perform RDP session hijacking which involves stealing a legitimate user's remote session.",
+   "score": 0.626977,
+   "source": "mitre_attack",
+   "flags": []
+  },
+  {
+   "id": "attack:T1133",
+   "kind": "attack",
+   "title": "External Remote Services",
+   "text": "may be used to forward any inbound connections to RDP, allowing the adversaries to have remote access. Adversaries may get `ShadowLink` to persist on a system by masquerading it as an MS Defender application.",
+   "score": 0.626234,
+   "source": "mitre_attack",
+   "flags": []
+  },
+  {
+   "id": "attack:T1218.011",
+   "kind": "graph",
+   "title": "Rundll32",
+   "text": "Relations in the knowledge graph:\nevt:0006-3 MENTIONS attack:T1218.011",
+   "score": 1.0,
+   "source": "mitre_attack",
+   "flags": []
+  }
+ ],
+ "graph": {
+  "nodes": [
+   {
+    "id": "alert:0006",
+    "label": "Alert",
+    "properties": {
+     "title": "Lateral Movement via RDP from Compromised Host",
+     "timestamp": "2024-03-15T16:12:55+00:00"
+    }
+   },
+   {
+    "id": "evt:0006-1",
+    "label": "Event",
+    "properties": {
+     "title": "RDP session opened from WS-014 to WS-031 as a.reeves",
+     "timestamp": "2024-03-15T16:10:11+00:00"
+    }
+   },
+   {
+    "id": "evt:0006-2",
+    "label": "Event",
+    "properties": {
+     "title": "RDP session opened from WS-014 to SRV-FILES-02 as a.reeves",
+     "timestamp": "2024-03-15T16:11:03+00:00"
+    }
+   },
+   {
+    "id": "evt:0006-3",
+    "label": "Event",
+    "properties": {
+     "title": "Mimikatz-like credential dump attempted on SRV-FILES-02",
+     "timestamp": "2024-03-15T16:12:54+00:00"
+    }
+   },
+   {
+    "id": "host:SRV-FILES-02",
+    "label": "Host",
+    "properties": {
+     "title": "SRV-FILES-02"
+    }
+   },
+   {
+    "id": "host:WS-014",
+    "label": "Host",
+    "properties": {
+     "title": "WS-014"
+    }
+   },
+   {
+    "id": "host:WS-031",
+    "label": "Host",
+    "properties": {
+     "title": "WS-031"
+    }
+   },
+   {
+    "id": "user:a.reeves",
+    "label": "User",
+    "properties": {
+     "title": "a.reeves"
+    }
+   },
+   {
+    "id": "attack:T1021.001",
+    "label": "Technique",
+    "properties": {
+     "title": "Remote Desktop Protocol",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1021/001"
+    }
+   },
+   {
+    "id": "attack:TA0008",
+    "label": "Tactic",
+    "properties": {
+     "title": "Lateral Movement",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/tactics/TA0008"
+    }
+   },
+   {
+    "id": "alert:0002",
+    "label": "Alert",
+    "properties": {
+     "title": "EternalBlue SMB Exploitation Attempt",
+     "timestamp": "2024-03-15T10:45:33+00:00"
+    }
+   },
+   {
+    "id": "evt:0002-1",
+    "label": "Event",
+    "properties": {
+     "title": "SMB exploit payload detected from 192.0.2.77 targeting WS-014:445",
+     "timestamp": "2024-03-15T10:44:55+00:00"
+    }
+   },
+   {
+    "id": "evt:0002-2",
+    "label": "Event",
+    "properties": {
+     "title": "DOUBLEPULSAR backdoor implant detected on WS-014",
+     "timestamp": "2024-03-15T10:45:12+00:00"
+    }
+   },
+   {
+    "id": "playbook:lateral_movement",
+    "label": "Playbook",
+    "properties": {
+     "title": "Lateral movement playbook",
+     "source": "playbook",
+     "url": "playbooks/lateral_movement.md"
+    }
+   },
+   {
+    "id": "attack:T1021",
+    "label": "Technique",
+    "properties": {
+     "title": "Remote Services",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1021"
+    }
+   },
+   {
+    "id": "attack:T1021.002",
+    "label": "Technique",
+    "properties": {
+     "title": "SMB/Windows Admin Shares",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1021/002"
+    }
+   },
+   {
+    "id": "attack:T1021.003",
+    "label": "Technique",
+    "properties": {
+     "title": "Distributed Component Object Model",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1021/003"
+    }
+   },
+   {
+    "id": "attack:T1021.004",
+    "label": "Technique",
+    "properties": {
+     "title": "SSH",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1021/004"
+    }
+   },
+   {
+    "id": "attack:T1021.005",
+    "label": "Technique",
+    "properties": {
+     "title": "VNC",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1021/005"
+    }
+   },
+   {
+    "id": "attack:T1021.006",
+    "label": "Technique",
+    "properties": {
+     "title": "Windows Remote Management",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1021/006"
+    }
+   },
+   {
+    "id": "attack:T1021.007",
+    "label": "Technique",
+    "properties": {
+     "title": "Cloud Services",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1021/007"
+    }
+   },
+   {
+    "id": "attack:T1021.008",
+    "label": "Technique",
+    "properties": {
+     "title": "Direct Cloud VM Connections",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1021/008"
+    }
+   },
+   {
+    "id": "attack:T1072",
+    "label": "Technique",
+    "properties": {
+     "title": "Software Deployment Tools",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1072"
+    }
+   },
+   {
+    "id": "attack:T1080",
+    "label": "Technique",
+    "properties": {
+     "title": "Taint Shared Content",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1080"
+    }
+   },
+   {
+    "id": "attack:T1091",
+    "label": "Technique",
+    "properties": {
+     "title": "Replication Through Removable Media",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1091"
+    }
+   },
+   {
+    "id": "attack:T1210",
+    "label": "Technique",
+    "properties": {
+     "title": "Exploitation of Remote Services",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1210"
+    }
+   },
+   {
+    "id": "attack:T1218.011",
+    "label": "Technique",
+    "properties": {
+     "title": "Rundll32",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1218/011"
+    }
+   },
+   {
+    "id": "attack:T1534",
+    "label": "Technique",
+    "properties": {
+     "title": "Internal Spearphishing",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1534"
+    }
+   },
+   {
+    "id": "attack:T1550",
+    "label": "Technique",
+    "properties": {
+     "title": "Use Alternate Authentication Material",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1550"
+    }
+   },
+   {
+    "id": "attack:T1550.001",
+    "label": "Technique",
+    "properties": {
+     "title": "Application Access Token",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1550/001"
+    }
+   },
+   {
+    "id": "attack:T1550.002",
+    "label": "Technique",
+    "properties": {
+     "title": "Pass the Hash",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1550/002"
+    }
+   },
+   {
+    "id": "attack:T1550.003",
+    "label": "Technique",
+    "properties": {
+     "title": "Pass the Ticket",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1550/003"
+    }
+   },
+   {
+    "id": "attack:T1550.004",
+    "label": "Technique",
+    "properties": {
+     "title": "Web Session Cookie",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1550/004"
+    }
+   },
+   {
+    "id": "attack:T1563",
+    "label": "Technique",
+    "properties": {
+     "title": "Remote Service Session Hijacking",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1563"
+    }
+   },
+   {
+    "id": "attack:T1563.001",
+    "label": "Technique",
+    "properties": {
+     "title": "SSH Hijacking",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1563/001"
+    }
+   },
+   {
+    "id": "attack:T1563.002",
+    "label": "Technique",
+    "properties": {
+     "title": "RDP Hijacking",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1563/002"
+    }
+   },
+   {
+    "id": "attack:T1570",
+    "label": "Technique",
+    "properties": {
+     "title": "Lateral Tool Transfer",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/techniques/T1570"
+    }
+   },
+   {
+    "id": "attack:M1018",
+    "label": "Mitigation",
+    "properties": {
+     "title": "User Account Management",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/mitigations/M1018"
+    }
+   },
+   {
+    "id": "attack:M1026",
+    "label": "Mitigation",
+    "properties": {
+     "title": "Privileged Account Management",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/mitigations/M1026"
+    }
+   },
+   {
+    "id": "attack:M1028",
+    "label": "Mitigation",
+    "properties": {
+     "title": "Operating System Configuration",
+     "source": "mitre_attack",
+     "url": "https://attack.mitre.org/mitigations/M1028"
+    }
+   }
+  ],
+  "edges": [
+   {
+    "source": "alert:0002",
+    "target": "attack:T1021.002",
+    "type": "MENTIONS"
+   },
+   {
+    "source": "alert:0002",
+    "target": "evt:0002-1",
+    "type": "HAS_EVENT"
+   },
+   {
+    "source": "alert:0002",
+    "target": "evt:0002-2",
+    "type": "HAS_EVENT"
+   },
+   {
+    "source": "alert:0002",
+    "target": "host:WS-014",
+    "type": "INVOLVES"
+   },
+   {
+    "source": "alert:0006",
+    "target": "attack:T1021.001",
+    "type": "MENTIONS"
+   },
+   {
+    "source": "alert:0006",
+    "target": "attack:TA0008",
+    "type": "MENTIONS"
+   },
+   {
+    "source": "alert:0006",
+    "target": "evt:0006-1",
+    "type": "HAS_EVENT"
+   },
+   {
+    "source": "alert:0006",
+    "target": "evt:0006-2",
+    "type": "HAS_EVENT"
+   },
+   {
+    "source": "alert:0006",
+    "target": "evt:0006-3",
+    "type": "HAS_EVENT"
+   },
+   {
+    "source": "alert:0006",
+    "target": "host:SRV-FILES-02",
+    "type": "INVOLVES"
+   },
+   {
+    "source": "alert:0006",
+    "target": "host:WS-014",
+    "type": "INVOLVES"
+   },
+   {
+    "source": "alert:0006",
+    "target": "host:WS-031",
+    "type": "INVOLVES"
+   },
+   {
+    "source": "alert:0006",
+    "target": "user:a.reeves",
+    "type": "INVOLVES"
+   },
+   {
+    "source": "attack:M1018",
+    "target": "attack:T1021",
+    "type": "MITIGATES"
+   },
+   {
+    "source": "attack:M1018",
+    "target": "attack:T1021.001",
+    "type": "MITIGATES"
+   },
+   {
+    "source": "attack:M1018",
+    "target": "attack:T1021.004",
+    "type": "MITIGATES"
+   },
+   {
+    "source": "attack:M1018",
+    "target": "attack:T1021.008",
+    "type": "MITIGATES"
+   },
+   {
+    "source": "attack:M1018",
+    "target": "attack:T1072",
+    "type": "MITIGATES"
+   },
+   {
+    "source": "attack:M1018",
+    "target": "attack:T1550",
+    "type": "MITIGATES"
+   },
+   {
+    "source": "attack:M1018",
+    "target": "attack:T1550.002",
+    "type": "MITIGATES"
+   },
+   {
+    "source": "attack:M1018",
+    "target": "attack:T1550.003",
+    "type": "MITIGATES"
+   },
+   {
+    "source": "attack:M1018",
+    "target": "attack:T1563",
+    "type": "MITIGATES"
+   },
+   {
+    "source": "attack:M1018",
+    "target": "attack:T1563.002",
+    "type": "MITIGATES"
+   },
+   {
+    "source": "attack:M1026",
+    "target": "attack:T1021.001",
+    "type": "MITIGATES"
+   },
+   {
+    "source": "attack:M1026",
+    "target": "attack:T1021.002",
+    "type": "MITIGATES"
+   },
+   {
+    "source": "attack:M1026",
+    "target": "attack:T1021.003",
+    "type": "MITIGATES"
+   },
+   {
+    "source": "attack:M1026",
+    "target": "attack:T1021.006",
+    "type": "MITIGATES"
+   },
+   {
+    "source": "attack:M1026",
+    "target": "attack:T1021.007",
+    "type": "MITIGATES"
+   },
+   {
+    "source": "attack:M1026",
+    "target": "attack:T1072",
+    "type": "MITIGATES"
+   },
+   {
+    "source": "attack:M1026",
+    "target": "attack:T1210",
+    "type": "MITIGATES"
+   },
+   {
+    "source": "attack:M1026",
+    "target": "attack:T1550",
+    "type": "MITIGATES"
+   },
+   {
+    "source": "attack:M1026",
+    "target": "attack:T1550.002",
+    "type": "MITIGATES"
+   },
+   {
+    "source": "attack:M1026",
+    "target": "attack:T1550.003",
+    "type": "MITIGATES"
+   },
+   {
+    "source": "attack:M1026",
+    "target": "attack:T1563",
+    "type": "MITIGATES"
+   },
+   {
+    "source": "attack:M1026",
+    "target": "attack:T1563.001",
+    "type": "MITIGATES"
+   },
+   {
+    "source": "attack:M1026",
+    "target": "attack:T1563.002",
+    "type": "MITIGATES"
+   },
+   {
+    "source": "attack:M1028",
+    "target": "attack:T1021.001",
+    "type": "MITIGATES"
+   },
+   {
+    "source": "attack:M1028",
+    "target": "attack:T1563.002",
+    "type": "MITIGATES"
+   },
+   {
+    "source": "attack:T1021",
+    "target": "attack:TA0008",
+    "type": "IN_TACTIC"
+   },
+   {
+    "source": "attack:T1021.001",
+    "target": "attack:T1021",
+    "type": "SUBTECHNIQUE_OF"
+   },
+   {
+    "source": "attack:T1021.001",
+    "target": "attack:TA0008",
+    "type": "IN_TACTIC"
+   },
+   {
+    "source": "attack:T1021.002",
+    "target": "attack:T1021",
+    "type": "SUBTECHNIQUE_OF"
+   },
+   {
+    "source": "attack:T1021.002",
+    "target": "attack:TA0008",
+    "type": "IN_TACTIC"
+   },
+   {
+    "source": "attack:T1021.003",
+    "target": "attack:T1021",
+    "type": "SUBTECHNIQUE_OF"
+   },
+   {
+    "source": "attack:T1021.003",
+    "target": "attack:TA0008",
+    "type": "IN_TACTIC"
+   },
+   {
+    "source": "attack:T1021.004",
+    "target": "attack:T1021",
+    "type": "SUBTECHNIQUE_OF"
+   },
+   {
+    "source": "attack:T1021.004",
+    "target": "attack:TA0008",
+    "type": "IN_TACTIC"
+   },
+   {
+    "source": "attack:T1021.005",
+    "target": "attack:T1021",
+    "type": "SUBTECHNIQUE_OF"
+   },
+   {
+    "source": "attack:T1021.005",
+    "target": "attack:TA0008",
+    "type": "IN_TACTIC"
+   },
+   {
+    "source": "attack:T1021.006",
+    "target": "attack:T1021",
+    "type": "SUBTECHNIQUE_OF"
+   },
+   {
+    "source": "attack:T1021.006",
+    "target": "attack:TA0008",
+    "type": "IN_TACTIC"
+   },
+   {
+    "source": "attack:T1021.007",
+    "target": "attack:T1021",
+    "type": "SUBTECHNIQUE_OF"
+   },
+   {
+    "source": "attack:T1021.007",
+    "target": "attack:TA0008",
+    "type": "IN_TACTIC"
+   },
+   {
+    "source": "attack:T1021.008",
+    "target": "attack:T1021",
+    "type": "SUBTECHNIQUE_OF"
+   },
+   {
+    "source": "attack:T1021.008",
+    "target": "attack:TA0008",
+    "type": "IN_TACTIC"
+   },
+   {
+    "source": "attack:T1072",
+    "target": "attack:TA0008",
+    "type": "IN_TACTIC"
+   },
+   {
+    "source": "attack:T1080",
+    "target": "attack:TA0008",
+    "type": "IN_TACTIC"
+   },
+   {
+    "source": "attack:T1091",
+    "target": "attack:TA0008",
+    "type": "IN_TACTIC"
+   },
+   {
+    "source": "attack:T1210",
+    "target": "attack:TA0008",
+    "type": "IN_TACTIC"
+   },
+   {
+    "source": "attack:T1534",
+    "target": "attack:TA0008",
+    "type": "IN_TACTIC"
+   },
+   {
+    "source": "attack:T1550",
+    "target": "attack:TA0008",
+    "type": "IN_TACTIC"
+   },
+   {
+    "source": "attack:T1550.001",
+    "target": "attack:T1550",
+    "type": "SUBTECHNIQUE_OF"
+   },
+   {
+    "source": "attack:T1550.001",
+    "target": "attack:TA0008",
+    "type": "IN_TACTIC"
+   },
+   {
+    "source": "attack:T1550.002",
+    "target": "attack:T1550",
+    "type": "SUBTECHNIQUE_OF"
+   },
+   {
+    "source": "attack:T1550.002",
+    "target": "attack:TA0008",
+    "type": "IN_TACTIC"
+   },
+   {
+    "source": "attack:T1550.003",
+    "target": "attack:T1550",
+    "type": "SUBTECHNIQUE_OF"
+   },
+   {
+    "source": "attack:T1550.003",
+    "target": "attack:TA0008",
+    "type": "IN_TACTIC"
+   },
+   {
+    "source": "attack:T1550.004",
+    "target": "attack:T1550",
+    "type": "SUBTECHNIQUE_OF"
+   },
+   {
+    "source": "attack:T1550.004",
+    "target": "attack:TA0008",
+    "type": "IN_TACTIC"
+   },
+   {
+    "source": "attack:T1563",
+    "target": "attack:TA0008",
+    "type": "IN_TACTIC"
+   },
+   {
+    "source": "attack:T1563.001",
+    "target": "attack:T1563",
+    "type": "SUBTECHNIQUE_OF"
+   },
+   {
+    "source": "attack:T1563.001",
+    "target": "attack:TA0008",
+    "type": "IN_TACTIC"
+   },
+   {
+    "source": "attack:T1563.002",
+    "target": "attack:T1563",
+    "type": "SUBTECHNIQUE_OF"
+   },
+   {
+    "source": "attack:T1563.002",
+    "target": "attack:TA0008",
+    "type": "IN_TACTIC"
+   },
+   {
+    "source": "attack:T1570",
+    "target": "attack:TA0008",
+    "type": "IN_TACTIC"
+   },
+   {
+    "source": "evt:0002-1",
+    "target": "attack:T1021.002",
+    "type": "MENTIONS"
+   },
+   {
+    "source": "evt:0002-1",
+    "target": "host:WS-014",
+    "type": "MENTIONS"
+   },
+   {
+    "source": "evt:0002-2",
+    "target": "host:WS-014",
+    "type": "MENTIONS"
+   },
+   {
+    "source": "evt:0006-1",
+    "target": "attack:T1021.001",
+    "type": "MENTIONS"
+   },
+   {
+    "source": "evt:0006-1",
+    "target": "host:WS-014",
+    "type": "MENTIONS"
+   },
+   {
+    "source": "evt:0006-1",
+    "target": "host:WS-031",
+    "type": "MENTIONS"
+   },
+   {
+    "source": "evt:0006-1",
+    "target": "user:a.reeves",
+    "type": "MENTIONS"
+   },
+   {
+    "source": "evt:0006-2",
+    "target": "attack:T1021.001",
+    "type": "MENTIONS"
+   },
+   {
+    "source": "evt:0006-2",
+    "target": "host:SRV-FILES-02",
+    "type": "MENTIONS"
+   },
+   {
+    "source": "evt:0006-2",
+    "target": "host:WS-014",
+    "type": "MENTIONS"
+   },
+   {
+    "source": "evt:0006-2",
+    "target": "user:a.reeves",
+    "type": "MENTIONS"
+   },
+   {
+    "source": "evt:0006-3",
+    "target": "attack:T1218.011",
+    "type": "MENTIONS"
+   },
+   {
+    "source": "evt:0006-3",
+    "target": "host:SRV-FILES-02",
+    "type": "MENTIONS"
+   },
+   {
+    "source": "playbook:lateral_movement",
+    "target": "attack:T1021.001",
+    "type": "COVERS"
+   },
+   {
+    "source": "playbook:lateral_movement",
+    "target": "attack:T1021.002",
+    "type": "COVERS"
+   },
+   {
+    "source": "playbook:lateral_movement",
+    "target": "attack:T1210",
+    "type": "COVERS"
+   },
+   {
+    "source": "playbook:lateral_movement",
+    "target": "attack:T1550.002",
+    "type": "COVERS"
+   },
+   {
+    "source": "playbook:lateral_movement",
+    "target": "attack:TA0008",
+    "type": "COVERS"
+   }
+  ]
+ },
+ "actions": [
+  {
+   "id": "act:1",
+   "type": "create_ticket",
+   "target_id": null,
+   "reason": "No valid action was proposed automatically: an analyst must review this alert.",
+   "policy_valid": true,
+   "policy_reasons": []
+  }
+ ],
+ "steps": [
+  {
+   "agent": "triage",
+   "status": "completed",
+   "started_at": "2026-12-24T18:38:21.557547Z",
+   "duration_ms": 12287.204799999927,
+   "summary": "First opinion: true_positive, high. The alert describes multiple RDP sessions from a compromised workstation to other internal hosts, followed by a credential dump attempt, indicating malicious lateral movement and unauthorized access.",
+   "tool_calls": [],
+   "error": null
+  },
+  {
+   "agent": "rag",
+   "status": "completed",
+   "started_at": "2026-12-24T18:38:33.850793Z",
+   "duration_ms": 143.33299999998417,
+   "summary": "5 documents: playbook:lateral_movement, attack:T1021.001, attack:TA0008, attack:T1563.002, attack:T1133",
+   "tool_calls": [
+    {
+     "name": "retrieve",
+     "arguments": {
+      "query": "Lateral Movement via RDP from Compromised Host\nRDP connections originating from a previously compromised workstation to multiple other internal hosts within minutes.\nRDP credential_dump Mimikatz-like lateral_movement",
+      "mode": "hybrid",
+      "k": 5
+     },
+     "ok": true,
+     "error": null,
+     "duration_ms": 143.13839999977063
+    }
+   ],
+   "error": null
+  },
+  {
+   "agent": "knowledge_graph",
+   "status": "completed",
+   "started_at": "2026-12-24T18:38:33.846554Z",
+   "duration_ms": 3.9274000000659726,
+   "summary": "40 nodes and 93 relations around the alert. Named in the alert: attack:T1021.001, attack:T1218.011, attack:TA0008",
+   "tool_calls": [
+    {
+     "name": "add_alert",
+     "arguments": {
+      "alert_id": "alert:0006"
+     },
+     "ok": true,
+     "error": null,
+     "duration_ms": 1.5208999993774341
+    },
+    {
+     "name": "neighbors",
+     "arguments": {
+      "node_id": "alert:0006",
+      "depth": 2,
+      "limit": 40
+     },
+     "ok": true,
+     "error": null,
+     "duration_ms": 2.1006999995734077
+    }
+   ],
+   "error": null
+  },
+  {
+   "agent": "threat_intel",
+   "status": "completed",
+   "started_at": "2026-12-24T18:38:33.850793Z",
+   "duration_ms": 0.121900000522146,
+   "summary": "No known indicator in this alert",
+   "tool_calls": [
+    {
+     "name": "lookup_indicators",
+     "arguments": {
+      "alert_id": "alert:0006"
+     },
+     "ok": true,
+     "error": null,
+     "duration_ms": 0.019100000827165786
+    }
+   ],
+   "error": null
+  },
+  {
+   "agent": "investigation",
+   "status": "completed",
+   "started_at": "2026-12-24T18:38:33.993647Z",
+   "duration_ms": 15602.901100000054,
+   "summary": "Out of scope: not enough evidence for a verdict",
+   "tool_calls": [],
+   "error": null
+  },
+  {
+   "agent": "response",
+   "status": "completed",
+   "started_at": "2026-12-24T18:38:49.596898Z",
+   "duration_ms": 21712.919599999623,
+   "summary": "Proposed: create_ticket",
+   "tool_calls": [],
+   "error": null
+  }
+ ],
+ "model": "cybersoc-dev",
+ "latency_ms": 49766.79690000037,
+ "error": null,
+ "metadata": {
+  "prompts": [
+   "triage.v1:2869eec5",
+   "investigation.v1:902dad8d",
+   "response.v1:b0caccf6"
+  ],
+  "repairs": 0,
+  "evidence_cut": 0,
+  "model_calls": 3,
+  "prompt_tokens": 3713,
+  "completion_tokens": 267,
+  "ttft_ms": [],
+  "input_flags": [],
+  "invalid_citations": 0,
+  "invalid_citation_ids": [],
+  "invalid_techniques": 0,
+  "unsupported_claims": 0,
+  "rejected_actions": 2,
+  "forced_out_of_scope": true,
+  "prompt_versions": {
+   "triage": 1,
+   "investigation": 1,
+   "response": 1,
+   "single": 1
+  }
+ }
+}
