@@ -49,6 +49,7 @@ export interface Action {
   finished_at: string | null; error: string | null; created_at: string
 }
 export interface Investigation extends InvestigationSummary {
+  config: { question?: string | null } // absent in investigations made before contracts 2.2
   steps: AgentStep[]; analysis: Analysis | null; risk: Risk | null; retrieved: RetrievedItem[]
   sources: Record<string, Source>; actions: Action[]
 }
@@ -64,6 +65,15 @@ export interface System {
 export interface Metrics {
   alerts: number; investigations: Record<string, number>; actions: Record<string, number>
   out_of_scope: number; mean_latency_ms: number | null
+}
+export interface Share { count: number; total: number }
+/** null: nothing recorded this value. */
+export interface Monitoring {
+  finished: number; simulated: number; include_simulated: boolean
+  latency_ms: { median: number; max: number; n: number } | null
+  tokens_per_second: { value: number; n: number } | null
+  failed_investigations: Share | null; failed_tool_calls: Share | null; invalid_citations: Share | null
+  blocked_inputs: number | null
 }
 export interface Metric { value: number; ci_low: number | null; ci_high: number | null; unit: string }
 export interface Experiment {

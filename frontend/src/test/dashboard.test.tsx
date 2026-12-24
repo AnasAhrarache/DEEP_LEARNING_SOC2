@@ -1,10 +1,11 @@
 import { cleanup, render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { afterEach, describe, expect, it } from 'vitest'
-import type { Action, Investigation, User } from '../api'
+import type { Action, Investigation, Monitoring, User } from '../api'
 import { MockBanner } from '../App'
 import { ActionCard } from '../components/ActionCard'
 import { AnalysisView } from '../components/AnalysisView'
+import { MonitoringTable } from '../pages/Monitoring'
 
 afterEach(cleanup)
 const approver: User = { username: 'approver', role: 'approver' }
@@ -63,6 +64,16 @@ describe('action', () => {
     expect(screen.getByText('Approval expired')).toBeTruthy()
     expect(screen.queryByText('Execute in sandbox')).toBeNull()
   })
+})
+
+it('says "not available" for what was not recorded, and keeps a real zero', () => {
+  const data: Monitoring = {
+    finished: 4, simulated: 0, include_simulated: false, latency_ms: { median: 1500, max: 20000, n: 3 }, tokens_per_second: null,
+    failed_investigations: { count: 1, total: 4 }, failed_tool_calls: null, invalid_citations: { count: 0, total: 9 }, blocked_inputs: 0,
+  }
+  render(<MonitoringTable data={data} />)
+  const values = screen.getAllByRole('row').slice(1).map((r) => r.children[1]?.textContent)
+  expect(values).toEqual(['1.5 s median, 20 s longest', 'not available', '1 of 4', 'not available', '0 of 9', '0'])
 })
 
 it('shows the mock banner only when something is a mock', () => {

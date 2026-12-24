@@ -91,7 +91,7 @@ function Results({ title, file }: { title: string; file: ResultsFile }) {
 }
 
 export function Experiments() {
-  const { data, error, loading, reload } = useLoad<{ main: ResultsFile; security: ResultsFile }>('/experiments')
+  const { data, error, loading, reload } = useLoad<{ main: ResultsFile; security: ResultsFile; security_questions: ResultsFile }>('/experiments')
   return (
     <Page title="Experiments">
       {loading && <Loading what="results" />}
@@ -99,6 +99,7 @@ export function Experiments() {
       {data && <>
         <Results title="Models, retrieval and agents" file={data.main} />
         <Results title="Security of the platform section" file={data.security} />
+        <Results title="Security of analyst questions (later addition)" file={data.security_questions} />
       </>}
     </Page>
   )
