@@ -1,4 +1,9 @@
-# Functional check of the agents
+# Functional check of the agents: first run, with a bug
+
+**Kept as a record. Do not use it as a result.** The answer format sent to the model marked the evidence and the claims
+as optional. The model left them out, and the review refused 17 of the 22 verdicts because they cited no event. Some real
+attacks then ended with `no_action`. Fixed afterwards: every field is required, a missing citation gets the repair
+attempt, and an out-of-scope alert always gets a ticket for a human.
 
 Written by `scripts/knowledge/agent_smoke.py`. It shows that the workflow runs from start to finish with a
 real model. It is **not** a performance result: 11 sample alerts, a small development model, one run.

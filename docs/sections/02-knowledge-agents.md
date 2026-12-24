@@ -39,15 +39,15 @@ code, deletion of old chunks, and an evaluation. We run MiniLM with ONNX, so the
 | Data | Documents after a full import | Kind |
 |---|---|---|
 | MITRE ATT&CK Enterprise 20.2: techniques, tactics, groups, software, mitigations | 1,788 | `attack` |
-| MITRE CWE 4.14 | 938 | `cwe` |
+| MITRE CWE 5.1 | 957 | `cwe` |
 | CISA Known Exploited Vulnerabilities, 2026-12-23 | 1,867 | `cve` |
 | Our playbooks | 7 | `playbook` |
 | Threat intelligence: 1 public profile and 4 **fictional** indicator sets | 5 | `threat_intel` |
 
-These counts are from the import of 24 December 2026. The CWE file of that import was version 4.14, taken from the
-`cwe2` Python package, because the workspace could not reach cwe.mitre.org. The script itself downloads the latest
-version from MITRE. `data/knowledge/SOURCES.md` gives versions, licences and hashes. Git holds only a small subset
-(135 documents), which CI uses. We chose the KEV list because these CVEs are known to be used by attackers.
+These counts are from the import of 24 December 2026, used for the measurements below: 4,624 documents in 6,945 chunks.
+Git holds only a small subset (135 of the public documents), which CI uses. The CWE part of the subset comes from the
+older version 4.14, taken from the `cwe2` Python package. `data/knowledge/SOURCES.md` gives its versions, licences and
+hashes. We chose the KEV list because these CVEs are known to be used by attackers.
 
 ## 4. Knowledge graph
 
@@ -90,8 +90,25 @@ scales can be combined without tuning. BM25 is useful for exact words such as a 
 
 ### Results
 
-See `evaluation/retrieval/results/REPORT.md`, which `run_eval.py` writes. If this file does not exist, the experiment is
-**not run** yet: it needs the MiniLM model, which could not be downloaded in the workspace where the code was written.
+Measured on 24 December 2026 on Person 2's laptop, with the real MiniLM embedder and commit `cae3c1a`. The full report is
+`evaluation/retrieval/results/REPORT.md`, and `raw.jsonl` has the answer to each question.
+
+| Mode | Recall@5 (95% interval) | MRR@10 (95% interval) | Median latency |
+|---|---|---|---|
+| vector | 0.465 (0.33 to 0.60) | 0.371 (0.25 to 0.49) | 35.6 ms |
+| graph | 0.552 (0.42 to 0.68) | 0.271 (0.20 to 0.33) | 0.3 ms |
+| hybrid | 0.554 (0.43 to 0.68) | 0.495 (0.40 to 0.60) | 51.9 ms |
+
+- **Recall@5:** the three intervals overlap. We cannot say that one mode finds more documents than another.
+- **MRR@10:** hybrid ranks a right document higher than graph, and the intervals do not overlap. Against vector they do.
+- **Graph and vector are complementary.** Graph finds every CVE weakness (1.00) and every mitigation (1.00), where vector
+  finds none. Vector finds 0.80 of the paraphrases and 0.75 of the playbooks, where graph finds none: without a name or
+  an id in the question, it has no place to start.
+- **MRR of graph is limited by design.** The document named in the question comes first, but it is not the answer.
+- **A weakness of hybrid:** it scores 0.00 on the CVE weakness questions and 0.08 on mitigations. Rank fusion favours
+  documents found by several searches. Here only the graph knows the answer, so it often falls to place 6 or 7. A
+  larger weight for the graph could help, but choosing it on these 48 questions and then reporting them would not be
+  fair. It needs new questions, so we left the method as it was.
 
 There are 48 questions: 30 built from official relationships with a fixed seed, 10 paraphrases without the official name
 and 8 about playbooks. **Bias:** the graph holds the relationships from which 30 of the questions were made, so they may
@@ -121,9 +138,10 @@ difference remains: in multi-agent mode, Triage adds search terms to the query, 
 - A cited id must exist among the events or the documents given. Others are removed and counted in
   `metadata["invalid_citations"]`. A claim without a valid source is removed.
 - A verdict that cites no real event becomes out of scope (`metadata["forced_out_of_scope"]`).
-- Out of scope: verdict `benign`, severity `low`, no claim, no technique, and only `create_ticket` or `no_action`.
+- Out of scope: verdict `benign`, severity `low`, no claim, no technique and no containment.
 - Containment is possible only for a true positive, on an entity of the alert with the right type.
-- One repair attempt for an invalid answer. Limits: 300 s per model call, 900 s per investigation.
+- One repair attempt, for an invalid answer or for a verdict that cites no event. After that, the verdict is not kept.
+- An out-of-scope alert always gets a `create_ticket`. `no_action` would close it without a human. Limits: 300 s per model call, 900 s per investigation.
 - The prompt must fit in 8,192 tokens. The lowest-ranked evidence is cut first. The rules and the alert are never cut:
   if they do not fit alone, the investigation fails with a clear message.
 - Any failure gives `status="failed"`, never an exception.
@@ -148,8 +166,13 @@ empty retrieval, out-of-scope alerts, repeated indexing, refused input and forbi
 NetworkX (16 queries) needs a running Neo4j, so it is marked `neo4j` and does not run in CI. Give it an **empty** test
 database through `TEST_NEO4J_URI` and `TEST_NEO4J_PASSWORD`, because it replaces the knowledge in it.
 
-The agents' functional check with a real model is saved in `evaluation/retrieval/agent_smoke/`. If that folder does not
-exist, it is **not run** yet.
+That comparison passed on 24 December 2026 with Neo4j 5 Community: `evaluation/retrieval/results/neo4j_parity.txt`.
+
+**Functional check with a real model** (`qwen2.5:3b`, 11 sample alerts, both agent modes). The first run finished without
+an error, but it showed a bug: evidence and claims were optional in the answer format, the model left them out, and the
+review refused 17 of the 22 verdicts. Some real attacks then ended with `no_action`. We kept this run in
+`evaluation/retrieval/agent_smoke_first_run/` and fixed the cause. The second run is saved in
+`evaluation/retrieval/agent_smoke/`. If that folder does not exist, it is **not run** yet.
 
 ## 8. Limits
 

@@ -38,14 +38,17 @@ if (-not $Indexed) { Problem 'The index was not built, so the next measures cann
 Step '4/7 Neo4j' 'checks that Neo4j and NetworkX give the same answers, in a temporary database that is removed afterwards.'
 New-Item -ItemType Directory -Force evaluation/retrieval/results | Out-Null
 $Docker = Join-Path $env:ProgramFiles 'Docker\Docker\Docker Desktop.exe'
+$Parity = 'evaluation/retrieval/results/neo4j_parity.txt'
+$ParityDone = (Test-Path $Parity) -and (Select-String -Quiet -SimpleMatch ' 1 passed' $Parity)
 $null = docker info 2>$null
-if ($LASTEXITCODE -ne 0 -and (Test-Path $Docker)) {
+if (-not $ParityDone -and $LASTEXITCODE -ne 0 -and (Test-Path $Docker)) {
     Start-Process $Docker
     Write-Host '   Waiting for Docker Desktop...'
     for ($i = 0; $i -lt 60; $i++) { Start-Sleep 3; $null = docker info 2>$null; if ($LASTEXITCODE -eq 0) { break } }
 }
 $null = docker info 2>$null
-if ($LASTEXITCODE -eq 0) {
+if ($ParityDone) { Write-Host '   Already done. Delete neo4j_parity.txt to run it again.' }
+elseif ($LASTEXITCODE -eq 0) {
     $env:TEST_NEO4J_URI = 'bolt://127.0.0.1:7688'
     $env:TEST_NEO4J_PASSWORD = [guid]::NewGuid().ToString('N')
     $env:NEO4J_AUTH = "neo4j/$env:TEST_NEO4J_PASSWORD"
@@ -68,7 +71,8 @@ if ($LASTEXITCODE -eq 0) {
 } else { Problem 'Docker Desktop is not running, so the Neo4j comparison did not run.' }
 
 Step '5/7 Retrieval comparison' 'measures vector, graph and hybrid search on 48 questions.'
-if ($Indexed) {
+if (Test-Path evaluation/retrieval/results/REPORT.md) { Write-Host '   Already done. Delete REPORT.md to run it again.' }
+elseif ($Indexed) {
     & $Py evaluation/retrieval/run_eval.py
     if ($LASTEXITCODE -ne 0) { Problem 'The retrieval comparison failed.' }
 }
