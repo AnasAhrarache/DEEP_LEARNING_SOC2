@@ -16,7 +16,7 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from cybersoc.sandbox.runner import DockerSandbox, Sandbox, SandboxUnavailable
 from cybersoc.security.policy import load_policy
-from cybersoc.security.redaction import redact_value
+from cybersoc.security.redaction import Redactor
 from cybersoc.shared.contracts import Alert, AuditEvent, ExperimentResult, InvestigationConfig
 from cybersoc.shared.factory import Runtime, Settings, build_runtime
 
@@ -26,8 +26,10 @@ from .auth import COOKIE, AuthService, TooManyAttempts, User
 from .config import PlatformSettings
 from .database import Database
 from .investigations import (
+    INPUT_BLOCKED,
     TERMINAL,
     Conflict,
+    InputRefused,
     InvestigationService,
     alert_view,
     load_jsonl,
@@ -83,14 +85,16 @@ def create_app(settings: Settings | None = None, platform: PlatformSettings | No
     runtime = runtime or build_runtime(settings)
     settings = runtime.settings
     alerts = {a.id: a for a in load_jsonl(settings.alerts_path, Alert.model_validate_json)}
+    policy = load_policy()
+    redactor = Redactor(policy.sensitive_fields)
     db = Database(settings.database_path)
     auth = AuthService(db, platform.session_hours)
     sandbox = sandbox or DockerSandbox(timeout_s=platform.sandbox_timeout_s)
-    investigations = InvestigationService(db, runtime, alerts, workers=platform.workers,
+    investigations = InvestigationService(db, runtime, alerts, redactor, workers=platform.workers,
                                           max_queue=platform.max_queue)
-    approvals = ApprovalService(db, runtime, sandbox, load_policy(), alerts.values(),
+    approvals = ApprovalService(db, runtime, sandbox, policy, alerts.values(),
                                 approval_minutes=platform.approval_minutes)
-    audit = AuditReader(runtime.audit)
+    audit = AuditReader(runtime.audit, redactor)
 
     @asynccontextmanager
     async def lifespan(_: FastAPI) -> AsyncIterator[None]:
@@ -125,7 +129,7 @@ def create_app(settings: Settings | None = None, platform: PlatformSettings | No
                        allow_methods=["GET", "POST"], allow_headers=["Content-Type"])
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost"])
 
-    for error, status in ((Conflict, 409), (Refused, 409), (NotFound, 404), (SandboxUnavailable, 503)):
+    for error, status in ((Conflict, 409), (InputRefused, 422), (Refused, 409), (NotFound, 404), (SandboxUnavailable, 503)):
         app.add_exception_handler(error, lambda _, exc, status=status: JSONResponse(
             {"detail": str(exc)}, status_code=status))
 
@@ -203,6 +207,15 @@ def create_app(settings: Settings | None = None, platform: PlatformSettings | No
                 "out_of_scope": sum(i["outcome"]["kind"] == "out_of_scope" for i in done),
                 "mean_latency_ms": sum(i["latency_ms"] for i in done) / len(done) if done else None}
 
+    @app.get("/api/monitoring")
+    def monitoring(user: Signed, include_simulated: bool = False) -> dict[str, Any]:
+        """Only recorded values. null means "not available": nothing is estimated."""
+        blocked = audit.count(INPUT_BLOCKED)
+        guard_is_real = settings.guard_backend != "mock"
+        return investigations.monitoring(include_simulated) | {
+            "include_simulated": include_simulated,
+            "blocked_inputs": blocked if blocked or guard_is_real else None}
+
     # ---------- alerts ----------
     @app.get("/api/alerts")
     def list_alerts(user: Signed, q: Annotated[str, Query(max_length=200)] = "", source: str = "",
@@ -210,7 +223,7 @@ def create_app(settings: Settings | None = None, platform: PlatformSettings | No
         latest = investigations.latest_by_alert()
         items = []
         for alert in alerts.values():
-            view = alert_view(alert)
+            view = alert_view(alert, redactor)
             inv = latest.get(alert.id)
             text = json.dumps([view[k] for k in ("id", "title", "description", "entities", "events")],
                               ensure_ascii=False).casefold()
@@ -228,7 +241,7 @@ def create_app(settings: Settings | None = None, platform: PlatformSettings | No
 
     @app.get("/api/alerts/{alert_id}")
     def get_alert(alert_id: str, user: Signed) -> dict[str, Any]:
-        return alert_view(find_alert(alert_id)) | {"history": investigations.history(alert_id)}
+        return alert_view(find_alert(alert_id), redactor) | {"history": investigations.history(alert_id)}
 
     # ---------- investigations ----------
     @app.post("/api/investigations", status_code=202)
@@ -281,7 +294,7 @@ def create_app(settings: Settings | None = None, platform: PlatformSettings | No
         graph = runtime.graph.neighbors(node_id, depth=depth, limit=limit)
         ids = {n.id for n in graph.nodes}
         edges = {(e.source, e.target, e.type) for e in graph.edges if e.source in ids and e.target in ids}
-        return {"nodes": [{"id": n.id, "label": n.label, "properties": redact_value(n.properties)}
+        return {"nodes": [{"id": n.id, "label": n.label, "properties": redactor.value(n.properties)}
                           for n in graph.nodes],
                 "edges": [{"source": s, "target": t, "type": k} for s, t, k in sorted(edges)]}
 
@@ -323,7 +336,8 @@ def create_app(settings: Settings | None = None, platform: PlatformSettings | No
     @app.get("/api/experiments")
     def experiments(user: Signed) -> dict[str, Any]:
         return {"main": _read_results(settings.results_path),
-                "security": _read_results(platform.security_results_path)}
+                "security": _read_results(platform.security_results_path),
+                "security_questions": _read_results(platform.security_questions_results_path)}
 
     # ---------- built dashboard ----------
     dist = Path(platform.frontend_dist).resolve()
