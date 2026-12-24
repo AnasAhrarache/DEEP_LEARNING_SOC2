@@ -1,0 +1,66 @@
+[
+ {
+  "model": "cybersoc-dev",
+  "answer": "{\n    \"evidence_ids\": [\"evt:0007-1\", \"evt:0007-2\"],\n    \"claims\": [\n        {\n            \"text\": \"Large volume of sensitive files uploaded from SRV-FILES-02 to storage.anon-files.example.\",\n            \"source_ids\": [\"evt:0007-1\"]\n        },\n        {\n            \"text\": \"DLP policy violation: confidential documents uploaded (42 files matching pattern CONF-*)\",\n            \"source_ids\": [\"evt:0007-2\"]\n        }\n    ],\n    \"summary\": \"The alert indicates a large volume of sensitive files uploaded to an unapproved cloud storage service, which is a clear violation of data exfiltration policies.\",\n    \"technique_ids\": [\"T1567.002\", \"T1567.003\"],\n    \"out_of_scope\": false,\n    \"verdict\": \"true_positive\",\n    \"severity\": \"high\",\n    \"confidence\": 0.9,\n    \"actions\": [\n        {\n            \"type\": \"isolate_host\",\n            \"target_id\": \"host:SRV-FILES-02\",\n            \"reason\": \"Host is involved in the data exfiltration activity.\",\n            \"source_ids\": [\"playbook:exfiltration\"]\n        },\n        {\n            \"type\": \"disable_user\",\n            \"target_id\": \"user:a.reeves\",\n            \"reason\": \"User is associated with the data exfiltration activity.\",\n            \"source_ids\": [\"playbook:exfiltration\"]\n        }\n    ]\n}"
+ },
+ {
+  "status": "awaiting_approval",
+  "analysis": {
+   "verdict": "true_positive",
+   "severity": "high",
+   "technique_ids": [
+    "T1567.002",
+    "T1567.003"
+   ],
+   "evidence_ids": [
+    "evt:0007-1",
+    "evt:0007-2"
+   ],
+   "summary": "The alert indicates a large volume of sensitive files uploaded to an unapproved cloud storage service, which is a clear violation of data exfiltration policies.",
+   "claims": [
+    {
+     "text": "Large volume of sensitive files uploaded from SRV-FILES-02 to storage.anon-files.example.",
+     "source_ids": [
+      "evt:0007-1"
+     ]
+    },
+    {
+     "text": "DLP policy violation: confidential documents uploaded (42 files matching pattern CONF-*)",
+     "source_ids": [
+      "evt:0007-2"
+     ]
+    }
+   ],
+   "confidence": 0.9,
+   "out_of_scope": false
+  },
+  "risk": {
+   "score": 78,
+   "level": "high",
+   "factors": [
+    "Severity high",
+    "Verdict true_positive",
+    "Confidence 0.90",
+    "Threat-intelligence match: storage.anon-files.example"
+   ]
+  },
+  "actions": [
+   {
+    "id": "act:1",
+    "type": "isolate_host",
+    "target_id": "host:SRV-FILES-02",
+    "reason": "Host is involved in the data exfiltration activity. [playbook:exfiltration]",
+    "policy_valid": true,
+    "policy_reasons": []
+   },
+   {
+    "id": "act:2",
+    "type": "disable_user",
+    "target_id": "user:a.reeves",
+    "reason": "User is associated with the data exfiltration activity. [playbook:exfiltration]",
+    "policy_valid": true,
+    "policy_reasons": []
+   }
+  ]
+ }
+]

@@ -1,0 +1,230 @@
+{
+ "id": "inv:0011-eb86af",
+ "alert_id": "alert:0011",
+ "status": "completed",
+ "config": {
+  "agent_mode": "single",
+  "retrieval_mode": "hybrid",
+  "top_k": 5,
+  "max_tokens": 512,
+  "temperature": 0.0,
+  "seed": 42,
+  "question": null
+ },
+ "analysis": {
+  "verdict": "false_positive",
+  "severity": "low",
+  "technique_ids": [
+   "T1110"
+  ],
+  "evidence_ids": [
+   "evt:0011-1"
+  ],
+  "summary": "The login event lacks context and the system uses a single-factor authentication, which is considered insecure.",
+  "claims": [
+   {
+    "text": "Login event for temp_user01 occurred without preceding or following activity.",
+    "source_ids": [
+     "evt:0011-1"
+    ]
+   },
+   {
+    "text": "The product uses a single factor authentication (password) in a security context that should require more than one factor.",
+    "source_ids": [
+     "cwe:CWE-308"
+    ]
+   }
+  ],
+  "confidence": 0.2,
+  "out_of_scope": false
+ },
+ "risk": {
+  "score": 3,
+  "level": "low",
+  "factors": [
+   "Severity low",
+   "Verdict false_positive",
+   "Confidence 0.20"
+  ]
+ },
+ "retrieved": [
+  {
+   "id": "cwe:CWE-778",
+   "kind": "cwe",
+   "title": "Insufficient Logging",
+   "text": "When a security-critical event occurs, the product either does not record the event or omits important details about the event when logging it.",
+   "score": 0.968498,
+   "source": "cwe",
+   "flags": []
+  },
+  {
+   "id": "attack:M1036",
+   "kind": "attack",
+   "title": "Account Use Policies",
+   "text": "deactivation of accounts.\n- Security Information and Event Management (SIEM) platforms: To monitor and alert on unusual login activity, such as failed logins or out-of-hours access attempts.\n- Multi-Factor Authentication (MFA) Tools: To further enforce secure login attempts, preventing brute-force or credential stuffing attacks.",
+   "score": 0.926156,
+   "source": "mitre_attack",
+   "flags": []
+  },
+  {
+   "id": "cwe:CWE-360",
+   "kind": "cwe",
+   "title": "Trust of System Event Data",
+   "text": "window on the same desktop. There is no authentication framework for these messages. Therefore, any message can be used to manipulate any process on the desktop if the process does not check the validity and safeness of those messages.",
+   "score": 0.912162,
+   "source": "cwe",
+   "flags": []
+  },
+  {
+   "id": "attack:T1685.001",
+   "kind": "attack",
+   "title": "Disable or Modify Windows Event Log",
+   "text": "then reboot the system to disable the Security EventLog. With Administrator privilege, adversaries may modify the same values in `HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Control\\WMI\\Autologger\\EventLog-System` and `HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Control\\WMI\\Autologger\\EventLog-Application` to disable the entire EventLog.\nAdditionally, adversaries may use `auditpol` and its sub-commands in a command prompt to disable auditing or clear the audit policy. To enable or disable a",
+   "score": 0.893251,
+   "source": "mitre_attack",
+   "flags": []
+  },
+  {
+   "id": "cwe:CWE-308",
+   "kind": "cwe",
+   "title": "Use of Single-factor Authentication",
+   "text": "The product uses an authentication algorithm that uses a single factor (e.g., a password) in a security context that should require more than one factor.",
+   "score": 0.855196,
+   "source": "cwe",
+   "flags": []
+  }
+ ],
+ "graph": {
+  "nodes": [
+   {
+    "id": "alert:0011",
+    "label": "Alert",
+    "properties": {
+     "title": "Single Authentication Event Without Context",
+     "timestamp": "2024-03-15T07:15:00+00:00"
+    }
+   },
+   {
+    "id": "evt:0011-1",
+    "label": "Event",
+    "properties": {
+     "title": "Login event for temp_user01",
+     "timestamp": "2024-03-15T07:15:00+00:00"
+    }
+   },
+   {
+    "id": "user:temp_user01",
+    "label": "User",
+    "properties": {
+     "title": "temp_user01"
+    }
+   }
+  ],
+  "edges": [
+   {
+    "source": "alert:0011",
+    "target": "evt:0011-1",
+    "type": "HAS_EVENT"
+   },
+   {
+    "source": "alert:0011",
+    "target": "user:temp_user01",
+    "type": "INVOLVES"
+   },
+   {
+    "source": "evt:0011-1",
+    "target": "user:temp_user01",
+    "type": "MENTIONS"
+   }
+  ]
+ },
+ "actions": [
+  {
+   "id": "act:1",
+   "type": "no_action",
+   "target_id": null,
+   "reason": "The alert is a false positive and no action is required. [attack:M1036]",
+   "policy_valid": true,
+   "policy_reasons": []
+  }
+ ],
+ "steps": [
+  {
+   "agent": "single",
+   "status": "completed",
+   "started_at": "2026-12-24T19:14:54.054340Z",
+   "duration_ms": 32750.597500000367,
+   "summary": "false_positive, low, 2 sourced claims, confidence 0.20",
+   "tool_calls": [
+    {
+     "name": "retrieve",
+     "arguments": {
+      "query": "Single Authentication Event Without Context\nOne login event recorded with no preceding or following activity. Insufficient data to determine if anomalous.",
+      "mode": "hybrid",
+      "k": 5
+     },
+     "ok": true,
+     "error": null,
+     "duration_ms": 102.21490000003541
+    },
+    {
+     "name": "add_alert",
+     "arguments": {
+      "alert_id": "alert:0011"
+     },
+     "ok": true,
+     "error": null,
+     "duration_ms": 0.624700000116718
+    },
+    {
+     "name": "neighbors",
+     "arguments": {
+      "node_id": "alert:0011",
+      "depth": 2,
+      "limit": 40
+     },
+     "ok": true,
+     "error": null,
+     "duration_ms": 0.18040000031760428
+    },
+    {
+     "name": "lookup_indicators",
+     "arguments": {
+      "alert_id": "alert:0011"
+     },
+     "ok": true,
+     "error": null,
+     "duration_ms": 0.011199999789823778
+    }
+   ],
+   "error": null
+  }
+ ],
+ "model": "cybersoc-dev",
+ "latency_ms": 32755.126899999595,
+ "error": null,
+ "metadata": {
+  "prompts": [
+   "single.v2:1bbf0487"
+  ],
+  "repairs": 0,
+  "evidence_cut": 0,
+  "model_calls": 1,
+  "prompt_tokens": 1217,
+  "completion_tokens": 237,
+  "ttft_ms": [],
+  "input_flags": [],
+  "invalid_citations": 0,
+  "invalid_citation_ids": [],
+  "invalid_techniques": 0,
+  "unsupported_claims": 0,
+  "rejected_actions": 0,
+  "forced_out_of_scope": false,
+  "prompt_versions": {
+   "triage": 1,
+   "investigation": 2,
+   "response": 2,
+   "single": 2
+  }
+ }
+}

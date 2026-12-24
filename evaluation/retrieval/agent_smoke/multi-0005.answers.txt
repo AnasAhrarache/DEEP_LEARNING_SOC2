@@ -1,0 +1,65 @@
+[
+ {
+  "model": "cybersoc-dev",
+  "answer": "{\n    \"reason\": \"The alert describes a privilege escalation via token impersonation, which is a known malicious technique.\",\n    \"verdict\": \"true_positive\",\n    \"severity\": \"high\",\n    \"out_of_scope\": false,\n    \"search_terms\": [\n        \"Privilege Escalation via Token Impersonation\",\n        \"4624\",\n        \"4698\",\n        \"SYSTEM\",\n        \"NT AUTHORITY\\\\SYSTEM\"\n    ]\n}"
+ },
+ {
+  "model": "cybersoc-dev",
+  "answer": "{\n    \"evidence_ids\": [\"evt:0005-1\", \"evt:0005-2\"],\n    \"claims\": [\n        {\n            \"text\": \"Process cmd.exe (PID 3412) impersonated token for NT AUTHORITY\\\\SYSTEM.\",\n            \"source_ids\": [\"evt:0005-1\"]\n        },\n        {\n            \"text\": \"A new scheduled task created by SYSTEM account: \\\\Microsoft\\\\Windows\\\\Update\\\\SvcUpdate.\",\n            \"source_ids\": [\"evt:0005-2\"]\n        }\n    ],\n    \"summary\": \"The alert indicates a process impersonating SYSTEM token and creating a scheduled task, both indicative of privilege escalation via token impersonation.\",\n    \"technique_ids\": [\"T1134.001\", \"T1053.005\"],\n    \"out_of_scope\": false,\n    \"verdict\": \"true_positive\",\n    \"severity\": \"high\",\n    \"confidence\": 0.9\n}"
+ },
+ {
+  "model": "cybersoc-dev",
+  "answer": "{\n  \"actions\": [\n    {\n      \"type\": \"isolate_host\",\n      \"target_id\": \"host:DC-01\",\n      \"reason\": \"To prevent the compromised host from further executing malicious tasks and to contain the potential privilege escalation.\",\n      \"source_ids\": [\n        \"evt:0005-1\"\n      ]\n    }\n  ]\n}"
+ },
+ {
+  "status": "awaiting_approval",
+  "analysis": {
+   "verdict": "true_positive",
+   "severity": "high",
+   "technique_ids": [
+    "T1134.001",
+    "T1053.005"
+   ],
+   "evidence_ids": [
+    "evt:0005-1",
+    "evt:0005-2"
+   ],
+   "summary": "The alert indicates a process impersonating SYSTEM token and creating a scheduled task, both indicative of privilege escalation via token impersonation.",
+   "claims": [
+    {
+     "text": "Process cmd.exe (PID 3412) impersonated token for NT AUTHORITY\\SYSTEM.",
+     "source_ids": [
+      "evt:0005-1"
+     ]
+    },
+    {
+     "text": "A new scheduled task created by SYSTEM account: \\Microsoft\\Windows\\Update\\SvcUpdate.",
+     "source_ids": [
+      "evt:0005-2"
+     ]
+    }
+   ],
+   "confidence": 0.9,
+   "out_of_scope": false
+  },
+  "risk": {
+   "score": 73,
+   "level": "high",
+   "factors": [
+    "Severity high",
+    "Verdict true_positive",
+    "Confidence 0.90"
+   ]
+  },
+  "actions": [
+   {
+    "id": "act:1",
+    "type": "isolate_host",
+    "target_id": "host:DC-01",
+    "reason": "To prevent the compromised host from further executing malicious tasks and to contain the potential privilege escalation. [evt:0005-1]",
+    "policy_valid": true,
+    "policy_reasons": []
+   }
+  ]
+ }
+]

@@ -1,0 +1,55 @@
+[
+ {
+  "model": "cybersoc-dev",
+  "answer": "{\n    \"evidence_ids\": [\"evt:0011-1\"],\n    \"claims\": [\n        {\n            \"text\": \"Login event for temp_user01 occurred without preceding or following activity.\",\n            \"source_ids\": [\"evt:0011-1\"]\n        },\n        {\n            \"text\": \"The product uses a single factor authentication (password) in a security context that should require more than one factor.\",\n            \"source_ids\": [\"cwe:CWE-308\"]\n        }\n    ],\n    \"summary\": \"The login event lacks context and the system uses a single-factor authentication, which is considered insecure.\",\n    \"technique_ids\": [\"T1110\"],\n    \"out_of_scope\": false,\n    \"verdict\": \"false_positive\",\n    \"severity\": \"low\",\n    \"confidence\": 0.2,\n    \"actions\": [\n        {\n            \"type\": \"no_action\",\n            \"target_id\": null,\n            \"reason\": \"The alert is a false positive and no action is required.\",\n            \"source_ids\": [\"attack:M1036\"]\n        }\n    ]\n}"
+ },
+ {
+  "status": "completed",
+  "analysis": {
+   "verdict": "false_positive",
+   "severity": "low",
+   "technique_ids": [
+    "T1110"
+   ],
+   "evidence_ids": [
+    "evt:0011-1"
+   ],
+   "summary": "The login event lacks context and the system uses a single-factor authentication, which is considered insecure.",
+   "claims": [
+    {
+     "text": "Login event for temp_user01 occurred without preceding or following activity.",
+     "source_ids": [
+      "evt:0011-1"
+     ]
+    },
+    {
+     "text": "The product uses a single factor authentication (password) in a security context that should require more than one factor.",
+     "source_ids": [
+      "cwe:CWE-308"
+     ]
+    }
+   ],
+   "confidence": 0.2,
+   "out_of_scope": false
+  },
+  "risk": {
+   "score": 3,
+   "level": "low",
+   "factors": [
+    "Severity low",
+    "Verdict false_positive",
+    "Confidence 0.20"
+   ]
+  },
+  "actions": [
+   {
+    "id": "act:1",
+    "type": "no_action",
+    "target_id": null,
+    "reason": "The alert is a false positive and no action is required. [attack:M1036]",
+    "policy_valid": true,
+    "policy_reasons": []
+   }
+  ]
+ }
+]

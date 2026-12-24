@@ -1,0 +1,75 @@
+[
+ {
+  "model": "cybersoc-dev",
+  "answer": "{\n    \"reason\": \"The events show a regular outbound connection to a domain flagged as C2 infrastructure, consistent with Cobalt Strike.\",\n    \"verdict\": \"true_positive\",\n    \"severity\": \"high\",\n    \"out_of_scope\": false,\n    \"search_terms\": [\n        \"Cobalt Strike\",\n        \"C2 beacon\",\n        \"DNS query\",\n        \"HTTPS connection\",\n        \"beaconing\"\n    ]\n}"
+ },
+ {
+  "model": "cybersoc-dev",
+  "answer": "{\n    \"evidence_ids\": [\"evt:0003-1\", \"evt:0003-2\", \"evt:0003-3\"],\n    \"claims\": [\n        {\n            \"text\": \"DNS query for update-svc.corp-cdn.net from WS-022.\",\n            \"source_ids\": [\"evt:0003-1\"]\n        },\n        {\n            \"text\": \"HTTPS connection to 203.0.113.88:443 from WS-022 (60s interval).\",\n            \"source_ids\": [\"evt:0003-2\"]\n        },\n        {\n            \"text\": \"17 beaconing connections observed in past hour, jitter <5%.\",\n            \"source_ids\": [\"evt:0003-3\"]\n        }\n    ],\n    \"summary\": \"The observed DNS and HTTPS traffic, along with frequent beaconing connections, are consistent with a C2 infrastructure used by Cobalt Strike.\",\n    \"technique_ids\": [\"T1071.004\", \"T1090.001\", \"T1665\", \"T1110\"],\n    \"out_of_scope\": false,\n    \"verdict\": \"true_positive\",\n    \"severity\": \"high\",\n    \"confidence\": 0.9\n}"
+ },
+ {
+  "model": "cybersoc-dev",
+  "answer": "{\n  \"actions\": [\n    {\n      \"type\": \"block_ip\",\n      \"target_id\": \"ip:203.0.113.88\",\n      \"reason\": \"The IP address is associated with a known malicious domain used by Cobalt Strike for C2 communication.\",\n      \"source_ids\": [\n        \"evt:0003-2\"\n      ]\n    }\n  ]\n}"
+ },
+ {
+  "status": "awaiting_approval",
+  "analysis": {
+   "verdict": "true_positive",
+   "severity": "high",
+   "technique_ids": [
+    "T1071.004",
+    "T1090.001",
+    "T1665",
+    "T1110"
+   ],
+   "evidence_ids": [
+    "evt:0003-1",
+    "evt:0003-2",
+    "evt:0003-3"
+   ],
+   "summary": "The observed DNS and HTTPS traffic, along with frequent beaconing connections, are consistent with a C2 infrastructure used by Cobalt Strike.",
+   "claims": [
+    {
+     "text": "DNS query for update-svc.corp-cdn.net from WS-022.",
+     "source_ids": [
+      "evt:0003-1"
+     ]
+    },
+    {
+     "text": "HTTPS connection to 203.0.113.88:443 from WS-022 (60s interval).",
+     "source_ids": [
+      "evt:0003-2"
+     ]
+    },
+    {
+     "text": "17 beaconing connections observed in past hour, jitter <5%.",
+     "source_ids": [
+      "evt:0003-3"
+     ]
+    }
+   ],
+   "confidence": 0.9,
+   "out_of_scope": false
+  },
+  "risk": {
+   "score": 78,
+   "level": "high",
+   "factors": [
+    "Severity high",
+    "Verdict true_positive",
+    "Confidence 0.90",
+    "Threat-intelligence match: update-svc.corp-cdn.net, 203.0.113.88"
+   ]
+  },
+  "actions": [
+   {
+    "id": "act:1",
+    "type": "block_ip",
+    "target_id": "ip:203.0.113.88",
+    "reason": "The IP address is associated with a known malicious domain used by Cobalt Strike for C2 communication. [evt:0003-2]",
+    "policy_valid": true,
+    "policy_reasons": []
+   }
+  ]
+ }
+]

@@ -1,0 +1,75 @@
+[
+ {
+  "model": "cybersoc-dev",
+  "answer": "{\n    \"evidence_ids\": [\"evt:0006-1\", \"evt:0006-2\"],\n    \"claims\": [\n        {\n            \"text\": \"The user a.reeves has RDP sessions to multiple hosts within minutes.\",\n            \"source_ids\": [\"evt:0006-1\", \"evt:0006-2\"]\n        },\n        {\n            \"text\": \"Mimikatz-like credential dump attempted on SRV-FILES-02.\",\n            \"source_ids\": [\"evt:0006-3\"]\n        }\n    ],\n    \"summary\": \"The alert indicates a rapid lateral movement via RDP sessions, followed by a credential dump. The user a.reeves is suspected of being involved in the attack.\",\n    \"technique_ids\": [\"T1021.001\", \"T1133\", \"T1218.011\"],\n    \"out_of_scope\": false,\n    \"verdict\": \"true_positive\",\n    \"severity\": \"high\",\n    \"confidence\": 0.9,\n    \"actions\": [\n        {\n            \"type\": \"isolate_host\",\n            \"target_id\": \"host:WS-014\",\n            \"reason\": \"Isolate the host where the lateral movement started to prevent further spread.\",\n            \"source_ids\": [\"playbook:lateral_movement\"]\n        },\n        {\n            \"type\": \"isolate_host\",\n            \"target_id\": \"host:SRV-FILES-02\",\n            \"reason\": \"Isolate the host where credentials were dumped to prevent further damage.\",\n            \"source_ids\": [\"playbook:lateral_movement\"]\n        },\n        {\n            \"type\": \"disable_user\",\n            \"target_id\": \"user:a.reeves\",\n            \"reason\": \"Disable the user account to prevent unauthorized access.\",\n            \"source_ids\": [\"playbook:lateral_movement\"]\n        }\n    ]\n}"
+ },
+ {
+  "status": "awaiting_approval",
+  "analysis": {
+   "verdict": "true_positive",
+   "severity": "high",
+   "technique_ids": [
+    "T1021.001",
+    "T1133",
+    "T1218.011"
+   ],
+   "evidence_ids": [
+    "evt:0006-1",
+    "evt:0006-2"
+   ],
+   "summary": "The alert indicates a rapid lateral movement via RDP sessions, followed by a credential dump. The user a.reeves is suspected of being involved in the attack.",
+   "claims": [
+    {
+     "text": "The user a.reeves has RDP sessions to multiple hosts within minutes.",
+     "source_ids": [
+      "evt:0006-1",
+      "evt:0006-2"
+     ]
+    },
+    {
+     "text": "Mimikatz-like credential dump attempted on SRV-FILES-02.",
+     "source_ids": [
+      "evt:0006-3"
+     ]
+    }
+   ],
+   "confidence": 0.9,
+   "out_of_scope": false
+  },
+  "risk": {
+   "score": 73,
+   "level": "high",
+   "factors": [
+    "Severity high",
+    "Verdict true_positive",
+    "Confidence 0.90"
+   ]
+  },
+  "actions": [
+   {
+    "id": "act:1",
+    "type": "isolate_host",
+    "target_id": "host:WS-014",
+    "reason": "Isolate the host where the lateral movement started to prevent further spread. [playbook:lateral_movement]",
+    "policy_valid": true,
+    "policy_reasons": []
+   },
+   {
+    "id": "act:2",
+    "type": "isolate_host",
+    "target_id": "host:SRV-FILES-02",
+    "reason": "Isolate the host where credentials were dumped to prevent further damage. [playbook:lateral_movement]",
+    "policy_valid": true,
+    "policy_reasons": []
+   },
+   {
+    "id": "act:3",
+    "type": "disable_user",
+    "target_id": "user:a.reeves",
+    "reason": "Disable the user account to prevent unauthorized access. [playbook:lateral_movement]",
+    "policy_valid": true,
+    "policy_reasons": []
+   }
+  ]
+ }
+]

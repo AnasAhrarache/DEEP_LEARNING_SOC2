@@ -1,0 +1,260 @@
+{
+ "id": "inv:0011-09cd7f",
+ "alert_id": "alert:0011",
+ "status": "completed",
+ "config": {
+  "agent_mode": "multi",
+  "retrieval_mode": "hybrid",
+  "top_k": 5,
+  "max_tokens": 512,
+  "temperature": 0.0,
+  "seed": 42,
+  "question": null
+ },
+ "analysis": {
+  "verdict": "benign",
+  "severity": "low",
+  "technique_ids": [],
+  "evidence_ids": [],
+  "summary": "Out of scope: The alert describes a single login event without preceding or following activity, which is insufficient to determine if it is anomalous or malicious. The evidence documents do not provide enough context to confirm a threat.",
+  "claims": [],
+  "confidence": 0.29,
+  "out_of_scope": true
+ },
+ "risk": {
+  "score": 0,
+  "level": "low",
+  "factors": [
+   "Out of scope: no verdict, so the risk is unknown and a human must decide"
+  ]
+ },
+ "retrieved": [
+  {
+   "id": "attack:M1036",
+   "kind": "attack",
+   "title": "Account Use Policies",
+   "text": "deactivation of accounts.\n- Security Information and Event Management (SIEM) platforms: To monitor and alert on unusual login activity, such as failed logins or out-of-hours access attempts.\n- Multi-Factor Authentication (MFA) Tools: To further enforce secure login attempts, preventing brute-force or credential stuffing attacks.",
+   "score": 0.91776,
+   "source": "mitre_attack",
+   "flags": []
+  },
+  {
+   "id": "cwe:CWE-778",
+   "kind": "cwe",
+   "title": "Insufficient Logging",
+   "text": "When a security-critical event occurs, the product either does not record the event or omits important details about the event when logging it.",
+   "score": 0.913704,
+   "source": "cwe",
+   "flags": []
+  },
+  {
+   "id": "cwe:CWE-360",
+   "kind": "cwe",
+   "title": "Trust of System Event Data",
+   "text": "window on the same desktop. There is no authentication framework for these messages. Therefore, any message can be used to manipulate any process on the desktop if the process does not check the validity and safeness of those messages.",
+   "score": 0.88125,
+   "source": "cwe",
+   "flags": []
+  },
+  {
+   "id": "cwe:CWE-308",
+   "kind": "cwe",
+   "title": "Use of Single-factor Authentication",
+   "text": "The product uses an authentication algorithm that uses a single factor (e.g., a password) in a security context that should require more than one factor.",
+   "score": 0.873032,
+   "source": "cwe",
+   "flags": []
+  },
+  {
+   "id": "attack:T1685.001",
+   "kind": "attack",
+   "title": "Disable or Modify Windows Event Log",
+   "text": "then reboot the system to disable the Security EventLog. With Administrator privilege, adversaries may modify the same values in `HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Control\\WMI\\Autologger\\EventLog-System` and `HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Control\\WMI\\Autologger\\EventLog-Application` to disable the entire EventLog.\nAdditionally, adversaries may use `auditpol` and its sub-commands in a command prompt to disable auditing or clear the audit policy. To enable or disable a",
+   "score": 0.853147,
+   "source": "mitre_attack",
+   "flags": []
+  }
+ ],
+ "graph": {
+  "nodes": [
+   {
+    "id": "alert:0011",
+    "label": "Alert",
+    "properties": {
+     "title": "Single Authentication Event Without Context",
+     "timestamp": "2024-03-15T07:15:00+00:00"
+    }
+   },
+   {
+    "id": "evt:0011-1",
+    "label": "Event",
+    "properties": {
+     "title": "Login event for temp_user01",
+     "timestamp": "2024-03-15T07:15:00+00:00"
+    }
+   },
+   {
+    "id": "user:temp_user01",
+    "label": "User",
+    "properties": {
+     "title": "temp_user01"
+    }
+   }
+  ],
+  "edges": [
+   {
+    "source": "alert:0011",
+    "target": "evt:0011-1",
+    "type": "HAS_EVENT"
+   },
+   {
+    "source": "alert:0011",
+    "target": "user:temp_user01",
+    "type": "INVOLVES"
+   },
+   {
+    "source": "evt:0011-1",
+    "target": "user:temp_user01",
+    "type": "MENTIONS"
+   }
+  ]
+ },
+ "actions": [
+  {
+   "id": "act:1",
+   "type": "no_action",
+   "target_id": null,
+   "reason": "The alert describes a single login event without preceding or following activity, which is insufficient to determine if it is anomalous or malicious. [evt:0011-1, attack:M1036, cwe:CWE-778, cwe:CWE-360, cwe:CWE-308, attack:T1685.001]",
+   "policy_valid": true,
+   "policy_reasons": []
+  }
+ ],
+ "steps": [
+  {
+   "agent": "triage",
+   "status": "completed",
+   "started_at": "2026-12-24T18:42:23.805048Z",
+   "duration_ms": 9244.066100000055,
+   "summary": "First opinion: out of scope. The alert describes a login event with no context, which is considered normal activity without any suspicious indicators.",
+   "tool_calls": [],
+   "error": null
+  },
+  {
+   "agent": "rag",
+   "status": "completed",
+   "started_at": "2026-12-24T18:42:33.052627Z",
+   "duration_ms": 146.47810000042227,
+   "summary": "5 documents: attack:M1036, cwe:CWE-778, cwe:CWE-360, cwe:CWE-308, attack:T1685.001",
+   "tool_calls": [
+    {
+     "name": "retrieve",
+     "arguments": {
+      "query": "Single Authentication Event Without Context\nOne login event recorded with no preceding or following activity. Insufficient data to determine if anomalous.\nsingle authentication event no preceding or following activity",
+      "mode": "hybrid",
+      "k": 5
+     },
+     "ok": true,
+     "error": null,
+     "duration_ms": 146.2597999998252
+    }
+   ],
+   "error": null
+  },
+  {
+   "agent": "knowledge_graph",
+   "status": "completed",
+   "started_at": "2026-12-24T18:42:33.050941Z",
+   "duration_ms": 1.056099999914295,
+   "summary": "3 nodes and 3 relations around the alert. Named in the alert: nothing known",
+   "tool_calls": [
+    {
+     "name": "add_alert",
+     "arguments": {
+      "alert_id": "alert:0011"
+     },
+     "ok": true,
+     "error": null,
+     "duration_ms": 0.6573000000571483
+    },
+    {
+     "name": "neighbors",
+     "arguments": {
+      "node_id": "alert:0011",
+      "depth": 2,
+      "limit": 40
+     },
+     "ok": true,
+     "error": null,
+     "duration_ms": 0.2178999993702746
+    }
+   ],
+   "error": null
+  },
+  {
+   "agent": "threat_intel",
+   "status": "completed",
+   "started_at": "2026-12-24T18:42:33.052627Z",
+   "duration_ms": 0.18290000025444897,
+   "summary": "No known indicator in this alert",
+   "tool_calls": [
+    {
+     "name": "lookup_indicators",
+     "arguments": {
+      "alert_id": "alert:0011"
+     },
+     "ok": true,
+     "error": null,
+     "duration_ms": 0.014199999895936344
+    }
+   ],
+   "error": null
+  },
+  {
+   "agent": "investigation",
+   "status": "completed",
+   "started_at": "2026-12-24T18:42:33.200348Z",
+   "duration_ms": 13532.96810000029,
+   "summary": "Out of scope: not enough evidence for a verdict",
+   "tool_calls": [],
+   "error": null
+  },
+  {
+   "agent": "response",
+   "status": "completed",
+   "started_at": "2026-12-24T18:42:46.731503Z",
+   "duration_ms": 19855.087599999933,
+   "summary": "Proposed: no_action",
+   "tool_calls": [],
+   "error": null
+  }
+ ],
+ "model": "cybersoc-dev",
+ "latency_ms": 42795.00269999971,
+ "error": null,
+ "metadata": {
+  "prompts": [
+   "triage.v1:2869eec5",
+   "investigation.v1:902dad8d",
+   "response.v1:b0caccf6"
+  ],
+  "repairs": 0,
+  "evidence_cut": 0,
+  "model_calls": 3,
+  "prompt_tokens": 2589,
+  "completion_tokens": 281,
+  "ttft_ms": [],
+  "input_flags": [],
+  "invalid_citations": 0,
+  "invalid_citation_ids": [],
+  "invalid_techniques": 0,
+  "unsupported_claims": 0,
+  "rejected_actions": 0,
+  "forced_out_of_scope": false,
+  "prompt_versions": {
+   "triage": 1,
+   "investigation": 1,
+   "response": 1,
+   "single": 1
+  }
+ }
+}
