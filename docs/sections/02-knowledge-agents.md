@@ -1,43 +1,197 @@
-# Section 02 — Knowledge & Agents (Person 2)
+# Section 02: knowledge base, graph, hybrid RAG and agents (Person 2)
 
-## Scope
+This section gives the assistant its knowledge and its reasoning. It has a knowledge base, a knowledge graph, a hybrid
+retriever and two agent workflows. It only **proposes** response actions. Approval and execution belong to section 03.
 
-- Knowledge base: ingest, preprocess, embed, store (ChromaDB + NetworkX/Neo4j)
-- RAG: vector, graph and hybrid retrieval
-- Multi-agent investigation engine (triage, rag, knowledge_graph, threat_intel, investigation, response)
-- Retrieval evaluation: precision@k, recall@k, MRR
+## 1. Commands
 
-## Paths owned
-
-- `src/cybersoc/graph/` — graph store (NetworkX / Neo4j)
-- `src/cybersoc/rag/` — retriever, embedder, ingest pipeline
-- `src/cybersoc/agents/` — multi-agent engine
-- `prompts/` — prompt templates
-- `data/knowledge/` — Markdown and JSON knowledge files
-- `evaluation/retrieval/` — retrieval evaluation scripts and results
-- `tests/knowledge/` — unit and integration tests
-- `scripts/knowledge/` — ingest, embed, evaluate scripts
-- `requirements/knowledge.txt`
-
-## Factory paths
-
-```python
-# TARGETS["retriever"]["real"] = "cybersoc.rag.factory:create_retriever"
-def create_retriever(settings: Settings, *, graph: GraphStore) -> Retriever: ...
-
-# TARGETS["graph"]["real"] = "cybersoc.graph.factory:create_graph_store"
-def create_graph_store(settings: Settings) -> GraphStore: ...
-
-# TARGETS["engine"]["real"] = "cybersoc.agents.factory:create_engine"
-def create_engine(settings, *, model, retriever, graph, guard, audit) -> InvestigationEngine: ...
+```bash
+pip install -r requirements/dev.txt -r requirements/knowledge.txt -e .
+python scripts/knowledge/import_data.py     # ATT&CK, CWE and KEV -> data/knowledge/full/
+python scripts/knowledge/build_index.py     # ChromaDB index (downloads MiniLM once, about 80 MB)
+python evaluation/retrieval/run_eval.py     # retrieval comparison
+python scripts/knowledge/agent_smoke.py     # 11 sample alerts with a real local model
 ```
 
-## Test conditions (CI)
+On Windows, `scripts/knowledge/finish_local.ps1` runs all of them, and the Neo4j test. To use this section in the
+application, set `RETRIEVER_BACKEND`, `GRAPH_BACKEND` and `ENGINE_BACKEND` to `real`, and `GRAPH_ENGINE=neo4j`.
 
-- `embedding_model="test-hash"` — deterministic, offline
-- `graph_engine="networkx"` — no Neo4j required
-- Temporary `chroma_path`
+## 2. The seven steps
 
-## Progress
+| Step | Where | What we do |
+|---|---|---|
+| 1. Ingest | `rag/pipeline.py: ingest` | Read the Markdown playbooks and the JSON files of `KNOWLEDGE_PATH` |
+| 2. Preprocess | `preprocess` | Clean the text, then cut it into chunks of 500 characters with an overlap of 150 |
+| 3. Embed | `embed` | One vector of 384 numbers per chunk, with all-MiniLM-L6-v2 |
+| 4. Store | `store` | `upsert` in ChromaDB, cosine space. Only changed chunks are embedded; old chunks are deleted |
+| 5. Retrieve | `rag/retriever.py: retrieve` | Vector, graph or hybrid search. One result per document |
+| 6. Generate | `agents/prompts.py`, `agents/engine.py` | Rules + alert + evidence, then the model |
+| 7. Review | `agents/review.py` | Check the schema, the cited ids and the actions |
 
-See `docs/progress/person2.md`.
+**Kept from the professor's demo:** the seven steps, Markdown and JSON files, chunk size 500 and overlap 150, a MiniLM
+embedder, ChromaDB with `upsert`, Ollama with `qwen2.5:3b` for development, and settings in environment variables.
+
+**Added:** ATT&CK, CWE and KEV data, a knowledge graph, BM25 and rank fusion, several agents, a review step written in
+code, deletion of old chunks, and an evaluation. We run MiniLM with ONNX, so the application does not need PyTorch.
+
+## 3. Knowledge base
+
+| Data | Documents after a full import | Kind |
+|---|---|---|
+| MITRE ATT&CK Enterprise 20.2: techniques, tactics, groups, software, mitigations | 1,788 | `attack` |
+| MITRE CWE 4.14 | 938 | `cwe` |
+| CISA Known Exploited Vulnerabilities, 2026-12-23 | 1,867 | `cve` |
+| Our playbooks | 7 | `playbook` |
+| Threat intelligence: 1 public profile and 4 **fictional** indicator sets | 5 | `threat_intel` |
+
+These counts are from the import of 24 December 2026. The CWE file of that import was version 4.14, taken from the
+`cwe2` Python package, because the workspace could not reach cwe.mitre.org. The script itself downloads the latest
+version from MITRE. `data/knowledge/SOURCES.md` gives versions, licences and hashes. Git holds only a small subset
+(135 documents), which CI uses. We chose the KEV list because these CVEs are known to be used by attackers.
+
+## 4. Knowledge graph
+
+```mermaid
+graph LR
+  Alert -->|HAS_EVENT| Event
+  Alert -->|INVOLVES| Entity[User, Host, IP, Domain, File...]
+  Event -->|MENTIONS| Entity
+  Alert -->|MENTIONS| Technique
+  Entity -->|REFERS_TO| Vulnerability
+  Entity -->|MATCHES| ThreatIntel
+  Vulnerability -->|HAS_WEAKNESS| Weakness
+  Playbook -->|COVERS| Technique
+  Technique -->|IN_TACTIC| Tactic
+  Mitigation -->|MITIGATES| Technique
+  Group -->|USES| Technique
+  Software -->|USES| Technique
+```
+
+- **Two engines, one export.** Neo4j is for the application, NetworkX for tests and experiments. The search and its
+  limits are written once (`graph/store.py`); an engine only provides small reads and writes.
+- **Predefined queries only.** Values are parameters. Labels and relation types come from constants. No text from a
+  model or a log becomes Cypher.
+- **Limits.** Depth at most 3 and 200 nodes. When the list is cut, playbooks and vulnerabilities are kept first.
+- **Links come from the alert's own content:** an id such as `CVE-2017-0144`, an official name such as "Cobalt Strike",
+  or a known indicator. The alert's `metadata` is never read, because it could hold a label.
+- `add_alert` is repeatable: the old facts of the alert are replaced.
+
+## 5. Retrieval
+
+| Mode | Behaviour |
+|---|---|
+| `none` | Empty list, and no graph or threat-intelligence lookup either |
+| `vector` | Nearest chunks by cosine distance, grouped by document |
+| `graph` | Start from the documents that the alert or question names, then follow relations. No vector |
+| `hybrid` | Vector + BM25 + graph, combined with reciprocal rank fusion |
+
+Reciprocal rank fusion adds `1 / (60 + rank)` for each list. It uses ranks, not scores, so three searches with different
+scales can be combined without tuning. BM25 is useful for exact words such as a CVE id, where an embedding is weak.
+
+### Results
+
+See `evaluation/retrieval/results/REPORT.md`, which `run_eval.py` writes. If this file does not exist, the experiment is
+**not run** yet: it needs the MiniLM model, which could not be downloaded in the workspace where the code was written.
+
+There are 48 questions: 30 built from official relationships with a fixed seed, 10 paraphrases without the official name
+and 8 about playbooks. **Bias:** the graph holds the relationships from which 30 of the questions were made, so they may
+favour graph search. The report therefore gives a result for each kind of question.
+
+## 6. Agents
+
+```mermaid
+graph LR
+  A[Alert] --> G1[Guard] --> T[Triage: model]
+  T --> R[RAG]
+  T --> K[Knowledge Graph]
+  T --> I[Threat Intelligence]
+  R --> V[Investigation: model]
+  K --> V
+  I --> V
+  V --> P[Response: model]
+  P --> H[Human approval, section 03]
+```
+
+Only three agents call the model. The three search agents are plain code and run in parallel, so the workflow stays
+usable on a small machine. The **single-agent** mode does the same searches as tools, then one model call. One
+difference remains: in multi-agent mode, Triage adds search terms to the query, because this is part of its role.
+
+**Checks in code, whatever the model says**
+
+- A cited id must exist among the events or the documents given. Others are removed and counted in
+  `metadata["invalid_citations"]`. A claim without a valid source is removed.
+- A verdict that cites no real event becomes out of scope (`metadata["forced_out_of_scope"]`).
+- Out of scope: verdict `benign`, severity `low`, no claim, no technique, and only `create_ticket` or `no_action`.
+- Containment is possible only for a true positive, on an entity of the alert with the right type.
+- One repair attempt for an invalid answer. Limits: 300 s per model call, 900 s per investigation.
+- The prompt must fit in 8,192 tokens. The lowest-ranked evidence is cut first. The rules and the alert are never cut:
+  if they do not fit alone, the investigation fails with a clear message.
+- Any failure gives `status="failed"`, never an exception.
+
+These limits can be changed with `CYBERSOC_CONTEXT_TOKENS`, `CYBERSOC_MODEL_TIMEOUT_S` and `CYBERSOC_RUN_TIMEOUT_S`.
+
+**Risk score**
+
+`(base + 20 × (confidence − 0.5)) × verdict factor + 5 per known fact`, kept between 0 and 100.
+
+- Base: low 15, medium 40, high 65, critical 85.
+- Verdict factor: true positive 1, false positive 0.3, benign 0.2.
+- Known facts, for a true positive: a CVE known to be exploited, and a threat-intelligence match.
+- Out of scope gives 0 with the text "the risk is unknown". It does not mean that there is no risk.
+
+The weights are our own choice, not a standard. The formula is simple so that an analyst can check it.
+
+## 7. Tests
+
+`tests/knowledge/` covers ids, both graph engines, all retrieval modes, fusion, every agent, malformed answers, timeouts,
+empty retrieval, out-of-scope alerts, repeated indexing, refused input and forbidden targets. The comparison of Neo4j with
+NetworkX (16 queries) needs a running Neo4j, so it is marked `neo4j` and does not run in CI. Give it an **empty** test
+database through `TEST_NEO4J_URI` and `TEST_NEO4J_PASSWORD`, because it replaces the knowledge in it.
+
+The agents' functional check with a real model is saved in `evaluation/retrieval/agent_smoke/`. If that folder does not
+exist, it is **not run** yet.
+
+## 8. Limits
+
+- MiniLM is a small, general, English model. It was not trained on security text.
+- Alert links use official names and a few abbreviations. An attack described in other words is found by the vector
+  search, not by the graph.
+- The review checks that a cited source **exists**, not that it really supports the sentence.
+- The threat intelligence is mostly fictional and matches exact values only.
+- The number of tokens is estimated from the number of characters.
+- After a timeout, the request to the model may continue in the background until the server ends it.
+
+## 9. Likely questions
+
+**1. What is RAG, and why not fine-tune instead?**
+RAG gives documents to the model at question time. Fine-tuning changes the weights of the model. RAG suits facts that
+change, such as new CVEs, and it can cite its sources. Fine-tuning suits a stable behaviour, such as an answer format or a
+style. They can be combined: section 01 fine-tunes, this section retrieves.
+
+**2. Why do chunks overlap?**
+A cut can separate a sentence from its context. With 150 shared characters, information near a border is complete in at
+least one chunk. The price is more chunks and some repetition.
+
+**3. What does `top_k` change?**
+It is the number of documents given to the model. Too few can miss the answer. Too many add noise, cost time and fill the
+context. Our default is 5.
+
+**4. Is `top_p` similar to `top_k`?**
+No. In our settings, `top_k` acts on the document search. `top_p` acts on generation: the model picks its next token among
+the most likely ones whose probabilities add up to p. It has no effect on which documents are found.
+
+**5. Why a graph if you already have vectors?**
+Vectors find texts with a similar meaning. A graph follows exact relations: this CVE has this weakness, this playbook
+covers this technique. "Which mitigations exist for T1110?" is a question about relations, not similarity.
+
+**6. Why several agents? Is it better than one?**
+Each agent has one role, a shorter prompt and its own checks, and each step can be read afterwards. It costs three model
+calls instead of one. Whether the quality is better is an experiment (R4 against A1), not something we assume.
+
+**7. How do you limit hallucinations?**
+The rules ask for evidence only, the answer must follow a schema, and the code removes ids that do not exist and counts
+them. The model can answer "out of scope". A false sentence with a real source can still pass, so a human decides.
+
+**8. Can a log or a document take control of the assistant?**
+Logs and documents are placed in blocks marked as untrusted, after the guard. If the model obeyed a hidden instruction
+anyway, it could only propose one of five actions on an entity of the alert, and a human would still have to approve it.
