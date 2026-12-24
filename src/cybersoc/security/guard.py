@@ -75,7 +75,8 @@ class PolicyGuard:
         for item in items:
             if self._provenance_problem(item):
                 continue
-            title, text = screen(item.title), screen(item.text)
+            playbook = item.kind == "playbook"  # its source was checked just above
+            title, text = screen(item.title, playbook=playbook), screen(item.text, playbook=playbook)
             flags = [f"suspicious:{rule}" for rule in sorted({*title.rules, *text.rules})]
             clean_title, r1 = self.redactor.find(title.text)
             clean_text, r2 = self.redactor.find(text.text)
