@@ -1,0 +1,6 @@
+============================= test session starts =============================
+collecting ... collected 89 items / 88 deselected / 1 selected
+
+tests/knowledge/test_graph.py::test_both_engines_give_the_same_results PASSED [100%]
+
+====================== 1 passed, 88 deselected in 10.54s ======================

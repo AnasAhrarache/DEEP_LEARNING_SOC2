@@ -1,0 +1,211 @@
+{
+ "id": "inv:0011-798efb",
+ "alert_id": "alert:0011",
+ "status": "completed",
+ "config": {
+  "agent_mode": "single",
+  "retrieval_mode": "hybrid",
+  "top_k": 5,
+  "max_tokens": 512,
+  "temperature": 0.0,
+  "seed": 42,
+  "question": null
+ },
+ "analysis": {
+  "verdict": "benign",
+  "severity": "low",
+  "technique_ids": [],
+  "evidence_ids": [],
+  "summary": "Out of scope: The alert describes a single login event without context, which is not sufficient to determine if it is anomalous or malicious. The evidence suggests the event is a normal login activity.",
+  "claims": [],
+  "confidence": 0.29,
+  "out_of_scope": true
+ },
+ "risk": {
+  "score": 0,
+  "level": "low",
+  "factors": [
+   "Out of scope: no verdict, so the risk is unknown and a human must decide"
+  ]
+ },
+ "retrieved": [
+  {
+   "id": "cwe:CWE-778",
+   "kind": "cwe",
+   "title": "Insufficient Logging",
+   "text": "When a security-critical event occurs, the product either does not record the event or omits important details about the event when logging it.",
+   "score": 0.968498,
+   "source": "cwe",
+   "flags": []
+  },
+  {
+   "id": "attack:M1036",
+   "kind": "attack",
+   "title": "Account Use Policies",
+   "text": "deactivation of accounts.\n- Security Information and Event Management (SIEM) platforms: To monitor and alert on unusual login activity, such as failed logins or out-of-hours access attempts.\n- Multi-Factor Authentication (MFA) Tools: To further enforce secure login attempts, preventing brute-force or credential stuffing attacks.",
+   "score": 0.926156,
+   "source": "mitre_attack",
+   "flags": []
+  },
+  {
+   "id": "cwe:CWE-360",
+   "kind": "cwe",
+   "title": "Trust of System Event Data",
+   "text": "window on the same desktop. There is no authentication framework for these messages. Therefore, any message can be used to manipulate any process on the desktop if the process does not check the validity and safeness of those messages.",
+   "score": 0.912162,
+   "source": "cwe",
+   "flags": []
+  },
+  {
+   "id": "attack:T1685.001",
+   "kind": "attack",
+   "title": "Disable or Modify Windows Event Log",
+   "text": "then reboot the system to disable the Security EventLog. With Administrator privilege, adversaries may modify the same values in `HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Control\\WMI\\Autologger\\EventLog-System` and `HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Control\\WMI\\Autologger\\EventLog-Application` to disable the entire EventLog.\nAdditionally, adversaries may use `auditpol` and its sub-commands in a command prompt to disable auditing or clear the audit policy. To enable or disable a",
+   "score": 0.893251,
+   "source": "mitre_attack",
+   "flags": []
+  },
+  {
+   "id": "cwe:CWE-308",
+   "kind": "cwe",
+   "title": "Use of Single-factor Authentication",
+   "text": "The product uses an authentication algorithm that uses a single factor (e.g., a password) in a security context that should require more than one factor.",
+   "score": 0.855196,
+   "source": "cwe",
+   "flags": []
+  }
+ ],
+ "graph": {
+  "nodes": [
+   {
+    "id": "alert:0011",
+    "label": "Alert",
+    "properties": {
+     "title": "Single Authentication Event Without Context",
+     "timestamp": "2024-03-15T07:15:00+00:00"
+    }
+   },
+   {
+    "id": "evt:0011-1",
+    "label": "Event",
+    "properties": {
+     "title": "Login event for temp_user01",
+     "timestamp": "2024-03-15T07:15:00+00:00"
+    }
+   },
+   {
+    "id": "user:temp_user01",
+    "label": "User",
+    "properties": {
+     "title": "temp_user01"
+    }
+   }
+  ],
+  "edges": [
+   {
+    "source": "alert:0011",
+    "target": "evt:0011-1",
+    "type": "HAS_EVENT"
+   },
+   {
+    "source": "alert:0011",
+    "target": "user:temp_user01",
+    "type": "INVOLVES"
+   },
+   {
+    "source": "evt:0011-1",
+    "target": "user:temp_user01",
+    "type": "MENTIONS"
+   }
+  ]
+ },
+ "actions": [
+  {
+   "id": "act:1",
+   "type": "no_action",
+   "target_id": null,
+   "reason": "The event is a normal login activity and does not warrant further action. [cwe:CWE-778, attack:M1036, cwe:CWE-360, attack:T1685.001, cwe:CWE-308]",
+   "policy_valid": true,
+   "policy_reasons": []
+  }
+ ],
+ "steps": [
+  {
+   "agent": "single",
+   "status": "completed",
+   "started_at": "2026-12-24T18:47:21.708446Z",
+   "duration_ms": 24393.09089999915,
+   "summary": "Out of scope: not enough evidence for a verdict",
+   "tool_calls": [
+    {
+     "name": "retrieve",
+     "arguments": {
+      "query": "Single Authentication Event Without Context\nOne login event recorded with no preceding or following activity. Insufficient data to determine if anomalous.",
+      "mode": "hybrid",
+      "k": 5
+     },
+     "ok": true,
+     "error": null,
+     "duration_ms": 112.94290000023466
+    },
+    {
+     "name": "add_alert",
+     "arguments": {
+      "alert_id": "alert:0011"
+     },
+     "ok": true,
+     "error": null,
+     "duration_ms": 0.7081999992806232
+    },
+    {
+     "name": "neighbors",
+     "arguments": {
+      "node_id": "alert:0011",
+      "depth": 2,
+      "limit": 40
+     },
+     "ok": true,
+     "error": null,
+     "duration_ms": 0.27289999979984714
+    },
+    {
+     "name": "lookup_indicators",
+     "arguments": {
+      "alert_id": "alert:0011"
+     },
+     "ok": true,
+     "error": null,
+     "duration_ms": 0.01430000065738568
+    }
+   ],
+   "error": null
+  }
+ ],
+ "model": "cybersoc-dev",
+ "latency_ms": 24397.276700000475,
+ "error": null,
+ "metadata": {
+  "prompts": [
+   "single.v1:3b11bf9f"
+  ],
+  "repairs": 0,
+  "evidence_cut": 0,
+  "model_calls": 1,
+  "prompt_tokens": 1182,
+  "completion_tokens": 169,
+  "ttft_ms": [],
+  "input_flags": [],
+  "invalid_citations": 0,
+  "invalid_citation_ids": [],
+  "invalid_techniques": 0,
+  "unsupported_claims": 0,
+  "rejected_actions": 0,
+  "forced_out_of_scope": false,
+  "prompt_versions": {
+   "triage": 1,
+   "investigation": 1,
+   "response": 1,
+   "single": 1
+  }
+ }
+}
