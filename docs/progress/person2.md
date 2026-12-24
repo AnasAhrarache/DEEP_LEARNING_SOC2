@@ -1,29 +1,26 @@
 # Person 2 progress: knowledge and agents
 
-## Status: code finished, local measurements still to run
+## Status: code finished, one local check to run again
 
 ## Phases
 
 - [x] Phase 1: ingest and preprocess knowledge base files (`data/knowledge/`)
-- [x] Phase 2: embed and store in ChromaDB (`cybersoc.rag`). The real MiniLM index is **not built yet**: see below
-- [x] Phase 3: graph store, NetworkX and Neo4j (`cybersoc.graph`). Neo4j is written but **not tested yet**: see below
+- [x] Phase 2: embed and store in ChromaDB (`cybersoc.rag`). The real MiniLM index was built on Person 2's PC
+- [x] Phase 3: graph store, NetworkX and Neo4j (`cybersoc.graph`). Neo4j gives the same results on 16 queries
 - [x] Phase 4: retrieval, with none, vector, graph and hybrid modes
 - [x] Phase 5: multi-agent and single-agent engine (`cybersoc.agents`)
 - [x] Phase 6: seven playbooks
-- [ ] Phase 7: retrieval evaluation. Questions and script are ready, results are **not run**
+- [x] Phase 7: retrieval evaluation, 48 questions, in `evaluation/retrieval/results/`
 - [x] Phase 8: tests and documentation
 
-## Not run, and why
+## Local checks (run on Person 2's PC by `scripts/knowledge/finish_local.ps1`)
 
-The code was written in a cloud workspace without access to the MiniLM download, Docker Hub or the Ollama registry.
-`scripts/knowledge/finish_local.ps1` runs these on Person 2's PC and pushes the results:
-
-| Check | Result file |
+| Check | State |
 |---|---|
-| Index with the real MiniLM embedder | none, the index stays in `var/` |
-| Neo4j gives the same results as NetworkX (16 queries) | `evaluation/retrieval/results/neo4j_parity.txt` |
-| Retrieval comparison (48 questions) | `evaluation/retrieval/results/REPORT.md` |
-| 11 sample alerts with a real model, both agent modes | `evaluation/retrieval/agent_smoke/README.md` |
+| Index with the real MiniLM embedder | Done, 6,945 chunks |
+| Neo4j gives the same results as NetworkX | Passed |
+| Retrieval comparison | Done: `evaluation/retrieval/results/REPORT.md` |
+| 11 sample alerts with a real model, both agent modes | First run showed a bug, now fixed: `agent_smoke_first_run/`. The second run is **not run** until `agent_smoke/` exists |
 
 ## Checked together with Person 3's branch (37d8829)
 
@@ -43,5 +40,5 @@ None. Notes for the integration:
 
 ## Needs human
 
-- Run `scripts/knowledge/finish_local.ps1` once on the PC, then read the results.
+- Run `scripts/knowledge/finish_local.ps1` again on the PC. It only repeats the run with the real model.
 - Read the seven playbooks. No human has reviewed them yet.

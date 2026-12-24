@@ -5,6 +5,7 @@ import re
 from dataclasses import dataclass, field
 
 from cybersoc.shared.contracts import (
+    ActionType,
     Alert,
     Analysis,
     Claim,
@@ -47,6 +48,11 @@ def _valid_ids(ids: list[str], allowed: set[str], counts: ReviewCounts) -> list[
     return kept
 
 
+def cites_an_event(output: AnalysisOutput, alert: Alert) -> bool:
+    cited = {*output.evidence_ids, *(s for c in output.claims for s in c.source_ids)}
+    return any(e.id in {c.strip() for c in cited} for e in alert.events)
+
+
 def review_analysis(output: AnalysisOutput, alert: Alert, items: list[RetrievedItem], guard: SecurityGuard,
                     counts: ReviewCounts) -> Analysis:
     events = {e.id for e in alert.events}
@@ -71,7 +77,8 @@ def review_analysis(output: AnalysisOutput, alert: Alert, items: list[RetrievedI
     if not out_of_scope and not evidence and not any(s in events for c in claims for s in c.source_ids):
         # A verdict that rests on no real event of the alert is not supported, however sure the model sounds.
         out_of_scope = counts.forced_out_of_scope = True
-        summary = "the analysis cited no event of this alert, so its verdict was not kept."
+        summary = ("the analysis cited no event of this alert, so its verdict was not kept. "
+                   f"The model wrote: {summary}")
     if out_of_scope:
         if not summary.lower().startswith(OUT_OF_SCOPE_PREFIX.lower()):
             summary = f"{OUT_OF_SCOPE_PREFIX} {summary}"
@@ -88,6 +95,10 @@ def containment_allowed(analysis: Analysis) -> bool:
 
 def review_actions(outputs: list[ActionOutput], analysis: Analysis, alert: Alert, items: list[RetrievedItem],
                    guard: SecurityGuard, counts: ReviewCounts) -> list[ProposedAction]:
+    if analysis.out_of_scope:
+        # No verdict means that a human takes over, so "no action" is not enough: the alert would be closed unread.
+        outputs = [o.model_copy(update={"type": ActionType.CREATE_TICKET}) if o.type == ActionType.NO_ACTION else o
+                   for o in outputs]
     entities = {e.id: e for e in alert.entities}
     allowed_ids = {e.id for e in alert.events} | {i.id for i in items}
     actions: list[ProposedAction] = []

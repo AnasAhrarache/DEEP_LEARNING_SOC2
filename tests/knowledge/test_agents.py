@@ -7,6 +7,7 @@ import pytest
 from cybersoc.agents.factory import create_engine
 from cybersoc.agents.prompts import PromptTooLong, build_messages
 from cybersoc.agents.review import assess_risk
+from cybersoc.agents.schemas import AnalysisOutput, ResponseOutput, SingleOutput, TriageOutput, answer_schema
 from cybersoc.shared.contracts import (
     ActionType,
     AgentMode,
@@ -149,10 +150,35 @@ def test_invented_citations_are_removed_and_counted(make, alert):
     assert (m["invalid_citations"], m["unsupported_claims"], m["invalid_techniques"]) == (2, 2, 1)
 
 
-def test_a_verdict_without_any_real_event_is_not_kept(make, alert):
-    answer = GOOD["AnalysisOutput"] | {"evidence_ids": ["evt:1-1"], "claims": []}
-    inv = make(ScriptedModel(AnalysisOutput=answer)).investigate(alert, _config())
+@pytest.mark.parametrize("schema", [TriageOutput, AnalysisOutput, ResponseOutput, SingleOutput])
+def test_every_field_is_required_in_the_schema_sent_to_the_model(schema):
+    """A real small model left out every optional field, so no verdict had any evidence."""
+    sent = answer_schema(schema)
+    for part in (sent, *sent["$defs"].values()):
+        if part.get("type") == "object":
+            assert part["required"] == list(part["properties"])
+
+
+NO_EVENT = GOOD["AnalysisOutput"] | {"evidence_ids": [], "claims": []}
+
+
+@pytest.mark.parametrize("agent", BOTH)
+def test_a_missing_citation_gets_the_repair_attempt(make, alert, agent):
+    model = ScriptedModel(AnalysisOutput=[NO_EVENT, GOOD["AnalysisOutput"]],
+                          SingleOutput=[NO_EVENT | GOOD["ResponseOutput"], GOOD["SingleOutput"]])
+    inv = make(model).investigate(alert, _config(agent))
+    assert not inv.analysis.out_of_scope and inv.metadata["repairs"] == 1
+    assert inv.actions[0].type == ActionType.BLOCK_IP
+
+
+@pytest.mark.parametrize("second", [NO_EVENT, "not json"])
+def test_a_verdict_without_any_real_event_is_not_kept(make, alert, second):
+    model = ScriptedModel(AnalysisOutput=[NO_EVENT | {"evidence_ids": ["evt:1-1"]}, second],
+                          ResponseOutput={"actions": [{"type": "no_action", "reason": "x"}]})
+    inv = make(model).investigate(alert, _config())
     assert inv.analysis.out_of_scope and inv.metadata["forced_out_of_scope"]
+    assert "Password guessing succeeded" in inv.analysis.summary  # a human can still read what the model thought
+    assert [a.type for a in inv.actions] == [ActionType.CREATE_TICKET] and inv.status == "awaiting_approval"
 
 
 @pytest.mark.parametrize("target", ["host:WS-1", "ip:192.0.2.99", None, "ip:198.51.100.7; rm -rf /"])

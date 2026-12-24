@@ -42,8 +42,15 @@ from cybersoc.shared.ports import AuditSink, GraphStore, ModelClient, Retriever,
 from cybersoc.shared.prompt_rules import wrap_untrusted
 
 from .prompts import VERSIONS, allowed_actions_block, build_messages, load_prompt
-from .review import ReviewCounts, assess_risk, containment_allowed, review_actions, review_analysis
-from .schemas import AnalysisOutput, ResponseOutput, SingleOutput, TriageOutput
+from .review import (
+    ReviewCounts,
+    assess_risk,
+    cites_an_event,
+    containment_allowed,
+    review_actions,
+    review_analysis,
+)
+from .schemas import AnalysisOutput, ResponseOutput, SingleOutput, TriageOutput, answer_schema
 from .threat_intel import ThreatIntelIndex
 
 log = logging.getLogger(__name__)
@@ -165,16 +172,25 @@ class _Run:
             self.audit("tool_call", agent, call.model_dump(mode="json"))
 
     # ---------- model ----------
-    def ask(self, name: str, schema: type[Output], items: list[RetrievedItem], extra: str = "") -> Output:
-        """One model call, validated, with one repair attempt."""
+    def ask(self, name: str, schema: type[Output], items: list[RetrievedItem], extra: str = "",
+            check: Callable[[Output], str | None] | None = None) -> Output:
+        """One model call, validated, with one repair attempt.
+
+        `check` names a problem in a well-formed answer. It is worth the repair attempt, but if the second answer has
+        the same problem, the answer is returned: the review then decides what may be kept.
+        """
         budget = self.engine.context_tokens - self.config.max_tokens - self.engine.context_margin
         messages, kept = build_messages(name, self.alert, items, budget=budget, extra=extra)
         with self._lock:
             self.metadata["prompts"].append(load_prompt(name)[1])
             self.metadata["evidence_cut"] += len(items) - len(kept)
         text = self._generate(name, messages, schema).text
+        first: Output | None = None
         try:
-            return _parse(text, schema)
+            first = _parse(text, schema)
+            problem = check(first) if check else None
+            if problem is None:
+                return first
         except ValueError as exc:
             problem = str(exc)
         self.metadata["repairs"] += 1
@@ -185,6 +201,8 @@ class _Run:
         try:
             return _parse(self._generate(name, retry, schema).text, schema)
         except ValueError as exc:
+            if first is not None:
+                return first
             raise InvestigationFailed(f"The model gave no valid answer after one repair attempt: {exc}") from exc
 
     def _generate(self, name: str, messages: list[Message], schema: type[BaseModel]) -> ModelResponse:
@@ -196,7 +214,7 @@ class _Run:
         def call() -> None:
             try:
                 result["response"] = self.engine.model.generate(
-                    messages, json_schema=schema.model_json_schema(), max_tokens=self.config.max_tokens,
+                    messages, json_schema=answer_schema(schema), max_tokens=self.config.max_tokens,
                     temperature=self.config.temperature, seed=self.config.seed)
             except Exception as exc:
                 result["error"] = exc
@@ -395,6 +413,17 @@ class Engine:
             merged.setdefault(item.id, item)
         return list(merged.values())
 
+    @staticmethod
+    def _cites_events(run: _Run) -> Callable[[AnalysisOutput], str | None]:
+        ids = [e.id for e in run.alert.events]
+
+        def check(output: AnalysisOutput) -> str | None:
+            if output.out_of_scope or not ids or cites_an_event(output, run.alert):
+                return None
+            return (f"evidence_ids is empty or wrong. Copy the ids of the events that support the verdict from "
+                    f"{json.dumps(ids)}, or set out_of_scope to true if they support none")
+        return check
+
     def _question_block(self, run: _Run) -> str:
         if not run.question:
             return ""
@@ -405,7 +434,7 @@ class Engine:
         triage, items = state["triage"], self._evidence(state)
         opinion = "out of scope" if triage.out_of_scope else f"{triage.verdict.value}, severity {triage.severity.value}"
         extra = "\n\n".join(filter(None, [f"First triage: {opinion}.", self._question_block(run)]))
-        output = run.ask("investigation", AnalysisOutput, items, extra)
+        output = run.ask("investigation", AnalysisOutput, items, extra, self._cites_events(run))
         analysis = review_analysis(output, run.alert, items, self.guard, run.counts)
         return _describe(analysis), {"analysis": analysis}
 
@@ -431,7 +460,7 @@ class Engine:
             state |= self._threat_intel(run, calls)[1]
         items = self._evidence(state)
         extra = "\n\n".join(filter(None, [self._question_block(run), allowed_actions_block(run.alert, safe_only=False)]))
-        output = run.ask("single", SingleOutput, items, extra)
+        output = run.ask("single", SingleOutput, items, extra, self._cites_events(run))
         state["analysis"] = review_analysis(output, run.alert, items, self.guard, run.counts)
         state["actions"] = review_actions(output.actions, state["analysis"], run.alert, items, self.guard, run.counts)
         return _describe(state["analysis"]), state
