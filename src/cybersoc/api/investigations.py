@@ -280,10 +280,13 @@ class InvestigationService:
         calls = [call["ok"] for s in steps if s["investigation_id"] in used
                  for step in [json.loads(s["step_json"])] if step["status"] != "running"
                  for call in step["tool_calls"]]
-        known = []
+        known: list[bool] = []
         for row, result in results:
             index = _source_index(Alert.model_validate_json(row["alert_json"]), result, self._redactor)
             known += [index[i]["known"] for i in _cited_ids(result)]
+            # The real engine removes invented ids from the answer and counts them here.
+            removed = result["metadata"].get("invalid_citations")
+            known += [False] * (removed if _positive(removed) else 0)
 
         def share(bad: int, total: int) -> dict[str, int] | None:
             return {"count": bad, "total": total} if total else None

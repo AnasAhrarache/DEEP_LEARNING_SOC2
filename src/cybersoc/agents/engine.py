@@ -93,7 +93,7 @@ class _Run:
         self.steps: dict[str, AgentStep] = {}
         self.counts = ReviewCounts()
         self.metadata: dict[str, Any] = {"prompts": [], "repairs": 0, "evidence_cut": 0, "model_calls": 0,
-                                         "prompt_tokens": 0, "completion_tokens": 0, "ttft_ms": []}
+                                         "prompt_tokens": 0, "completion_tokens": 0, "model_latency_ms": 0.0, "ttft_ms": []}
         self.model_name = ""
         self.question = ""
         self.deadline = time.monotonic() + engine.run_timeout_s
@@ -231,6 +231,7 @@ class _Run:
         self.metadata["model_calls"] += 1
         self.metadata["prompt_tokens"] += response.prompt_tokens
         self.metadata["completion_tokens"] += response.completion_tokens
+        self.metadata["model_latency_ms"] += response.latency_ms
         if response.ttft_ms is not None:
             self.metadata["ttft_ms"].append(round(response.ttft_ms, 1))
         self.audit("decision", name, {"model": response.model, "answer": response.text})
