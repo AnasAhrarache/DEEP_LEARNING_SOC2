@@ -1,0 +1,67 @@
+[
+ {
+  "model": "cybersoc-dev",
+  "answer": "{\n    \"reason\": \"The alert describes an internal vulnerability scan from an authorized scanner, which is not indicative of malicious activity.\",\n    \"verdict\": \"benign\",\n    \"severity\": \"low\",\n    \"out_of_scope\": false,\n    \"search_terms\": [\n        \"vulnerability scan\",\n        \"internal scan\",\n        \"authorized host\"\n    ]\n}"
+ },
+ {
+  "model": "cybersoc-dev",
+  "answer": "{\n    \"evidence_ids\": [\"evt:0008-1\"],\n    \"claims\": [\n        {\n            \"text\": \"VULN-SCAN-01 is the host that performed the TCP SYN scan.\",\n            \"source_ids\": [\"evt:0008-1\"]\n        },\n        {\n            \"text\": \"The scan was performed by an authorized vulnerability scanner.\",\n            \"source_ids\": [\"alert:0008\"]\n        },\n        {\n            \"text\": \"The scan was conducted to identify exploitable vulnerabilities.\",\n            \"source_ids\": [\"attack:T1595.002\", \"attack:M1016\"]\n        }\n    ],\n    \"summary\": \"The scan was performed by an authorized vulnerability scanner to identify exploitable vulnerabilities, which is a common and benign activity.\",\n    \"technique_ids\": [\"T1595.002\", \"T1596.005\", \"T1046\", \"T1595.001\"],\n    \"out_of_scope\": false,\n    \"verdict\": \"benign\",\n    \"severity\": \"low\",\n    \"confidence\": 0.3\n}"
+ },
+ {
+  "model": "cybersoc-dev",
+  "answer": "{\n    \"actions\": [\n        {\n        \"type\": \"no_action\",\n        \"target_id\": null,\n        \"reason\": \"The alert is for a benign internal vulnerability scan performed by an authorized tool.\",\n        \"source_ids\": [\n            \"evt:0008-1\",\n            \"attack:T1595.002\",\n            \"attack:M1016\"\n        ]\n    }\n    ]\n}"
+ },
+ {
+  "status": "completed",
+  "analysis": {
+   "verdict": "benign",
+   "severity": "low",
+   "technique_ids": [
+    "T1595.002",
+    "T1596.005",
+    "T1046",
+    "T1595.001"
+   ],
+   "evidence_ids": [
+    "evt:0008-1"
+   ],
+   "summary": "The scan was performed by an authorized vulnerability scanner to identify exploitable vulnerabilities, which is a common and benign activity.",
+   "claims": [
+    {
+     "text": "VULN-SCAN-01 is the host that performed the TCP SYN scan.",
+     "source_ids": [
+      "evt:0008-1"
+     ]
+    },
+    {
+     "text": "The scan was conducted to identify exploitable vulnerabilities.",
+     "source_ids": [
+      "attack:T1595.002",
+      "attack:M1016"
+     ]
+    }
+   ],
+   "confidence": 0.3,
+   "out_of_scope": false
+  },
+  "risk": {
+   "score": 2,
+   "level": "low",
+   "factors": [
+    "Severity low",
+    "Verdict benign",
+    "Confidence 0.30"
+   ]
+  },
+  "actions": [
+   {
+    "id": "act:1",
+    "type": "no_action",
+    "target_id": null,
+    "reason": "The alert is for a benign internal vulnerability scan performed by an authorized tool. [evt:0008-1, attack:T1595.002, attack:M1016]",
+    "policy_valid": true,
+    "policy_reasons": []
+   }
+  ]
+ }
+]

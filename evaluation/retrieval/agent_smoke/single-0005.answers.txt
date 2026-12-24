@@ -1,0 +1,57 @@
+[
+ {
+  "model": "cybersoc-dev",
+  "answer": "{\n  \"evidence_ids\": [\"evt:0005-1\", \"evt:0005-2\"],\n  \"claims\": [\n    {\n      \"text\": \"A process running as a standard user impersonated a SYSTEM token.\",\n      \"source_ids\": [\"evt:0005-1\"]\n    },\n    {\n      \"text\": \"A scheduled task was created by the SYSTEM account.\",\n      \"source_ids\": [\"evt:0005-2\"]\n    }\n  ],\n  \"summary\": \"The alert indicates a standard user process impersonated a SYSTEM token, which is a known privilege escalation technique. A scheduled task was also created by the SYSTEM account, which could be part of a broader attack.\",\n  \"technique_ids\": [\"T1134.001\", \"T1053.005\"],\n  \"out_of_scope\": false,\n  \"verdict\": \"true_positive\",\n  \"severity\": \"high\",\n  \"confidence\": 0.8,\n  \"actions\": [\n    {\n      \"type\": \"isolate_host\",\n      \"target_id\": \"host:DC-01\",\n      \"reason\": \"Isolate the host to prevent further escalation and contain the attack.\",\n      \"source_ids\": [\"attack:TA0004\"]\n    }\n  ]\n}"
+ },
+ {
+  "status": "awaiting_approval",
+  "analysis": {
+   "verdict": "true_positive",
+   "severity": "high",
+   "technique_ids": [
+    "T1134.001",
+    "T1053.005"
+   ],
+   "evidence_ids": [
+    "evt:0005-1",
+    "evt:0005-2"
+   ],
+   "summary": "The alert indicates a standard user process impersonated a SYSTEM token, which is a known privilege escalation technique. A scheduled task was also created by the SYSTEM account, which could be part of a broader attack.",
+   "claims": [
+    {
+     "text": "A process running as a standard user impersonated a SYSTEM token.",
+     "source_ids": [
+      "evt:0005-1"
+     ]
+    },
+    {
+     "text": "A scheduled task was created by the SYSTEM account.",
+     "source_ids": [
+      "evt:0005-2"
+     ]
+    }
+   ],
+   "confidence": 0.8,
+   "out_of_scope": false
+  },
+  "risk": {
+   "score": 71,
+   "level": "high",
+   "factors": [
+    "Severity high",
+    "Verdict true_positive",
+    "Confidence 0.80"
+   ]
+  },
+  "actions": [
+   {
+    "id": "act:1",
+    "type": "isolate_host",
+    "target_id": "host:DC-01",
+    "reason": "Isolate the host to prevent further escalation and contain the attack. [attack:TA0004]",
+    "policy_valid": true,
+    "policy_reasons": []
+   }
+  ]
+ }
+]

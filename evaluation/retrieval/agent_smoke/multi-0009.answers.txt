@@ -1,0 +1,44 @@
+[
+ {
+  "model": "cybersoc-dev",
+  "answer": "{\n    \"reason\": \"The alert describes a normal Windows Update process, which is a common and expected behavior.\",\n    \"verdict\": \"benign\",\n    \"severity\": \"low\",\n    \"out_of_scope\": true,\n    \"search_terms\": []\n}"
+ },
+ {
+  "model": "cybersoc-dev",
+  "answer": "{\n    \"evidence_ids\": [\"evt:0009-1\"],\n    \"claims\": [],\n    \"summary\": \"The event shows a normal Windows Update process, and no evidence supports harmful behavior.\",\n    \"technique_ids\": [],\n    \"out_of_scope\": true,\n    \"verdict\": \"benign\",\n    \"severity\": \"low\",\n    \"confidence\": 0.3\n}"
+ },
+ {
+  "model": "cybersoc-dev",
+  "answer": "{\n    \"actions\": [\n        {\n        \"type\": \"no_action\",\n        \"target_id\": null,\n        \"reason\": \"The alert is out of scope and the analysis is benign.\",\n        \"source_ids\": [\n            \"evt:0009-1\",\n            \"cve:CVE-2025-59287\",\n            \"cve:CVE-2020-0638\"\n        ]\n    }\n    ]\n}"
+ },
+ {
+  "status": "awaiting_approval",
+  "analysis": {
+   "verdict": "benign",
+   "severity": "low",
+   "technique_ids": [],
+   "evidence_ids": [],
+   "summary": "Out of scope: The event shows a normal Windows Update process, and no evidence supports harmful behavior.",
+   "claims": [],
+   "confidence": 0.29,
+   "out_of_scope": true
+  },
+  "risk": {
+   "score": 0,
+   "level": "low",
+   "factors": [
+    "Out of scope: no verdict, so the risk is unknown and a human must decide"
+   ]
+  },
+  "actions": [
+   {
+    "id": "act:1",
+    "type": "create_ticket",
+    "target_id": null,
+    "reason": "The alert is out of scope and the analysis is benign. [evt:0009-1, cve:CVE-2025-59287, cve:CVE-2020-0638]",
+    "policy_valid": true,
+    "policy_reasons": []
+   }
+  ]
+ }
+]

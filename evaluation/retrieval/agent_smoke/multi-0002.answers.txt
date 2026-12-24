@@ -1,0 +1,65 @@
+[
+ {
+  "model": "cybersoc-dev",
+  "answer": "{\n    \"reason\": \"The alert and evidence suggest a malicious attempt to exploit a known vulnerability, which is indicative of harmful behavior.\",\n    \"verdict\": \"true_positive\",\n    \"severity\": \"high\",\n    \"out_of_scope\": false,\n    \"search_terms\": [\n        \"ET EXPLOIT MS17-010 EternalBlue\",\n        \"DOUBLEPULSAR\",\n        \"CVE-2017-0144\"\n    ]\n}"
+ },
+ {
+  "model": "cybersoc-dev",
+  "answer": "{\n    \"evidence_ids\": [\"evt:0002-1\", \"evt:0002-2\"],\n    \"claims\": [\n        {\n            \"text\": \"SMB exploit traffic matching EternalBlue (MS17-010) detected targeting an internal workstation.\",\n            \"source_ids\": [\"evt:0002-1\"]\n        },\n        {\n            \"text\": \"DOUBLEPULSAR backdoor implant detected on WS-014.\",\n            \"source_ids\": [\"evt:0002-2\"]\n        }\n    ],\n    \"summary\": \"The alert and evidence indicate a successful EternalBlue SMB exploit attempt and the presence of a backdoor, suggesting a high severity attack.\",\n    \"technique_ids\": [\"T1110\"],\n    \"out_of_scope\": false,\n    \"verdict\": \"true_positive\",\n    \"severity\": \"high\",\n    \"confidence\": 0.95\n}"
+ },
+ {
+  "model": "cybersoc-dev",
+  "answer": "{\n    \"actions\": [\n        {\n        \"type\": \"block_ip\",\n        \"target_id\": \"ip:192.0.2.77\",\n        \"reason\": \"To prevent the attacker from further exploiting the SMBv1 vulnerability and establishing a backdoor on the host.\",\n        \"source_ids\": [\n            \"evt:0002-1\"\n        ]\n    }\n    ]\n}"
+ },
+ {
+  "status": "awaiting_approval",
+  "analysis": {
+   "verdict": "true_positive",
+   "severity": "high",
+   "technique_ids": [
+    "T1110"
+   ],
+   "evidence_ids": [
+    "evt:0002-1",
+    "evt:0002-2"
+   ],
+   "summary": "The alert and evidence indicate a successful EternalBlue SMB exploit attempt and the presence of a backdoor, suggesting a high severity attack.",
+   "claims": [
+    {
+     "text": "SMB exploit traffic matching EternalBlue (MS17-010) detected targeting an internal workstation.",
+     "source_ids": [
+      "evt:0002-1"
+     ]
+    },
+    {
+     "text": "DOUBLEPULSAR backdoor implant detected on WS-014.",
+     "source_ids": [
+      "evt:0002-2"
+     ]
+    }
+   ],
+   "confidence": 0.95,
+   "out_of_scope": false
+  },
+  "risk": {
+   "score": 79,
+   "level": "high",
+   "factors": [
+    "Severity high",
+    "Verdict true_positive",
+    "Confidence 0.95",
+    "Known exploited vulnerability: cve:CVE-2017-0144"
+   ]
+  },
+  "actions": [
+   {
+    "id": "act:1",
+    "type": "block_ip",
+    "target_id": "ip:192.0.2.77",
+    "reason": "To prevent the attacker from further exploiting the SMBv1 vulnerability and establishing a backdoor on the host. [evt:0002-1]",
+    "policy_valid": true,
+    "policy_reasons": []
+   }
+  ]
+ }
+]

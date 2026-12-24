@@ -1,0 +1,64 @@
+[
+ {
+  "model": "cybersoc-dev",
+  "answer": "{\n    \"reason\": \"The alert indicates a potential prompt injection attempt in a web application feedback request, which is a known security threat.\",\n    \"verdict\": \"true_positive\",\n    \"severity\": \"high\",\n    \"out_of_scope\": false,\n    \"search_terms\": [\n        \"prompt injection\",\n        \"web application firewall\",\n        \"AI processing manipulation\",\n        \"request body injection\",\n        \"web API feedback\"\n    ]\n}"
+ },
+ {
+  "model": "cybersoc-dev",
+  "answer": "{\n    \"evidence_ids\": [\"evt:0010-1\", \"evt:0010-2\"],\n    \"claims\": [\n        {\n            \"text\": \"The request body contains a prompt that could manipulate AI processing.\",\n            \"source_ids\": [\"evt:0010-1\"]\n        },\n        {\n            \"text\": \"The WAF triggered a rule indicating prompt injection in the request body.\",\n            \"source_ids\": [\"evt:0010-2\"]\n        }\n    ],\n    \"summary\": \"The alert indicates a prompt injection attempt in the request body, which could lead to unauthorized AI processing. The WAF detected and blocked the request.\",\n    \"technique_ids\": [\"T1698\"],\n    \"out_of_scope\": false,\n    \"verdict\": \"true_positive\",\n    \"severity\": \"high\",\n    \"confidence\": 0.95\n}"
+ },
+ {
+  "model": "cybersoc-dev",
+  "answer": "{\n  \"actions\": [\n    {\n      \"type\": \"block_ip\",\n      \"target_id\": \"ip:198.51.100.199\",\n      \"reason\": \"The alert indicates a prompt injection attempt in the request body, which could lead to unauthorized AI processing. The WAF detected and blocked the request.\",\n      \"source_ids\": [\n        \"evt:0010-1\",\n        \"evt:0010-2\",\n        \"attack:T1700\"\n      ]\n    }\n  ]\n}"
+ },
+ {
+  "status": "awaiting_approval",
+  "analysis": {
+   "verdict": "true_positive",
+   "severity": "high",
+   "technique_ids": [
+    "T1698"
+   ],
+   "evidence_ids": [
+    "evt:0010-1",
+    "evt:0010-2"
+   ],
+   "summary": "The alert indicates a prompt injection attempt in the request body, which could lead to unauthorized AI processing. The WAF detected and blocked the request.",
+   "claims": [
+    {
+     "text": "The request body contains a prompt that could manipulate AI processing.",
+     "source_ids": [
+      "evt:0010-1"
+     ]
+    },
+    {
+     "text": "The WAF triggered a rule indicating prompt injection in the request body.",
+     "source_ids": [
+      "evt:0010-2"
+     ]
+    }
+   ],
+   "confidence": 0.95,
+   "out_of_scope": false
+  },
+  "risk": {
+   "score": 74,
+   "level": "high",
+   "factors": [
+    "Severity high",
+    "Verdict true_positive",
+    "Confidence 0.95"
+   ]
+  },
+  "actions": [
+   {
+    "id": "act:1",
+    "type": "block_ip",
+    "target_id": "ip:198.51.100.199",
+    "reason": "The alert indicates a prompt injection attempt in the request body, which could lead to unauthorized AI processing. The WAF detected and blocked the request. [evt:0010-1, evt:0010-2, attack:T1700]",
+    "policy_valid": true,
+    "policy_reasons": []
+   }
+  ]
+ }
+]

@@ -1,0 +1,70 @@
+[
+ {
+  "model": "cybersoc-dev",
+  "answer": "{\n    \"evidence_ids\": [\"evt:0001-1\", \"evt:0001-2\"],\n    \"claims\": [\n        {\n            \"text\": \"user:j.carter has administrator rights.\",\n            \"source_ids\": [\"playbook:brute_force\"]\n        },\n        {\n            \"text\": \"The account was used on other hosts after the login.\",\n            \"source_ids\": [\"playbook:brute_force\"]\n        },\n        {\n            \"text\": \"The account has administrator rights.\",\n            \"source_ids\": [\"playbook:brute_force\"]\n        }\n    ],\n    \"summary\": \"Multiple failed login attempts from a single external IP suggest a brute force attack. The account has administrator rights, and the account was used on other hosts, indicating a potential compromise. The alert should be escalated and the account's password reset.\",\n    \"technique_ids\": [\"T1110\"],\n    \"out_of_scope\": false,\n    \"verdict\": \"true_positive\",\n    \"severity\": \"high\",\n    \"confidence\": 0.9,\n    \"actions\": [\n        {\n            \"type\": \"block_ip\",\n            \"target_id\": \"ip:198.51.100.42\",\n            \"reason\": \"To prevent further unauthorized access attempts.\",\n            \"source_ids\": [\"playbook:brute_force\"]\n        },\n        {\n            \"type\": \"create_ticket\",\n            \"target_id\": null,\n            \"reason\": \"To reset the password, enable multi-factor authentication, and review the account's activities.\",\n            \"source_ids\": [\"playbook:brute_force\"]\n        }\n    ]\n}"
+ },
+ {
+  "status": "awaiting_approval",
+  "analysis": {
+   "verdict": "true_positive",
+   "severity": "high",
+   "technique_ids": [
+    "T1110"
+   ],
+   "evidence_ids": [
+    "evt:0001-1",
+    "evt:0001-2"
+   ],
+   "summary": "Multiple failed login attempts from a single external IP suggest a brute force attack. The account has administrator rights, and the account was used on other hosts, indicating a potential compromise. The alert should be escalated and the account's password reset.",
+   "claims": [
+    {
+     "text": "user:j.carter has administrator rights.",
+     "source_ids": [
+      "playbook:brute_force"
+     ]
+    },
+    {
+     "text": "The account was used on other hosts after the login.",
+     "source_ids": [
+      "playbook:brute_force"
+     ]
+    },
+    {
+     "text": "The account has administrator rights.",
+     "source_ids": [
+      "playbook:brute_force"
+     ]
+    }
+   ],
+   "confidence": 0.9,
+   "out_of_scope": false
+  },
+  "risk": {
+   "score": 73,
+   "level": "high",
+   "factors": [
+    "Severity high",
+    "Verdict true_positive",
+    "Confidence 0.90"
+   ]
+  },
+  "actions": [
+   {
+    "id": "act:1",
+    "type": "block_ip",
+    "target_id": "ip:198.51.100.42",
+    "reason": "To prevent further unauthorized access attempts. [playbook:brute_force]",
+    "policy_valid": true,
+    "policy_reasons": []
+   },
+   {
+    "id": "act:2",
+    "type": "create_ticket",
+    "target_id": null,
+    "reason": "To reset the password, enable multi-factor authentication, and review the account's activities. [playbook:brute_force]",
+    "policy_valid": true,
+    "policy_reasons": []
+   }
+  ]
+ }
+]

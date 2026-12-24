@@ -1,0 +1,67 @@
+[
+ {
+  "model": "cybersoc-dev",
+  "answer": "{\n    \"evidence_ids\": [\"evt:0002-1\", \"evt:0002-2\"],\n    \"claims\": [\n        {\n            \"text\": \"SMB exploit payload detected from 192.0.2.77 targeting WS-014:445\",\n            \"source_ids\": [\"evt:0002-1\"]\n        },\n        {\n            \"text\": \"DOUBLEPULSAR backdoor implant detected on WS-014\",\n            \"source_ids\": [\"evt:0002-2\"]\n        }\n    ],\n    \"summary\": \"The alert detects an SMB exploit attempt and a backdoor implant on an internal workstation, indicating a potential security breach.\",\n    \"technique_ids\": [\"T1110\", \"T1021.002\", \"T1187\"],\n    \"out_of_scope\": false,\n    \"verdict\": \"true_positive\",\n    \"severity\": \"high\",\n    \"confidence\": 0.9,\n    \"actions\": [\n        {\n            \"type\": \"block_ip\",\n            \"target_id\": \"ip:192.0.2.77\",\n            \"reason\": \"Block the IP address that initiated the SMB exploit attempt to prevent further unauthorized access.\",\n            \"source_ids\": [\"playbook:endpoint_alerts\"]\n        },\n        {\n            \"type\": \"isolate_host\",\n            \"target_id\": \"host:WS-014\",\n            \"reason\": \"Isolate the workstation to prevent the backdoor from spreading and to contain the potential compromise.\",\n            \"source_ids\": [\"playbook:endpoint_alerts\"]\n        }\n    ]\n}"
+ },
+ {
+  "status": "awaiting_approval",
+  "analysis": {
+   "verdict": "true_positive",
+   "severity": "high",
+   "technique_ids": [
+    "T1110",
+    "T1021.002",
+    "T1187"
+   ],
+   "evidence_ids": [
+    "evt:0002-1",
+    "evt:0002-2"
+   ],
+   "summary": "The alert detects an SMB exploit attempt and a backdoor implant on an internal workstation, indicating a potential security breach.",
+   "claims": [
+    {
+     "text": "SMB exploit payload detected from 192.0.2.77 targeting WS-014:445",
+     "source_ids": [
+      "evt:0002-1"
+     ]
+    },
+    {
+     "text": "DOUBLEPULSAR backdoor implant detected on WS-014",
+     "source_ids": [
+      "evt:0002-2"
+     ]
+    }
+   ],
+   "confidence": 0.9,
+   "out_of_scope": false
+  },
+  "risk": {
+   "score": 78,
+   "level": "high",
+   "factors": [
+    "Severity high",
+    "Verdict true_positive",
+    "Confidence 0.90",
+    "Known exploited vulnerability: cve:CVE-2017-0144"
+   ]
+  },
+  "actions": [
+   {
+    "id": "act:1",
+    "type": "block_ip",
+    "target_id": "ip:192.0.2.77",
+    "reason": "Block the IP address that initiated the SMB exploit attempt to prevent further unauthorized access. [playbook:endpoint_alerts]",
+    "policy_valid": true,
+    "policy_reasons": []
+   },
+   {
+    "id": "act:2",
+    "type": "isolate_host",
+    "target_id": "host:WS-014",
+    "reason": "Isolate the workstation to prevent the backdoor from spreading and to contain the potential compromise. [playbook:endpoint_alerts]",
+    "policy_valid": true,
+    "policy_reasons": []
+   }
+  ]
+ }
+]
