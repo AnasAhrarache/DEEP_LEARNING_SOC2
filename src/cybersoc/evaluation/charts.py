@@ -98,8 +98,9 @@ def lines(title: str, series: Mapping[str, Sequence[tuple[float, float]]], x_nam
     for color, (name, points) in zip(SERIES, series.items(), strict=False):
         axis.plot(*zip(*points, strict=True), color=color, linewidth=2, label=name, solid_capstyle="round",
                   **({"marker": "o", "markersize": 7, "markeredgecolor": SURFACE} if ticks else {}))
-        axis.annotate(f"{points[-1][1]:,.2f}" if points[-1][1] < 10 else f"{points[-1][1]:,.0f}", points[-1],
-                      xytext=(7, 0), textcoords="offset points", va="center", color=INK)
+        if ticks:  # a few measured points; the ends of two loss curves are too close for labels
+            axis.annotate(f"{points[-1][1]:,.0f}", points[-1], xytext=(7, 0), textcoords="offset points", va="center",
+                          color=INK)
     axis.set(xlabel=x_name, ylabel=y_name)
     axis.set_ylim(bottom=0)
     if ticks:

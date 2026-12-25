@@ -1,0 +1,533 @@
+[
+  {
+    "experiment_id": "M1",
+    "comparison": "model",
+    "label": "Qwen3-4B, base, INT4",
+    "status": "not_run",
+    "reason": "The run on the GPU has not been done yet",
+    "n": 0,
+    "config": {
+      "model": "Qwen/Qwen3-4B",
+      "precision": "int4",
+      "fine_tuned": false,
+      "attention": "sdpa",
+      "use_cache": true,
+      "max_tokens": 512
+    },
+    "metrics": {},
+    "hardware": "",
+    "git_commit": "",
+    "raw_file": null
+  },
+  {
+    "experiment_id": "M2",
+    "comparison": "model",
+    "label": "Phi-4-mini, base, INT4",
+    "status": "not_run",
+    "reason": "The run on the GPU has not been done yet",
+    "n": 0,
+    "config": {
+      "model": "microsoft/Phi-4-mini-instruct",
+      "precision": "int4",
+      "fine_tuned": false,
+      "attention": "sdpa",
+      "use_cache": true,
+      "max_tokens": 512
+    },
+    "metrics": {},
+    "hardware": "",
+    "git_commit": "",
+    "raw_file": null
+  },
+  {
+    "experiment_id": "M3",
+    "comparison": "fine_tuning",
+    "label": "Qwen3-4B, fine-tuned, INT4",
+    "status": "not_run",
+    "reason": "The run on the GPU has not been done yet",
+    "n": 0,
+    "config": {
+      "model": "Qwen/Qwen3-4B",
+      "precision": "int4",
+      "fine_tuned": true,
+      "attention": "sdpa",
+      "use_cache": true,
+      "max_tokens": 512
+    },
+    "metrics": {},
+    "hardware": "",
+    "git_commit": "",
+    "raw_file": null
+  },
+  {
+    "experiment_id": "M4",
+    "comparison": "fine_tuning",
+    "label": "Phi-4-mini, fine-tuned, INT4",
+    "status": "not_run",
+    "reason": "The run on the GPU has not been done yet",
+    "n": 0,
+    "config": {
+      "model": "microsoft/Phi-4-mini-instruct",
+      "precision": "int4",
+      "fine_tuned": true,
+      "attention": "sdpa",
+      "use_cache": true,
+      "max_tokens": 512
+    },
+    "metrics": {},
+    "hardware": "",
+    "git_commit": "",
+    "raw_file": null
+  },
+  {
+    "experiment_id": "P1",
+    "comparison": "precision",
+    "label": "Qwen3-4B, base, FP16",
+    "status": "not_run",
+    "reason": "The run on Kaggle has not been done yet",
+    "n": 0,
+    "config": {
+      "model": "Qwen/Qwen3-4B",
+      "precision": "fp16",
+      "fine_tuned": false,
+      "attention": "sdpa",
+      "use_cache": true,
+      "max_tokens": 512
+    },
+    "metrics": {},
+    "hardware": "",
+    "git_commit": "",
+    "raw_file": null
+  },
+  {
+    "experiment_id": "P2",
+    "comparison": "precision",
+    "label": "Qwen3-4B, base, INT8",
+    "status": "not_run",
+    "reason": "The run on Kaggle has not been done yet",
+    "n": 0,
+    "config": {
+      "model": "Qwen/Qwen3-4B",
+      "precision": "int8",
+      "fine_tuned": false,
+      "attention": "sdpa",
+      "use_cache": true,
+      "max_tokens": 512
+    },
+    "metrics": {},
+    "hardware": "",
+    "git_commit": "",
+    "raw_file": null
+  },
+  {
+    "experiment_id": "P3",
+    "comparison": "precision",
+    "label": "Qwen3-4B, base, INT4",
+    "status": "not_run",
+    "reason": "The run on Kaggle has not been done yet",
+    "n": 0,
+    "config": {
+      "model": "Qwen/Qwen3-4B",
+      "precision": "int4",
+      "fine_tuned": false,
+      "attention": "sdpa",
+      "use_cache": true,
+      "max_tokens": 512
+    },
+    "metrics": {},
+    "hardware": "",
+    "git_commit": "",
+    "raw_file": null
+  },
+  {
+    "experiment_id": "K1",
+    "comparison": "kv_cache",
+    "label": "KV cache on",
+    "status": "not_run",
+    "reason": "The run on the GPU has not been done yet",
+    "n": 0,
+    "config": {
+      "model": "Qwen/Qwen3-4B",
+      "precision": "int4",
+      "fine_tuned": false,
+      "attention": "sdpa",
+      "use_cache": true,
+      "max_tokens": 64,
+      "alerts": 10
+    },
+    "metrics": {},
+    "hardware": "",
+    "git_commit": "",
+    "raw_file": null
+  },
+  {
+    "experiment_id": "K2",
+    "comparison": "kv_cache",
+    "label": "KV cache off",
+    "status": "not_run",
+    "reason": "The run on the GPU has not been done yet",
+    "n": 0,
+    "config": {
+      "model": "Qwen/Qwen3-4B",
+      "precision": "int4",
+      "fine_tuned": false,
+      "attention": "sdpa",
+      "use_cache": false,
+      "max_tokens": 64,
+      "alerts": 10
+    },
+    "metrics": {},
+    "hardware": "",
+    "git_commit": "",
+    "raw_file": null
+  },
+  {
+    "experiment_id": "S1-hf-b1",
+    "comparison": "serving",
+    "label": "Transformers, batch 1",
+    "status": "not_run",
+    "reason": "The run on the GPU has not been done yet",
+    "n": 0,
+    "config": {
+      "model": "Qwen/Qwen3-1.7B",
+      "precision": "bf16",
+      "engine": "hf",
+      "batch": 1,
+      "prefix_cache": false,
+      "max_tokens": 128,
+      "alerts": 16
+    },
+    "metrics": {},
+    "hardware": "",
+    "git_commit": "",
+    "raw_file": null
+  },
+  {
+    "experiment_id": "S1-hf-b4",
+    "comparison": "serving",
+    "label": "Transformers, batch 4",
+    "status": "not_run",
+    "reason": "The run on the GPU has not been done yet",
+    "n": 0,
+    "config": {
+      "model": "Qwen/Qwen3-1.7B",
+      "precision": "bf16",
+      "engine": "hf",
+      "batch": 4,
+      "prefix_cache": false,
+      "max_tokens": 128,
+      "alerts": 16
+    },
+    "metrics": {},
+    "hardware": "",
+    "git_commit": "",
+    "raw_file": null
+  },
+  {
+    "experiment_id": "S1-hf-b8",
+    "comparison": "serving",
+    "label": "Transformers, batch 8",
+    "status": "not_run",
+    "reason": "The run on the GPU has not been done yet",
+    "n": 0,
+    "config": {
+      "model": "Qwen/Qwen3-1.7B",
+      "precision": "bf16",
+      "engine": "hf",
+      "batch": 8,
+      "prefix_cache": false,
+      "max_tokens": 128,
+      "alerts": 16
+    },
+    "metrics": {},
+    "hardware": "",
+    "git_commit": "",
+    "raw_file": null
+  },
+  {
+    "experiment_id": "S1-vllm-b1",
+    "comparison": "serving",
+    "label": "vLLM, batch 1",
+    "status": "not_run",
+    "reason": "The run on the GPU has not been done yet",
+    "n": 0,
+    "config": {
+      "model": "Qwen/Qwen3-1.7B",
+      "precision": "bf16",
+      "engine": "vllm",
+      "batch": 1,
+      "prefix_cache": false,
+      "max_tokens": 128,
+      "alerts": 16
+    },
+    "metrics": {},
+    "hardware": "",
+    "git_commit": "",
+    "raw_file": null
+  },
+  {
+    "experiment_id": "S1-vllm-b4",
+    "comparison": "serving",
+    "label": "vLLM, batch 4",
+    "status": "not_run",
+    "reason": "The run on the GPU has not been done yet",
+    "n": 0,
+    "config": {
+      "model": "Qwen/Qwen3-1.7B",
+      "precision": "bf16",
+      "engine": "vllm",
+      "batch": 4,
+      "prefix_cache": false,
+      "max_tokens": 128,
+      "alerts": 16
+    },
+    "metrics": {},
+    "hardware": "",
+    "git_commit": "",
+    "raw_file": null
+  },
+  {
+    "experiment_id": "S1-vllm-b8",
+    "comparison": "serving",
+    "label": "vLLM, batch 8",
+    "status": "not_run",
+    "reason": "The run on the GPU has not been done yet",
+    "n": 0,
+    "config": {
+      "model": "Qwen/Qwen3-1.7B",
+      "precision": "bf16",
+      "engine": "vllm",
+      "batch": 8,
+      "prefix_cache": false,
+      "max_tokens": 128,
+      "alerts": 16
+    },
+    "metrics": {},
+    "hardware": "",
+    "git_commit": "",
+    "raw_file": null
+  },
+  {
+    "experiment_id": "S1-vllm-b1-prefix",
+    "comparison": "serving",
+    "label": "vLLM, batch 1, prefix cache",
+    "status": "not_run",
+    "reason": "The run on the GPU has not been done yet",
+    "n": 0,
+    "config": {
+      "model": "Qwen/Qwen3-1.7B",
+      "precision": "bf16",
+      "engine": "vllm",
+      "batch": 1,
+      "prefix_cache": true,
+      "max_tokens": 128,
+      "alerts": 16
+    },
+    "metrics": {},
+    "hardware": "",
+    "git_commit": "",
+    "raw_file": null
+  },
+  {
+    "experiment_id": "S1-vllm-b4-prefix",
+    "comparison": "serving",
+    "label": "vLLM, batch 4, prefix cache",
+    "status": "not_run",
+    "reason": "The run on the GPU has not been done yet",
+    "n": 0,
+    "config": {
+      "model": "Qwen/Qwen3-1.7B",
+      "precision": "bf16",
+      "engine": "vllm",
+      "batch": 4,
+      "prefix_cache": true,
+      "max_tokens": 128,
+      "alerts": 16
+    },
+    "metrics": {},
+    "hardware": "",
+    "git_commit": "",
+    "raw_file": null
+  },
+  {
+    "experiment_id": "S1-vllm-b8-prefix",
+    "comparison": "serving",
+    "label": "vLLM, batch 8, prefix cache",
+    "status": "not_run",
+    "reason": "The run on the GPU has not been done yet",
+    "n": 0,
+    "config": {
+      "model": "Qwen/Qwen3-1.7B",
+      "precision": "bf16",
+      "engine": "vllm",
+      "batch": 8,
+      "prefix_cache": true,
+      "max_tokens": 128,
+      "alerts": 16
+    },
+    "metrics": {},
+    "hardware": "",
+    "git_commit": "",
+    "raw_file": null
+  },
+  {
+    "experiment_id": "S2-eager",
+    "comparison": "attention",
+    "label": "Eager attention",
+    "status": "not_run",
+    "reason": "The run on the GPU has not been done yet",
+    "n": 0,
+    "config": {
+      "model": "Qwen/Qwen3-1.7B",
+      "precision": "bf16",
+      "attention": "eager",
+      "use_cache": true,
+      "max_tokens": 128,
+      "alerts": 10
+    },
+    "metrics": {},
+    "hardware": "",
+    "git_commit": "",
+    "raw_file": null
+  },
+  {
+    "experiment_id": "S2-sdpa",
+    "comparison": "attention",
+    "label": "SDPA attention",
+    "status": "not_run",
+    "reason": "The run on the GPU has not been done yet",
+    "n": 0,
+    "config": {
+      "model": "Qwen/Qwen3-1.7B",
+      "precision": "bf16",
+      "attention": "sdpa",
+      "use_cache": true,
+      "max_tokens": 128,
+      "alerts": 10
+    },
+    "metrics": {},
+    "hardware": "",
+    "git_commit": "",
+    "raw_file": null
+  },
+  {
+    "experiment_id": "S2-flash",
+    "comparison": "attention",
+    "label": "Flash attention (PyTorch backend, forced)",
+    "status": "not_run",
+    "reason": "The run on the GPU has not been done yet",
+    "n": 0,
+    "config": {
+      "model": "Qwen/Qwen3-1.7B",
+      "precision": "bf16",
+      "attention": "flash",
+      "use_cache": true,
+      "max_tokens": 128,
+      "alerts": 10
+    },
+    "metrics": {},
+    "hardware": "",
+    "git_commit": "",
+    "raw_file": null
+  },
+  {
+    "experiment_id": "R1",
+    "comparison": "retrieval",
+    "label": "No retrieval, multi-agent",
+    "status": "not_run",
+    "reason": "Needs the merged project with every real backend, and the final model",
+    "n": 0,
+    "config": {
+      "retrieval_mode": "none",
+      "agent_mode": "multi",
+      "top_k": 5,
+      "max_tokens": 512,
+      "temperature": 0,
+      "seed": 42
+    },
+    "metrics": {},
+    "hardware": "",
+    "git_commit": "",
+    "raw_file": null
+  },
+  {
+    "experiment_id": "R2",
+    "comparison": "retrieval",
+    "label": "Vector retrieval, multi-agent",
+    "status": "not_run",
+    "reason": "Needs the merged project with every real backend, and the final model",
+    "n": 0,
+    "config": {
+      "retrieval_mode": "vector",
+      "agent_mode": "multi",
+      "top_k": 5,
+      "max_tokens": 512,
+      "temperature": 0,
+      "seed": 42
+    },
+    "metrics": {},
+    "hardware": "",
+    "git_commit": "",
+    "raw_file": null
+  },
+  {
+    "experiment_id": "R3",
+    "comparison": "retrieval",
+    "label": "Graph retrieval, multi-agent",
+    "status": "not_run",
+    "reason": "Needs the merged project with every real backend, and the final model",
+    "n": 0,
+    "config": {
+      "retrieval_mode": "graph",
+      "agent_mode": "multi",
+      "top_k": 5,
+      "max_tokens": 512,
+      "temperature": 0,
+      "seed": 42
+    },
+    "metrics": {},
+    "hardware": "",
+    "git_commit": "",
+    "raw_file": null
+  },
+  {
+    "experiment_id": "R4",
+    "comparison": "retrieval",
+    "label": "Hybrid retrieval, multi-agent",
+    "status": "not_run",
+    "reason": "Needs the merged project with every real backend, and the final model",
+    "n": 0,
+    "config": {
+      "retrieval_mode": "hybrid",
+      "agent_mode": "multi",
+      "top_k": 5,
+      "max_tokens": 512,
+      "temperature": 0,
+      "seed": 42
+    },
+    "metrics": {},
+    "hardware": "",
+    "git_commit": "",
+    "raw_file": null
+  },
+  {
+    "experiment_id": "A1",
+    "comparison": "agents",
+    "label": "Hybrid retrieval, single agent",
+    "status": "not_run",
+    "reason": "Needs the merged project with every real backend, and the final model",
+    "n": 0,
+    "config": {
+      "retrieval_mode": "hybrid",
+      "agent_mode": "single",
+      "top_k": 5,
+      "max_tokens": 512,
+      "temperature": 0,
+      "seed": 42
+    },
+    "metrics": {},
+    "hardware": "",
+    "git_commit": "",
+    "raw_file": null
+  }
+]

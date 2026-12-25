@@ -1,6 +1,8 @@
 """MLflow with local files in mlruns/. Tracking never blocks an experiment: on any error the run goes to a JSON file.
 
-    mlflow ui --backend-store-uri mlruns        # needs the complete "mlflow" package
+    MLFLOW_ALLOW_FILE_STORE=true mlflow ui --backend-store-uri mlruns      # needs the complete "mlflow" package
+
+MLflow still supports plain files but no longer develops them. We keep them because the small package has no database.
 """
 from __future__ import annotations
 
