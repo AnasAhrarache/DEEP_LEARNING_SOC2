@@ -1,3 +1,19 @@
--r models.txt
-# GPU-only dependencies — install in a separate virtual environment, never in CI
-# Example: torch>=2.3,<3  --index-url https://download.pytorch.org/whl/cu121
+# GPU libraries of Person 1, for Linux or WSL2 with Python 3.11. Use a separate virtual environment, never in CI.
+# These exact versions were resolved together on 21 and 24 December 2026.
+#
+#   uv venv --python 3.11 ~/venvs/gpu
+#   uv pip install --python ~/venvs/gpu/bin/python -r requirements/models-gpu.txt --index-strategy unsafe-best-match
+#
+# --torch-backend=cu130 does not work here: torchaudio, which vLLM needs, is only on PyPI for this version.
+-r base.txt
+--extra-index-url https://download.pytorch.org/whl/cu130
+torch==2.14.0
+vllm==0.35.0
+transformers==5.25.1
+bitsandbytes==0.51.0
+trl==1.20.0
+peft==0.22.0
+accelerate==1.16.0
+datasets==5.2.0
+xgrammar==0.2.9
+jsonschema==4.26.0
