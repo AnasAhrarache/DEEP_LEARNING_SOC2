@@ -1,0 +1,48 @@
+{
+ "seed": 42,
+ "stats": {
+  "train": {
+   "alerts": 653,
+   "out_of_scope": 33,
+   "public_recordings": 72,
+   "sources": 78,
+   "verdicts": {
+    "true_positive": 359,
+    "false_positive": 113,
+    "benign": 148
+   }
+  },
+  "val": {
+   "alerts": 55,
+   "out_of_scope": 5,
+   "public_recordings": 8,
+   "sources": 27,
+   "verdicts": {
+    "true_positive": 27,
+    "false_positive": 10,
+    "benign": 13
+   }
+  },
+  "test": {
+   "alerts": 55,
+   "out_of_scope": 5,
+   "public_recordings": 10,
+   "sources": 36,
+   "verdicts": {
+    "true_positive": 24,
+    "false_positive": 12,
+    "benign": 14
+   }
+  },
+  "highest_word_overlap_between_splits": 0.647
+ },
+ "sha256": {
+  "test.jsonl": "f6231474add143219321914cb6fbe01a2161b87fa479e19a5609c54549f237ab",
+  "test_labels.jsonl": "44e8c345afc9b11d9ec32d8d5f9189b3089b5e51f6b4b7fda41701c06d4dd67b",
+  "train.jsonl": "46c56c631458d609a0a02164305391e3ed4de3c10fe01f7814434d74e390b392",
+  "train_labels.jsonl": "6d0d965c5efc823730eb6162b1e86294b52dc3f4c5a63a96ae6c2a5d89d93bf4",
+  "train_targets.jsonl": "a1605466a40a9498462fed61c142ec765f2d1c27262b27054c982f91c745ecbe",
+  "validation.jsonl": "eb4dc42611fc8d6518f191b1d4559d315bcbb6918024a94a0a05989f14c8b19c",
+  "validation_labels.jsonl": "4e59c9155cedf2981e6a5fe45fe6e1a68f2a70eb20b5453589d45aa7ea0b3436"
+ }
+}
