@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+from collections.abc import Callable
 
 from cybersoc.shared.contracts import Alert, Analysis, Message
 from cybersoc.shared.prompt_rules import SOC_RULES, wrap_untrusted
@@ -42,6 +43,24 @@ def alert_text(alert: Alert) -> str:
 def build_messages(alert: Alert) -> list[Message]:
     return [Message(role="system", content=f"{SOC_RULES}\n\n{TASK}"),
             Message(role="user", content=alert_text(alert) + "\n\nAnswer with the JSON object only.")]
+
+
+def shorten_alert(alert: Alert, fits: Callable[[Alert], bool]) -> Alert | None:
+    """Cut the longest event texts until the alert fits, for training only. The answer is never cut.
+
+    Return None when it cannot fit even with short texts.
+    """
+    if fits(alert):
+        return alert
+    for limit in (600, 450, 350, 250, 180, 120):
+        def cut(text: str, limit: int = limit) -> str:
+            return text if len(text) <= limit else text[:limit].rstrip() + "..."
+        shorter = alert.model_copy(update={"events": [
+            e.model_copy(update={"message": cut(e.message), "fields": {k: cut(v) for k, v in e.fields.items()}})
+            for e in alert.events]})
+        if fits(shorter):
+            return shorter
+    return None
 
 
 def target_text(analysis: Analysis) -> str:
