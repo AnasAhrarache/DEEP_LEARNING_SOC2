@@ -31,7 +31,7 @@ COLUMNS = {"kv_cache": SPEED_COLUMNS, "serving": SPEED_COLUMNS, "attention": SPE
 COMPARED = ("accuracy", "macro_f1", "technique_accuracy", "valid_json_rate", "faithfulness", "hallucination_rate",
             "recall_at_k", "mrr", "action_correctness")
 NAMES = {"macro_f1": "Macro F1", "valid_json_rate": "Valid JSON", "ttft_ms": "Time to first token",
-         "tokens_per_s": "Tokens per second", "latency_ms": "Latency", "peak_gpu_mb": "Peak GPU memory",
+         "tokens_per_s": "Speed", "latency_ms": "Latency", "peak_gpu_mb": "Peak GPU memory",
          "recall_at_k": "Recall@k", "mrr": "MRR", "action_correctness": "SOC action correct",
          "out_of_scope_recognised": "Out of scope recognised", "wrong_out_of_scope_rate": "Wrongly out of scope"}
 
