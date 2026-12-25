@@ -1,3 +1,6 @@
 -r base.txt
 # Person 1: model client, metrics and reports. No PyTorch here, see models-gpu.txt.
 jsonschema>=4.23,<5
+matplotlib>=3.9,<4
+# The small build of MLflow: enough to record runs in local files. Its web page needs the complete "mlflow".
+mlflow-skinny>=3.4,<4
