@@ -20,6 +20,9 @@ from typing import Any
 from cybersoc.shared.contracts import Message
 
 log = logging.getLogger(__name__)
+# Transformers would otherwise download replacement code for some layers from the internet. That code has no fixed
+# version, and it would change the speed that we compare.
+os.environ.setdefault("USE_HUB_KERNELS", "NO")
 MODELS = Path(os.environ.get("CYBERSOC_MODELS_DIR", Path.home() / "cybersoc-models"))
 ADAPTERS = Path(os.environ.get("CYBERSOC_ADAPTERS_DIR", Path.home() / "cybersoc-adapters"))
 NAMES = {"qwen": "Qwen/Qwen3-4B", "phi": "microsoft/Phi-4-mini-instruct", "small": "Qwen/Qwen3-1.7B"}

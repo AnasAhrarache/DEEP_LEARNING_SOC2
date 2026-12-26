@@ -88,7 +88,7 @@ def vllm() -> dict[str, Any]:
     from cybersoc.models.local import NAMES, model_path
     from cybersoc.models.prompts import SCHEMA, build_messages
     from cybersoc.shared.factory import Settings
-    log = OUT / "vllm.log"
+    log = OUT / "vllm_server.log"
     with log.open("w") as f:
         server = subprocess.Popen(
             [sys.executable, "-m", "vllm.entrypoints.cli.main", "serve", model_path(NAMES["small"]), "--host",
