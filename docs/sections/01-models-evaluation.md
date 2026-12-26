@@ -3,8 +3,9 @@
 This section chooses the language model of the assistant, teaches it our task, and measures it. It also gives the
 other sections one client for the model, and one command that runs every experiment of the complete application.
 
-> **State on 25 December 2026:** the code, the dataset and the tests are ready. **No experiment has run yet**, so this
-> document gives no result. `results/summary.json` lists every experiment with its state.
+> **State on 26 December 2026:** M1 to M4, K1, K2, S1 and S2 have real results from an RTX 5060 with 8 GB. P1 to P3
+> (Kaggle) and R1 to R4 and A1 (complete application) have **not run yet**. `results/summary.json` lists every
+> experiment with its state.
 
 ## 1. Commands
 
@@ -63,9 +64,17 @@ One QLoRA run per model, with `scripts/models/train.py`:
 - NF4 weights, LoRA with r = 16, alpha = 32 and dropout 0.05 on all linear layers
 - Batch of 1, gradients added over 8 examples, gradient checkpointing, 2 passes over the data
 - Learning rate 0.0002 with a cosine schedule, seed 42
-- At most 1,024 tokens per example. With the tokenizer of Qwen, 3 of the 653 examples are longer (the longest has
-  1,034), and with that of Phi none. For these, the script shortens the longest event texts, never the answer
+- At most 1,024 tokens per example. For a longer one, the script shortens the event texts, never the answer, and leaves
+  the example out if it still does not fit. Qwen was trained on 648 of the 653 examples (5 left out), Phi on all 653
 - The loss counts only the answer, not the prompt
+
+| Run | Steps | Time | Peak GPU memory | Loss, first and last value |
+|---|---|---|---|---|
+| Qwen3-4B | 162 | 20 min | 3,317 MB | 1.50, then 0.017 |
+| Phi-4-mini | 164 | 15 min | 3,404 MB | 0.99, then 0.013 |
+
+The loss is almost flat from step 90. A value this low on the training data also means that the models know these
+examples nearly by heart, so only the validation and test scores say something about quality.
 
 The adapter stays out of Git. `results/raw/train_*.json` keeps its hash, its place, the settings and the loss curve.
 
@@ -104,7 +113,7 @@ the same card. `src/cybersoc/evaluation/plan.py` holds the exact settings.
 | Technique accuracy | On alerts with a labelled technique: the same set of techniques, without the sub-technique. The exact version is also in `summary.json` |
 | Valid JSON | Share of first answers that respect the `Analysis` contract, without repair |
 | Faithfulness | Share of claims that cite at least one source, cite only existing ids, and hold no value (address, host, file, user, number of two digits or more) missing from the cited events or the header of the alert |
-| Hallucination rate | Share of valid answers with an id that does not exist, or a value found nowhere in the alert and its documents |
+| Hallucination rate | Share of valid answers with a source id that does not exist, or a value found nowhere in the alert and its documents. The id of the alert itself exists. Technique ids are not checked here |
 | Out of scope | Share of out-of-scope alerts recognised, and share of normal alerts wrongly refused |
 | Recall@k, MRR | On the documents given to the agents, against `relevant_doc_ids`, with k = 5. Threat intelligence matches are not ranked results, so they are left out |
 | SOC action correct | Every proposed action is among the acceptable actions of the label, and there is at least one |
@@ -122,8 +131,55 @@ hallucination rate of 0. This shows no false alarm on them. It does not show tha
 
 ## 6. Results
 
-Not run yet. The report command writes one table per comparison in `results/tables/` and one chart in
-`results/charts/`. This part will be written from those files only.
+The report command writes one table per comparison in `results/tables/`, with all metrics and intervals, and one chart
+in `results/charts/`. The numbers below come from these files.
+
+### Models and fine-tuning (55 test alerts, INT4)
+
+| ID | Model | Accuracy | Macro F1 | Technique accuracy | Valid JSON | Hallucination rate | Tokens/s | Peak memory |
+|---|---|---|---|---|---|---|---|---|
+| M1 | Qwen3-4B, base | 0.52 | 0.36 [0.23, 0.50] | 0.04 | 0.96 | 0.00 | 24.3 | 2,830 MB |
+| M2 | Phi-4-mini, base | 0.46 | 0.37 [0.25, 0.48] | 0.00 | 1.00 | 0.02 | 34.6 | 3,040 MB |
+| M3 | Qwen3-4B, fine-tuned | 0.90 | 0.89 [0.77, 0.97] | 0.38 | 1.00 | 0.00 | 12.7 | 2,983 MB |
+| M4 | Phi-4-mini, fine-tuned | 0.86 | 0.84 [0.70, 0.94] | 0.42 | 1.00 | 0.00 | 21.9 | 3,139 MB |
+
+- **Fine-tuning helps both models.** Macro F1 rises by 0.53 for Qwen [0.37, 0.67] and by 0.47 for Phi [0.32, 0.62].
+- **Neither model is shown to be better than the other**, before or after fine-tuning. The intervals contain 0.
+- **Final model: M3, fine-tuned Qwen.** It has the best macro F1 on the validation set, 0.87 against 0.83 for M4. That
+  difference is not supported either, so M4 is a reasonable choice when speed matters more.
+- **The base models see attacks nearly everywhere.** M1 calls 19 of the 26 harmless alerts harmful. After fine-tuning,
+  no attack of the test set is missed, and all the wrong verdicts are on false positives and benign alerts.
+- **Techniques stay weak.** For 4 test alerts the technique does not exist in the training set, and both fine-tuned
+  models get all 4 wrong. RAG has to bring this knowledge, which is what R1 to R4 will measure.
+- **The adapter costs speed**, about half of it for Qwen, because it stays separate from the 4-bit weights. Answers are
+  shorter after fine-tuning, so the time per alert does not rise: 10.7 s for M3 against 11.5 s for M1.
+- **Valid JSON:** the 2 invalid answers of M1 have a backslash or a quotation mark that is not escaped.
+
+### Speed
+
+| Comparison | Result |
+|---|---|
+| KV cache (K1, K2) | 24.0 tokens/s with it, 4.9 without: 4.9 times faster, for 113 MB more memory. The first token takes the same time |
+| Attention (S2) | SDPA 41.4 tokens/s, forced Flash 40.5, eager 35.1. SDPA is 18% faster than eager. SDPA and Flash are close |
+| Serving (S1) | vLLM gives 102, 331 and 536 tokens/s with batches of 1, 4 and 8, against 41, 138 and 244 for Transformers |
+| Prefix cache (S1) | It adds 2%, 9% and 17% to vLLM with batches of 1, 4 and 8 |
+
+vLLM is 2.2 to 2.5 times faster on the small model of S1. Its memory is not in the table, because it reserves a fixed
+share of the card in advance.
+
+### Check of the machine
+
+`scripts/models/machine_check.py` passes its six points: the card is supported by PyTorch, NF4 and INT8 load and answer,
+the three attention modes work, five QLoRA steps run on Qwen3-4B, and vLLM answers a real alert. The server of the
+application, with the fine-tuned Qwen, also gave a valid answer to a validation alert, without repair.
+
+### Two corrections made after a first look at results
+
+1. **Prompt.** The first version did not name the key `text` of a claim, so nearly every answer of M1 and M2 broke the
+   contract. Version 2 names it. We checked it on the validation set, before any complete training, and ran M1 and M2
+   again. The first runs are kept in `results/prompt_v1/` and are not in the tables.
+2. **Hallucination rate.** The metric first counted the id of the alert itself as invented. This gave 0.57 to M1, and
+   all 30 answers concerned had this cause only. The corrected value is 0.00. No raw answer was changed.
 
 ## 7. LLMOps
 
@@ -137,7 +193,11 @@ If MLflow fails, the run goes to `var/mlflow_fallback.jsonl` and the experiment 
   the real uncertainty is larger than the intervals.
 - Most alerts are synthetic, and cleaner than real logs. Good scores here do not prove good scores in a real SOC.
 - Training and test alerts come from different scenarios but from the same authors, so fine-tuning may also learn a
-  writing style.
+  writing style. The large gain of M3 and M4 must be read with this in mind: it is a gain on alerts written like ours.
+- The 55 test alerts come from only 36 scenarios or recordings. All 10 alerts from public recordings are attacks, so
+  M3 and M4 being right on all of them does not show that they can tell attacks from normal activity on real logs.
+- The hallucination rate does not check technique ids. The fine-tuned Phi wrote `T1210.005`, which does not exist.
+- With only 5 out-of-scope test alerts, that score says very little.
 - Faithfulness and hallucination compare ids and values, not meaning. They miss a wrong conclusion from true facts, a
   number written as a word, or a wrong name without a special form. A correct sum that is not in the logs counts as an
   error.
@@ -164,15 +224,15 @@ This is why a model of 4 billion parameters can be trained on a card with 8 GB.
 **4. What do FP16, INT8 and INT4 change?**
 They are 16, 8 and 4 bits per weight, so about 8, 4 and 2 GB for a 4B model. Fewer bits need less memory but round the
 weights, which can cost quality. INT8 is not always faster, because the values are converted during the computation.
-Experiments P1 to P3 measure the real effect.
+Experiments P1 to P3 will measure the real effect.
 
 **5. What does the KV cache do?**
 To write a token, the model needs the keys and values of all the tokens before it. With the cache they are kept.
-Without it, they are computed again for each new token. The cache costs memory that grows with the length of the text.
+Without it, they are computed again for each new token. In our test it makes the model 4.9 times faster. The cache costs memory that grows with the length of the text.
 
 **6. Why can vLLM be faster than Transformers?**
 It groups the requests token by token (continuous batching), stores the KV cache in small pages without waste, and can
-reuse the cache of a common beginning. The gain is expected mostly with several requests. S1 measures it.
+reuse the cache of a common beginning. In S1 it was 2.5 times faster with one request and 2.2 times with a batch of 8.
 
 **7. How do you know that the test is fair?**
 No scenario is shared between splits, and an automatic check compares the texts. The labels do not come from a tested
