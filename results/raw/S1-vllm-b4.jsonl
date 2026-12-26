@@ -1,0 +1,14 @@
+{"kind": "meta", "experiment_id": "S1-vllm-b4", "split": "test", "dataset": "7bae6a6751ccc3d9", "config": {"model": "Qwen/Qwen3-1.7B", "precision": "bf16", "engine": "vllm", "batch": 4, "prefix_cache": false, "max_tokens": 128, "alerts": 16}, "prompt": "alert-analysis.v2:7aee365db919", "hardware": "NVIDIA GeForce RTX 5060, 8 GB, Linux", "versions": {"python": "3.11.18", "torch": "2.14.0+cu130", "transformers": "5.25.1", "bitsandbytes": "0.51.0", "accelerate": "1.16.0", "peft": "0.22.0", "trl": "1.20.0", "vllm": "0.35.0", "xgrammar": "0.2.9"}, "git_commit": "62ad2da2570f75681e996c8286e420d2718e0df3", "started_at": "2026-12-26T12:56:25+00:00"}
+{"kind": "speed", "item": 0, "repeat": 0, "batch": 4, "prompt_tokens": 2805, "completion_tokens": 512, "ttft_ms": null, "latency_ms": 1544.3265730009443}
+{"kind": "speed", "item": 1, "repeat": 0, "batch": 4, "prompt_tokens": 2727, "completion_tokens": 512, "ttft_ms": null, "latency_ms": 1531.700183999419}
+{"kind": "speed", "item": 2, "repeat": 0, "batch": 4, "prompt_tokens": 2910, "completion_tokens": 512, "ttft_ms": null, "latency_ms": 1553.404729000249}
+{"kind": "speed", "item": 3, "repeat": 0, "batch": 4, "prompt_tokens": 2864, "completion_tokens": 512, "ttft_ms": null, "latency_ms": 1550.68969399872}
+{"kind": "speed", "item": 0, "repeat": 1, "batch": 4, "prompt_tokens": 2805, "completion_tokens": 512, "ttft_ms": null, "latency_ms": 1544.0404759992816}
+{"kind": "speed", "item": 1, "repeat": 1, "batch": 4, "prompt_tokens": 2727, "completion_tokens": 512, "ttft_ms": null, "latency_ms": 1537.2244139998656}
+{"kind": "speed", "item": 2, "repeat": 1, "batch": 4, "prompt_tokens": 2910, "completion_tokens": 512, "ttft_ms": null, "latency_ms": 1553.3020080001734}
+{"kind": "speed", "item": 3, "repeat": 1, "batch": 4, "prompt_tokens": 2864, "completion_tokens": 512, "ttft_ms": null, "latency_ms": 1551.3522660003218}
+{"kind": "speed", "item": 0, "repeat": 2, "batch": 4, "prompt_tokens": 2805, "completion_tokens": 512, "ttft_ms": null, "latency_ms": 1544.6709469997586}
+{"kind": "speed", "item": 1, "repeat": 2, "batch": 4, "prompt_tokens": 2727, "completion_tokens": 512, "ttft_ms": null, "latency_ms": 1532.57900799872}
+{"kind": "speed", "item": 2, "repeat": 2, "batch": 4, "prompt_tokens": 2910, "completion_tokens": 512, "ttft_ms": null, "latency_ms": 1558.2015690015396}
+{"kind": "speed", "item": 3, "repeat": 2, "batch": 4, "prompt_tokens": 2864, "completion_tokens": 512, "ttft_ms": null, "latency_ms": 1552.3471649994462}
+{"kind": "end", "ended_at": "2026-12-26T12:57:12+00:00"}

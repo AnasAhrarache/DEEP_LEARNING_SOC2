@@ -1,0 +1,211 @@
+{
+ "label": "Phi-4-mini",
+ "model": "microsoft/Phi-4-mini-instruct",
+ "seed": 42,
+ "config": {
+  "method": "QLoRA, NF4",
+  "r": 16,
+  "lora_alpha": 32,
+  "lora_dropout": 0.05,
+  "target_modules": "all-linear",
+  "learning_rate": 0.0002,
+  "epochs": 2,
+  "max_steps": -1,
+  "batch_size": 1,
+  "gradient_accumulation": 8,
+  "max_length": 1024,
+  "warmup_share": 0.05,
+  "schedule": "cosine",
+  "precision": "bf16",
+  "examples": 653
+ },
+ "alerts": {
+  "complete": 653,
+  "shortened": 0,
+  "left_out": 0
+ },
+ "steps": 164,
+ "seconds": 918.1,
+ "peak_gpu_mb": 3404.0,
+ "history": [
+  {
+   "step": 5,
+   "loss": 0.987784481048584,
+   "learning_rate": 8.888888888888889e-05
+  },
+  {
+   "step": 10,
+   "loss": 0.6720314025878906,
+   "learning_rate": 0.0002
+  },
+  {
+   "step": 15,
+   "loss": 0.541248369216919,
+   "learning_rate": 0.00019948693233918952
+  },
+  {
+   "step": 20,
+   "loss": 0.4259798526763916,
+   "learning_rate": 0.00019795299412524945
+  },
+  {
+   "step": 25,
+   "loss": 0.41234521865844725,
+   "learning_rate": 0.00019541392564000488
+  },
+  {
+   "step": 30,
+   "loss": 0.2944082498550415,
+   "learning_rate": 0.00019189578116202307
+  },
+  {
+   "step": 35,
+   "loss": 0.24711575508117675,
+   "learning_rate": 0.00018743466161445823
+  },
+  {
+   "step": 40,
+   "loss": 0.2238743543624878,
+   "learning_rate": 0.00018207634412072764
+  },
+  {
+   "step": 45,
+   "loss": 0.1468799352645874,
+   "learning_rate": 0.0001758758122692791
+  },
+  {
+   "step": 50,
+   "loss": 0.11997454166412354,
+   "learning_rate": 0.00016889669190756868
+  },
+  {
+   "step": 55,
+   "loss": 0.12226582765579223,
+   "learning_rate": 0.0001612105982547663
+  },
+  {
+   "step": 60,
+   "loss": 0.0989920437335968,
+   "learning_rate": 0.00015289640103269625
+  },
+  {
+   "step": 65,
+   "loss": 0.05606744289398193,
+   "learning_rate": 0.00014403941515576344
+  },
+  {
+   "step": 70,
+   "loss": 0.06846534013748169,
+   "learning_rate": 0.00013473052528448201
+  },
+  {
+   "step": 75,
+   "loss": 0.027887380123138426,
+   "learning_rate": 0.00012506525322587207
+  },
+  {
+   "step": 80,
+   "loss": 0.031974023580551146,
+   "learning_rate": 0.00011514277775045768
+  },
+  {
+   "step": 85,
+   "loss": 0.03557319641113281,
+   "learning_rate": 0.00010506491688387127
+  },
+  {
+   "step": 90,
+   "loss": 0.02025785893201828,
+   "learning_rate": 9.493508311612874e-05
+  },
+  {
+   "step": 95,
+   "loss": 0.020325487852096556,
+   "learning_rate": 8.485722224954237e-05
+  },
+  {
+   "step": 100,
+   "loss": 0.02044404298067093,
+   "learning_rate": 7.493474677412794e-05
+  },
+  {
+   "step": 105,
+   "loss": 0.023694391548633575,
+   "learning_rate": 6.526947471551798e-05
+  },
+  {
+   "step": 110,
+   "loss": 0.01308388113975525,
+   "learning_rate": 5.596058484423656e-05
+  },
+  {
+   "step": 115,
+   "loss": 0.01211378574371338,
+   "learning_rate": 4.710359896730379e-05
+  },
+  {
+   "step": 120,
+   "loss": 0.020986610651016237,
+   "learning_rate": 3.878940174523371e-05
+  },
+  {
+   "step": 125,
+   "loss": 0.019076456129550935,
+   "learning_rate": 3.110330809243134e-05
+  },
+  {
+   "step": 130,
+   "loss": 0.016893772780895232,
+   "learning_rate": 2.4124187730720917e-05
+  },
+  {
+   "step": 135,
+   "loss": 0.01582481265068054,
+   "learning_rate": 1.7923655879272393e-05
+  },
+  {
+   "step": 140,
+   "loss": 0.017898234724998473,
+   "learning_rate": 1.2565338385541792e-05
+  },
+  {
+   "step": 145,
+   "loss": 0.015748123824596404,
+   "learning_rate": 8.10421883797694e-06
+  },
+  {
+   "step": 150,
+   "loss": 0.0138220876455307,
+   "learning_rate": 4.586074359995119e-06
+  },
+  {
+   "step": 155,
+   "loss": 0.016705718636512757,
+   "learning_rate": 2.0470058747505516e-06
+  },
+  {
+   "step": 160,
+   "loss": 0.012573544681072236,
+   "learning_rate": 5.130676608104845e-07
+  }
+ ],
+ "adapter": {
+  "location": "~/cybersoc-adapters/phi",
+  "sha256": "ed171551890c3d85f34b344f3550524f364a7bab27c8895625a84018db0a4b3c"
+ },
+ "hardware": "NVIDIA GeForce RTX 5060, 8 GB, Linux",
+ "versions": {
+  "python": "3.11.18",
+  "torch": "2.14.0+cu130",
+  "transformers": "5.25.1",
+  "bitsandbytes": "0.51.0",
+  "accelerate": "1.16.0",
+  "peft": "0.22.0",
+  "trl": "1.20.0",
+  "vllm": "0.35.0",
+  "xgrammar": "0.2.9"
+ },
+ "dataset": "2c3c9fb3bcfd68eb",
+ "prompt": "alert-analysis.v2:7aee365db919",
+ "git_commit": "62ad2da2570f75681e996c8286e420d2718e0df3"
+}

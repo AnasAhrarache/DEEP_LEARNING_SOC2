@@ -1,0 +1,211 @@
+{
+ "label": "Qwen3-4B",
+ "model": "Qwen/Qwen3-4B",
+ "seed": 42,
+ "config": {
+  "method": "QLoRA, NF4",
+  "r": 16,
+  "lora_alpha": 32,
+  "lora_dropout": 0.05,
+  "target_modules": "all-linear",
+  "learning_rate": 0.0002,
+  "epochs": 2,
+  "max_steps": -1,
+  "batch_size": 1,
+  "gradient_accumulation": 8,
+  "max_length": 1024,
+  "warmup_share": 0.05,
+  "schedule": "cosine",
+  "precision": "bf16",
+  "examples": 648
+ },
+ "alerts": {
+  "complete": 648,
+  "shortened": 0,
+  "left_out": 5
+ },
+ "steps": 162,
+ "seconds": 1195.5,
+ "peak_gpu_mb": 3316.5,
+ "history": [
+  {
+   "step": 5,
+   "loss": 1.504871940612793,
+   "learning_rate": 8.888888888888889e-05
+  },
+  {
+   "step": 10,
+   "loss": 0.7191469669342041,
+   "learning_rate": 0.0002
+  },
+  {
+   "step": 15,
+   "loss": 0.5014793395996093,
+   "learning_rate": 0.00019947344299634464
+  },
+  {
+   "step": 20,
+   "loss": 0.40375261306762694,
+   "learning_rate": 0.00019789931723094046
+  },
+  {
+   "step": 25,
+   "loss": 0.30370728969573973,
+   "learning_rate": 0.00019529420004271567
+  },
+  {
+   "step": 30,
+   "loss": 0.25905139446258546,
+   "learning_rate": 0.00019168552628568631
+  },
+  {
+   "step": 35,
+   "loss": 0.22952308654785156,
+   "learning_rate": 0.00018711129940866575
+  },
+  {
+   "step": 40,
+   "loss": 0.16748318672180176,
+   "learning_rate": 0.0001816196912356222
+  },
+  {
+   "step": 45,
+   "loss": 0.10600227117538452,
+   "learning_rate": 0.00017526853466145244
+  },
+  {
+   "step": 50,
+   "loss": 0.07251452207565308,
+   "learning_rate": 0.0001681247146056654
+  },
+  {
+   "step": 55,
+   "loss": 0.06830877661705018,
+   "learning_rate": 0.00016026346363792567
+  },
+  {
+   "step": 60,
+   "loss": 0.06595773696899414,
+   "learning_rate": 0.00015176756969332425
+  },
+  {
+   "step": 65,
+   "loss": 0.05604245662689209,
+   "learning_rate": 0.0001427265042210381
+  },
+  {
+   "step": 70,
+   "loss": 0.048593771457672116,
+   "learning_rate": 0.00013323547994796597
+  },
+  {
+   "step": 75,
+   "loss": 0.02606175243854523,
+   "learning_rate": 0.0001233944481801649
+  },
+  {
+   "step": 80,
+   "loss": 0.04543435573577881,
+   "learning_rate": 0.00011330704620164538
+  },
+  {
+   "step": 85,
+   "loss": 0.03254800736904144,
+   "learning_rate": 0.00010307950585561706
+  },
+  {
+   "step": 90,
+   "loss": 0.014462412893772125,
+   "learning_rate": 9.281953480206725e-05
+  },
+  {
+   "step": 95,
+   "loss": 0.02231971323490143,
+   "learning_rate": 8.263518223330697e-05
+  },
+  {
+   "step": 100,
+   "loss": 0.016623426973819733,
+   "learning_rate": 7.263370099279172e-05
+  },
+  {
+   "step": 105,
+   "loss": 0.015892866253852844,
+   "learning_rate": 6.292041808040393e-05
+  },
+  {
+   "step": 110,
+   "loss": 0.016387028992176055,
+   "learning_rate": 5.359762543906368e-05
+  },
+  {
+   "step": 115,
+   "loss": 0.0111646369099617,
+   "learning_rate": 4.476350270394942e-05
+  },
+  {
+   "step": 120,
+   "loss": 0.011504562944173813,
+   "learning_rate": 3.651108325900773e-05
+  },
+  {
+   "step": 125,
+   "loss": 0.012697234749794006,
+   "learning_rate": 2.8927274489355293e-05
+  },
+  {
+   "step": 130,
+   "loss": 0.017542891204357147,
+   "learning_rate": 2.2091942547432955e-05
+  },
+  {
+   "step": 135,
+   "loss": 0.011722119152545929,
+   "learning_rate": 1.607707127136734e-05
+  },
+  {
+   "step": 140,
+   "loss": 0.011875443905591965,
+   "learning_rate": 1.0946004113088381e-05
+  },
+  {
+   "step": 145,
+   "loss": 0.01707928627729416,
+   "learning_rate": 6.75277705956443e-06
+  },
+  {
+   "step": 150,
+   "loss": 0.011021538078784943,
+   "learning_rate": 3.541549572254488e-06
+  },
+  {
+   "step": 155,
+   "loss": 0.010617043823003769,
+   "learning_rate": 1.3461395376340502e-06
+  },
+  {
+   "step": 160,
+   "loss": 0.0171259805560112,
+   "learning_rate": 1.8966712629558957e-07
+  }
+ ],
+ "adapter": {
+  "location": "~/cybersoc-adapters/qwen",
+  "sha256": "234cad40f6e15f21517366f34beeb900f9abaa661dfa02ccc7a9bdfd3f601e4c"
+ },
+ "hardware": "NVIDIA GeForce RTX 5060, 8 GB, Linux",
+ "versions": {
+  "python": "3.11.18",
+  "torch": "2.14.0+cu130",
+  "transformers": "5.25.1",
+  "bitsandbytes": "0.51.0",
+  "accelerate": "1.16.0",
+  "peft": "0.22.0",
+  "trl": "1.20.0",
+  "vllm": "0.35.0",
+  "xgrammar": "0.2.9"
+ },
+ "dataset": "2c3c9fb3bcfd68eb",
+ "prompt": "alert-analysis.v2:7aee365db919",
+ "git_commit": "62ad2da2570f75681e996c8286e420d2718e0df3"
+}
