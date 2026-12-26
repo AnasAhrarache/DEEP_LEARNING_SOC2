@@ -5,7 +5,9 @@ interface Bar { name: string; series: string; metric: Metric }
 interface Chart { title: string; bars: Bar[]; series: string[] }
 
 const GUARD = /_guard_(off|on)$/
-const isShare = (bars: Bar[]) => bars.every((b) => b.metric.unit === 'rate')
+/** Scores such as F1 have no unit. Without a fixed scale from 0 to 1, a weak score would fill the whole width. */
+const isShare = (bars: Bar[]) => bars.every(({ metric: m }) =>
+  m.unit === 'rate' || (m.unit === '' && m.value >= 0 && Math.max(m.value, m.ci_high ?? 0) <= 1))
 const format = (m: Metric, value: number) =>
   m.unit === 'rate' ? `${Math.round(value * 100)} %` : `${Number(value.toPrecision(3))}${m.unit ? ` ${m.unit}` : ''}`
 
@@ -59,7 +61,7 @@ function BarChart({ chart }: { chart: Chart }) {
   )
 }
 
-function Results({ title, file }: { title: string; file: ResultsFile }) {
+export function Results({ title, file }: { title: string; file: ResultsFile }) {
   const groups = Map.groupBy(file.results, (r) => r.comparison)
   const samples = file.results.some((r) => r.is_sample)
   return (
