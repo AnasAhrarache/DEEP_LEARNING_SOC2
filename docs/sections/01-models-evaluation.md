@@ -71,7 +71,7 @@ The adapter stays out of Git. `results/raw/train_*.json` keeps its hash, its pla
 
 ## 5. Experiments
 
-Same prompt (`alert-analysis.v1`), same alerts, seed 42 and greedy decoding everywhere. All runs of one comparison use
+Same prompt (`alert-analysis.v2`), same alerts, seed 42 and greedy decoding everywhere. All runs of one comparison use
 the same card. `src/cybersoc/evaluation/plan.py` holds the exact settings.
 
 | ID | Compares | Setup |
