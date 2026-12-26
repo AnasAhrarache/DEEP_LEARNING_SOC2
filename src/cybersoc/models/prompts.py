@@ -8,16 +8,17 @@ from collections.abc import Callable
 from cybersoc.shared.contracts import Alert, Analysis, Message
 from cybersoc.shared.prompt_rules import SOC_RULES, wrap_untrusted
 
-PROMPT_VERSION = "alert-analysis.v1"
+PROMPT_VERSION = "alert-analysis.v2"
 TASK = """Task: analyse one alert.
 - verdict: "true_positive" if the events show harmful behaviour, "false_positive" if the activity is suspicious but \
 authorised, "benign" if it is normal activity.
 - severity: "low", "medium", "high" or "critical".
-- technique_ids: MITRE ATT&CK ids, the letter T and four digits, with the sub-technique if you are sure of it. \
-Empty if the events show no attack.
-- evidence_ids: ids of the events that support the verdict.
+- technique_ids: a list of MITRE ATT&CK ids, the letter T and four digits, with the sub-technique if you are sure of it. \
+An empty list if the events show no attack.
+- evidence_ids: a list of the ids of the events that support the verdict.
 - summary: at most 3 sentences.
-- claims: 1 to 3 short facts, each with the ids of its events in source_ids.
+- claims: a list of 1 to 3 short facts. Each one is an object with two keys: text (the fact) and source_ids \
+(a list of the ids of its events).
 - confidence: from 0 to 1.
 - out_of_scope: true only if the events are too few to decide.
 Keys, in this order: verdict, severity, technique_ids, evidence_ids, summary, claims, confidence, out_of_scope."""
