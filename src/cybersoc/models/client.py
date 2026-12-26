@@ -25,6 +25,10 @@ class ModelError(RuntimeError):
     """The server did not give a usable answer: unreachable, too slow, or an error status."""
 
 
+class RequestRefused(ModelError):
+    """The server refused the request itself, for example because the prompt does not fit in its context."""
+
+
 @dataclass
 class _Answer:
     text: str
@@ -92,8 +96,11 @@ class OpenAICompatibleClient:
                        + ". Answer again with only the corrected JSON object.")
                 payload["messages"] = [*chat, {"role": "assistant", "content": answers[0].text or "(empty)"},
                                        {"role": "user", "content": fix}]
-                answers.append(self._ask(payload, deadline))
-                errors = schema_errors(answers[1].text, json_schema)
+                try:
+                    answers.append(self._ask(payload, deadline))
+                    errors = schema_errors(answers[1].text, json_schema)
+                except RequestRefused as exc:  # the repair is longer than the prompt: keep the first answer
+                    errors.append(f"no repair: {exc}")
             metadata |= {"schema_valid": not errors, "schema_errors": errors[:_MAX_ERRORS_SHOWN]}
         last = answers[-1]
         metadata |= {"repaired": len(answers) > 1, "finish_reason": last.finish_reason}
@@ -104,17 +111,21 @@ class OpenAICompatibleClient:
 
     def _ask(self, payload: dict[str, Any], deadline: float) -> _Answer:
         """Send one request. Retry once when the server is unreachable or busy, or refuses the thinking fields."""
+        extra = self._extra
         for last_try in (False, True):
             try:
-                return self._stream(payload | self._extra, deadline)
+                answer = self._stream(payload | extra, deadline)
+                self._extra = extra  # given up only when the same request works without them
+                return answer
             except httpx.TimeoutException as exc:
                 raise ModelError(f"No complete answer from {self._url} within {self._timeout_s:.0f} s") from exc
             except httpx.HTTPStatusError as exc:
                 status, body = exc.response.status_code, exc.response.text[:300]
-                if last_try or not (status in (502, 503) or (status in (400, 422) and self._extra)):
-                    raise ModelError(f"The model server answered {status}: {body}") from exc
+                if last_try or not (status in (502, 503) or (status in (400, 422) and extra)):
+                    kind = RequestRefused if status in (400, 413, 422) else ModelError
+                    raise kind(f"The model server answered {status}: {body}") from exc
                 if status in (400, 422):
-                    self._extra = {}
+                    extra = {}
             except (httpx.TransportError, ValueError, KeyError, TypeError) as exc:
                 if last_try:
                     raise ModelError(f"Cannot use the model server at {self._url}: {exc!r}. Is it started?") from exc
