@@ -57,6 +57,8 @@ def test_facts():
     (Claim(text="1204 logins failed.", source_ids=["evt:9001-1"]), 1, False),
     (Claim(text="1204 logins failed.", source_ids=["evt:9001-2"]), 0, False),  # real fact, wrong event
     (Claim(text="Logins failed.", source_ids=[]), 0, False),
+    (Claim(text="Logins failed.", source_ids=[ALERT.id]), 1, False),  # the alert has an id in the prompt too
+    (Claim(text="1204 logins failed.", source_ids=[ALERT.id]), 0, False),  # this number is only in an event
     (Claim(text="Logins failed.", source_ids=["evt:9001-9"]), 0, True),  # invented event
     (Claim(text="203.0.113.9 logged in.", source_ids=["evt:9001-1"]), 0, True),  # invented address
 ])
