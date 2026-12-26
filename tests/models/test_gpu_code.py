@@ -260,6 +260,14 @@ def test_shorten_alert():
 
 
 # ---------- Kaggle ----------
+def test_colab_notebook_holds_the_same_kernel(tmp_path):
+    kaggle = load_script("kaggle/build")
+    notebook = json.loads(kaggle.build_colab(tmp_path).read_text())
+    cells = ["".join(c["source"]) for c in notebook["cells"]]
+    assert cells[1] == "%%writefile /content/kernel.py\n" + kaggle.kernel_script(smoke=False)
+    assert [i for c in cells[2:] for i in ("P1", "P2", "P3") if f'"CYBERSOC_RUNS"] = "{i}"' in c] == ["P3", "P1", "P2"]
+
+
 def test_kaggle_kernel_holds_all_it_needs(tmp_path, monkeypatch):
     load_script("kaggle/build").build("someone", True, tmp_path / "build")
     settings = json.loads((tmp_path / "build" / "kernel-metadata.json").read_text())
