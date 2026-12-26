@@ -1,10 +1,11 @@
 import { cleanup, render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { afterEach, describe, expect, it } from 'vitest'
-import type { Action, Investigation, Monitoring, User } from '../api'
+import type { Action, Experiment, Investigation, Monitoring, User } from '../api'
 import { MockBanner } from '../App'
 import { ActionCard } from '../components/ActionCard'
 import { AnalysisView } from '../components/AnalysisView'
+import { Results } from '../pages/Experiments'
 import { MonitoringTable } from '../pages/Monitoring'
 
 afterEach(cleanup)
@@ -81,4 +82,14 @@ it('shows the mock banner only when something is a mock', () => {
   expect(screen.queryByText('Mock data')).toBeNull()
   render(<MockBanner backends={['engine']} />)
   expect(screen.getByText('Mock data')).toBeTruthy()
+})
+
+it('draws a score without a unit on a scale from 0 to 1, and a speed on its own scale', () => {
+  const metric = (value: number, unit = '') => ({ value, ci_low: null, ci_high: null, unit })
+  const result = {
+    experiment_id: 'M1', comparison: 'model', label: 'Base', status: 'completed', reason: null, hardware: '', n: 55, is_sample: false,
+    metrics: { macro_f1: metric(0.36), tokens_per_s: metric(24, 'tokens/s') },
+  } as unknown as Experiment
+  const { container } = render(<Results title="t" file={{ path: 'p', error: null, results: [result] }} />)
+  expect([...container.querySelectorAll<HTMLElement>('.bar')].map((b) => b.style.width)).toEqual(['36%', '100%'])
 })
