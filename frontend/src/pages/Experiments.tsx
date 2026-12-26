@@ -4,6 +4,13 @@ import { Badge, Empty, Failure, Loading, Page, words } from '../components/ui'
 interface Bar { name: string; series: string; metric: Metric }
 interface Chart { title: string; bars: Bar[]; series: string[] }
 
+/** Like Map.groupBy, which Node 20 and older browsers do not have. */
+function groupBy<T>(items: T[], key: (item: T) => string): Map<string, T[]> {
+  const groups = new Map<string, T[]>()
+  for (const item of items) groups.set(key(item), [...(groups.get(key(item)) ?? []), item])
+  return groups
+}
+
 const GUARD = /_guard_(off|on)$/
 /** Scores such as F1 have no unit. Without a fixed scale from 0 to 1, a weak score would fill the whole width. */
 const isShare = (bars: Bar[]) => bars.every(({ metric: m }) =>
@@ -31,7 +38,7 @@ function chartsOf(results: Experiment[]): Chart[] {
 function BarChart({ chart }: { chart: Chart }) {
   const top = isShare(chart.bars) ? 1 : Math.max(...chart.bars.map((b) => b.metric.ci_high ?? b.metric.value), 0) || 1
   const pct = (v: number) => `${Math.max(0, Math.min(100, (v / top) * 100))}%`
-  const groups = Map.groupBy(chart.bars, (b) => b.name)
+  const groups = groupBy(chart.bars, (b) => b.name)
   return (
     <figure className="chart">
       <figcaption><strong>{chart.title}</strong>
@@ -62,7 +69,7 @@ function BarChart({ chart }: { chart: Chart }) {
 }
 
 export function Results({ title, file }: { title: string; file: ResultsFile }) {
-  const groups = Map.groupBy(file.results, (r) => r.comparison)
+  const groups = groupBy(file.results, (r) => r.comparison)
   const samples = file.results.some((r) => r.is_sample)
   return (
     <section>
