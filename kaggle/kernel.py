@@ -1,4 +1,4 @@
-"""Runs on Kaggle: experiments P1, P2 and P3. Do not run this file here: kaggle/build.py makes the real one."""
+"""Runs on Kaggle or Colab: experiments P1, P2 and P3. Do not run this file here: kaggle/build.py makes the real one."""
 import base64
 import importlib.util
 import io
@@ -28,7 +28,8 @@ def main() -> int:
                         "TOKENIZERS_PARALLELISM": "false"}
     frozen = subprocess.run([sys.executable, "-m", "pip", "freeze"], capture_output=True, text=True, check=True).stdout
     (WORK / "kaggle_versions.txt").write_text(frozen)
-    command = [sys.executable, str(CODE / "experiments" / "run_gpu.py"), "P", "--out", str(WORK)]
+    command = [sys.executable, str(CODE / "experiments" / "run_gpu.py"),
+               *os.environ.get("CYBERSOC_RUNS", "P").split(), "--out", str(WORK)]
     if SMOKE:
         command = [*command[:-1], str(WORK / "smoke"), "--limit", "3"]
     return subprocess.run(command, env=env).returncode

@@ -5,9 +5,9 @@ from dataclasses import dataclass, field
 from typing import Any
 
 QWEN, PHI, SMALL = "Qwen/Qwen3-4B", "microsoft/Phi-4-mini-instruct", "Qwen/Qwen3-1.7B"
-RTX, T4 = "NVIDIA GeForce RTX 5060 8 GB", "Kaggle Tesla T4"
+RTX, T4 = "NVIDIA GeForce RTX 5060 8 GB", "Tesla T4 on Kaggle or Colab"
 WAITING_GPU = "The run on the GPU has not been done yet"
-WAITING_KAGGLE = "The run on Kaggle has not been done yet"
+WAITING_KAGGLE = "The run on a Tesla T4 (Kaggle or Colab) has not been done yet"
 WAITING_MERGE = "Needs the merged project with every real backend, and the final model"
 
 

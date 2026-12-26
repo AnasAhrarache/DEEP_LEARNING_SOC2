@@ -536,7 +536,7 @@
     "comparison": "precision",
     "label": "Qwen3-4B, base, FP16",
     "status": "not_run",
-    "reason": "The run on Kaggle has not been done yet",
+    "reason": "The run on a Tesla T4 (Kaggle or Colab) has not been done yet",
     "n": 0,
     "config": {
       "model": "Qwen/Qwen3-4B",
@@ -556,7 +556,7 @@
     "comparison": "precision",
     "label": "Qwen3-4B, base, INT8",
     "status": "not_run",
-    "reason": "The run on Kaggle has not been done yet",
+    "reason": "The run on a Tesla T4 (Kaggle or Colab) has not been done yet",
     "n": 0,
     "config": {
       "model": "Qwen/Qwen3-4B",
@@ -576,7 +576,7 @@
     "comparison": "precision",
     "label": "Qwen3-4B, base, INT4",
     "status": "not_run",
-    "reason": "The run on Kaggle has not been done yet",
+    "reason": "The run on a Tesla T4 (Kaggle or Colab) has not been done yet",
     "n": 0,
     "config": {
       "model": "Qwen/Qwen3-4B",
