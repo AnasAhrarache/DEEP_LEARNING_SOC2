@@ -8,6 +8,7 @@ from __future__ import annotations
 import pytest
 from fastapi.testclient import TestClient
 
+from cybersoc.agents.engine import Limits
 from cybersoc.api.app import create_app
 from cybersoc.api.config import PlatformSettings
 from cybersoc.rag.pipeline import clean_text, ingest
@@ -118,3 +119,34 @@ def test_no_action_does_not_keep_an_incident_open(connected):
     answer = client.post(f"/api/actions/{ticket['uid']}/reject", json={"comment": "Not needed"})
     assert answer.status_code == 200, answer.text
     assert client.get(f"/api/investigations/{view['id']}").json()["status"] == "completed"
+
+
+def test_the_limits_of_the_engine_can_be_set_in_the_env_file(connected, tmp_path, monkeypatch):
+    """Bug: the engine read only the environment, so its limits in .env had no effect and nothing said so."""
+    for name in ("CONTEXT_TOKENS", "MODEL_TIMEOUT_S", "RUN_TIMEOUT_S"):
+        monkeypatch.delenv(f"CYBERSOC_{name}", raising=False)
+    folder = tmp_path / "with_env"
+    folder.mkdir()
+    (folder / ".env").write_text("CYBERSOC_CONTEXT_TOKENS=4096\nCYBERSOC_RUN_TIMEOUT_S=1800\n")
+    monkeypatch.chdir(folder)
+    limits = Limits()
+    assert (limits.context_tokens, limits.model_timeout_s, limits.run_timeout_s) == (4096, 300, 1800)
+    monkeypatch.setenv("CYBERSOC_CONTEXT_TOKENS", "2048")
+    assert Limits().context_tokens == 2048
+
+
+def test_labels_never_reach_the_model_the_graph_or_the_interface(connected):
+    """The labels are in separate files. Even an alert that carries one by mistake must not give it away."""
+    runtime, client = connected
+    secret = "LABEL-7f3a"
+    service = client.app.state.investigations
+    alert = service._alerts[ALERT]
+    alert.metadata.update(label=secret, verdict=secret, acceptable_actions=secret)
+    view = _investigate(client)
+    prompts = "\n".join(m.content for _, messages in runtime.engine.model.calls for m in messages)
+    assert prompts and secret not in prompts
+    assert secret not in runtime.graph.neighbors(ALERT, depth=2, limit=40).model_dump_json()
+    assert secret not in str(view)
+    for path in ("/api/alerts", f"/api/alerts/{ALERT}", "/api/investigations", "/api/audit?limit=500", "/api/experiments"):
+        answer = client.get(path)
+        assert answer.status_code == 200 and secret not in answer.text, path

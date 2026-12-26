@@ -199,3 +199,30 @@ def test_prompt_starts_with_the_rules_and_wraps_the_logs():
 def test_the_repaired_answer_is_an_analysis(server):
     response = create_model_client(server.settings).generate(ASK, json_schema=SCHEMA)
     assert Analysis.model_validate_json(response.text).verdict.value == "benign"
+
+
+def test_a_repair_that_does_not_fit_keeps_the_first_answer(server):
+    """Found at the integration: the repair adds the answer to the prompt, and the server refused the longer prompt."""
+    server.refuse = lambda body: (400, "does not fit in the context") if len(body["messages"]) > 1 else None
+    server.answers = ["oops"]
+    response = create_model_client(server.settings).generate(ASK, json_schema=SCHEMA)
+    assert response.text == "oops"
+    assert response.metadata["schema_valid"] is False and response.metadata["repaired"] is False
+
+
+def test_a_prompt_that_is_too_long_does_not_switch_thinking_on(server):
+    client = create_model_client(server.settings)
+    server.refuse = lambda body: (400, "does not fit in the context")
+    with pytest.raises(ModelError, match="does not fit"):
+        client.generate(ASK)
+    server.refuse = lambda body: None
+    client.generate(ASK)
+    assert server.requests[-1]["reasoning_effort"] == "none"
+
+
+def test_the_time_limit_can_be_set_in_the_env_file(server, tmp_path, monkeypatch):
+    monkeypatch.delenv("CYBERSOC_MODEL_TIMEOUT_S", raising=False)
+    monkeypatch.chdir(tmp_path)
+    assert create_model_client(server.settings)._timeout_s == 300  # the default of the engine
+    (tmp_path / ".env").write_text("CYBERSOC_MODEL_TIMEOUT_S=600\n")
+    assert create_model_client(server.settings)._timeout_s == 600
