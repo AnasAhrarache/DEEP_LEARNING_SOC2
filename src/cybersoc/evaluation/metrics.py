@@ -55,7 +55,8 @@ def _evidence(alert: Alert, extra: Mapping[str, str]) -> tuple[str, dict[str, st
     head = "\n".join([alert.id, alert.source, alert.title, alert.description, *(e.id for e in alert.entities)])
     texts = {e.id: f"{e.id} {e.timestamp:%Y-%m-%d %H:%M:%S} {e.message} {json.dumps(e.fields, ensure_ascii=False)}"
              for e in alert.events}
-    return head, texts | dict(extra)
+    # The alert has an id in the prompt too. To cite it is vague, but it is not an invented id.
+    return head, {alert.id: head} | texts | dict(extra)
 
 
 # ---------- one row ----------
