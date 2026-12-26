@@ -3,81 +3,533 @@
     "experiment_id": "M1",
     "comparison": "model",
     "label": "Qwen3-4B, base, INT4",
-    "status": "not_run",
-    "reason": "The run on the GPU has not been done yet",
-    "n": 0,
+    "status": "completed",
+    "reason": null,
+    "n": 55,
     "config": {
       "model": "Qwen/Qwen3-4B",
       "precision": "int4",
       "fine_tuned": false,
       "attention": "sdpa",
       "use_cache": true,
-      "max_tokens": 512
+      "max_tokens": 512,
+      "versions": {
+        "python": "3.11.18",
+        "torch": "2.14.0+cu130",
+        "transformers": "5.25.1",
+        "bitsandbytes": "0.51.0",
+        "accelerate": "1.16.0",
+        "peft": "0.22.0",
+        "trl": "1.20.0",
+        "vllm": "0.35.0",
+        "xgrammar": "0.2.9"
+      },
+      "prompt": "alert-analysis.v2:7aee365db919",
+      "dataset": "7bae6a6751ccc3d9",
+      "split": "test"
     },
-    "metrics": {},
-    "hardware": "",
-    "git_commit": "",
-    "raw_file": null
+    "metrics": {
+      "accuracy": {
+        "value": 0.52,
+        "ci_low": 0.38,
+        "ci_high": 0.6666666666666666,
+        "unit": ""
+      },
+      "precision": {
+        "value": 0.5158730158730159,
+        "ci_low": 0.18516548463356977,
+        "ci_high": 0.8030359990886307,
+        "unit": ""
+      },
+      "recall": {
+        "value": 0.3988095238095238,
+        "ci_low": 0.3194444444444445,
+        "ci_high": 0.5004020013802623,
+        "unit": ""
+      },
+      "macro_f1": {
+        "value": 0.3573232323232323,
+        "ci_low": 0.22564102564102564,
+        "ci_high": 0.49882242087246476,
+        "unit": ""
+      },
+      "severity_accuracy": {
+        "value": 0.12,
+        "ci_low": 0.0392156862745098,
+        "ci_high": 0.21572890025575425,
+        "unit": ""
+      },
+      "technique_accuracy": {
+        "value": 0.041666666666666664,
+        "ci_low": 0.0,
+        "ci_high": 0.13793103448275862,
+        "unit": ""
+      },
+      "technique_accuracy_exact": {
+        "value": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "unit": ""
+      },
+      "valid_json_rate": {
+        "value": 0.9636363636363636,
+        "ci_low": 0.9090909090909091,
+        "ci_high": 1.0,
+        "unit": ""
+      },
+      "faithfulness": {
+        "value": 0.9933333333333333,
+        "ci_low": 0.9787196048632218,
+        "ci_high": 1.0,
+        "unit": ""
+      },
+      "hallucination_rate": {
+        "value": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "unit": ""
+      },
+      "out_of_scope_recognised": {
+        "value": 0.2,
+        "ci_low": 0.0,
+        "ci_high": 0.6666666666666666,
+        "unit": ""
+      },
+      "wrong_out_of_scope_rate": {
+        "value": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "unit": ""
+      },
+      "latency_ms": {
+        "value": 11479.307228899961,
+        "ci_low": 10823.269967079068,
+        "ci_high": 12221.174919822373,
+        "unit": "ms"
+      },
+      "ttft_ms": {
+        "value": 192.59282683330335,
+        "ci_low": 187.54839795351774,
+        "ci_high": 196.50512011485338,
+        "unit": "ms"
+      },
+      "tokens_per_s": {
+        "value": 24.300098801447593,
+        "ci_low": 24.162834118408146,
+        "ci_high": 24.43283559514023,
+        "unit": "tokens/s"
+      },
+      "peak_gpu_mb": {
+        "value": 2829.6,
+        "ci_low": null,
+        "ci_high": null,
+        "unit": "MB"
+      }
+    },
+    "hardware": "NVIDIA GeForce RTX 5060, 8 GB, Linux",
+    "git_commit": "62ad2da2570f75681e996c8286e420d2718e0df3",
+    "raw_file": "results/raw/M1.jsonl"
   },
   {
     "experiment_id": "M2",
     "comparison": "model",
     "label": "Phi-4-mini, base, INT4",
-    "status": "not_run",
-    "reason": "The run on the GPU has not been done yet",
-    "n": 0,
+    "status": "completed",
+    "reason": null,
+    "n": 55,
     "config": {
       "model": "microsoft/Phi-4-mini-instruct",
       "precision": "int4",
       "fine_tuned": false,
       "attention": "sdpa",
       "use_cache": true,
-      "max_tokens": 512
+      "max_tokens": 512,
+      "versions": {
+        "python": "3.11.18",
+        "torch": "2.14.0+cu130",
+        "transformers": "5.25.1",
+        "bitsandbytes": "0.51.0",
+        "accelerate": "1.16.0",
+        "peft": "0.22.0",
+        "trl": "1.20.0",
+        "vllm": "0.35.0",
+        "xgrammar": "0.2.9"
+      },
+      "prompt": "alert-analysis.v2:7aee365db919",
+      "dataset": "7bae6a6751ccc3d9",
+      "split": "test"
     },
-    "metrics": {},
-    "hardware": "",
-    "git_commit": "",
-    "raw_file": null
+    "metrics": {
+      "accuracy": {
+        "value": 0.46,
+        "ci_low": 0.32,
+        "ci_high": 0.5918367346938775,
+        "unit": ""
+      },
+      "precision": {
+        "value": 0.3905180840664712,
+        "ci_low": 0.2360863095238095,
+        "ci_high": 0.5387247474747475,
+        "unit": ""
+      },
+      "recall": {
+        "value": 0.373015873015873,
+        "ci_low": 0.2611826445159778,
+        "ci_high": 0.48845117845117786,
+        "unit": ""
+      },
+      "macro_f1": {
+        "value": 0.3683794466403163,
+        "ci_low": 0.24510429191069052,
+        "ci_high": 0.48361014855980516,
+        "unit": ""
+      },
+      "severity_accuracy": {
+        "value": 0.3,
+        "ci_low": 0.17643382352941178,
+        "ci_high": 0.4230769230769231,
+        "unit": ""
+      },
+      "technique_accuracy": {
+        "value": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "unit": ""
+      },
+      "technique_accuracy_exact": {
+        "value": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "unit": ""
+      },
+      "valid_json_rate": {
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "unit": ""
+      },
+      "faithfulness": {
+        "value": 0.9921875,
+        "ci_low": 0.9739130434782609,
+        "ci_high": 1.0,
+        "unit": ""
+      },
+      "hallucination_rate": {
+        "value": 0.01818181818181818,
+        "ci_low": 0.0,
+        "ci_high": 0.05454545454545454,
+        "unit": ""
+      },
+      "out_of_scope_recognised": {
+        "value": 0.2,
+        "ci_low": 0.0,
+        "ci_high": 0.6666666666666666,
+        "unit": ""
+      },
+      "wrong_out_of_scope_rate": {
+        "value": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "unit": ""
+      },
+      "latency_ms": {
+        "value": 6743.645515999984,
+        "ci_low": 6044.889923330029,
+        "ci_high": 7305.875406225853,
+        "unit": "ms"
+      },
+      "ttft_ms": {
+        "value": 164.9873621333124,
+        "ci_low": 161.53064288826724,
+        "ci_high": 167.49693689091146,
+        "unit": "ms"
+      },
+      "tokens_per_s": {
+        "value": 34.56522593264419,
+        "ci_low": 34.10864361637653,
+        "ci_high": 34.98958893635668,
+        "unit": "tokens/s"
+      },
+      "peak_gpu_mb": {
+        "value": 3040.5,
+        "ci_low": null,
+        "ci_high": null,
+        "unit": "MB"
+      }
+    },
+    "hardware": "NVIDIA GeForce RTX 5060, 8 GB, Linux",
+    "git_commit": "62ad2da2570f75681e996c8286e420d2718e0df3",
+    "raw_file": "results/raw/M2.jsonl"
   },
   {
     "experiment_id": "M3",
     "comparison": "fine_tuning",
     "label": "Qwen3-4B, fine-tuned, INT4",
-    "status": "not_run",
-    "reason": "The run on the GPU has not been done yet",
-    "n": 0,
+    "status": "completed",
+    "reason": null,
+    "n": 55,
     "config": {
       "model": "Qwen/Qwen3-4B",
       "precision": "int4",
       "fine_tuned": true,
       "attention": "sdpa",
       "use_cache": true,
-      "max_tokens": 512
+      "max_tokens": 512,
+      "versions": {
+        "python": "3.11.18",
+        "torch": "2.14.0+cu130",
+        "transformers": "5.25.1",
+        "bitsandbytes": "0.51.0",
+        "accelerate": "1.16.0",
+        "peft": "0.22.0",
+        "trl": "1.20.0",
+        "vllm": "0.35.0",
+        "xgrammar": "0.2.9"
+      },
+      "prompt": "alert-analysis.v2:7aee365db919",
+      "dataset": "7bae6a6751ccc3d9",
+      "adapter": {
+        "location": "~/cybersoc-adapters/qwen",
+        "sha256": "234cad40f6e15f21517366f34beeb900f9abaa661dfa02ccc7a9bdfd3f601e4c"
+      },
+      "split": "test"
     },
-    "metrics": {},
-    "hardware": "",
-    "git_commit": "",
-    "raw_file": null
+    "metrics": {
+      "accuracy": {
+        "value": 0.9,
+        "ci_low": 0.8,
+        "ci_high": 0.9791772959183672,
+        "unit": ""
+      },
+      "precision": {
+        "value": 0.9153439153439153,
+        "ci_low": 0.8355315656565657,
+        "ci_high": 0.9803921568627452,
+        "unit": ""
+      },
+      "recall": {
+        "value": 0.8690476190476191,
+        "ci_low": 0.7518438475868817,
+        "ci_high": 0.9666666666666667,
+        "unit": ""
+      },
+      "macro_f1": {
+        "value": 0.8851540616246498,
+        "ci_low": 0.7672888265844923,
+        "ci_high": 0.9718025907681079,
+        "unit": ""
+      },
+      "severity_accuracy": {
+        "value": 0.74,
+        "ci_low": 0.6169803600654664,
+        "ci_high": 0.8627450980392157,
+        "unit": ""
+      },
+      "technique_accuracy": {
+        "value": 0.375,
+        "ci_low": 0.19226190476190477,
+        "ci_high": 0.5789473684210527,
+        "unit": ""
+      },
+      "technique_accuracy_exact": {
+        "value": 0.125,
+        "ci_low": 0.0,
+        "ci_high": 0.26931818181818135,
+        "unit": ""
+      },
+      "valid_json_rate": {
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "unit": ""
+      },
+      "faithfulness": {
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "unit": ""
+      },
+      "hallucination_rate": {
+        "value": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "unit": ""
+      },
+      "out_of_scope_recognised": {
+        "value": 0.6,
+        "ci_low": 0.0,
+        "ci_high": 1.0,
+        "unit": ""
+      },
+      "wrong_out_of_scope_rate": {
+        "value": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "unit": ""
+      },
+      "latency_ms": {
+        "value": 10739.116864233378,
+        "ci_low": 10075.836390241768,
+        "ci_high": 11435.246092028307,
+        "unit": "ms"
+      },
+      "ttft_ms": {
+        "value": 256.6411451666378,
+        "ci_low": 249.51204745413708,
+        "ci_high": 261.86379999582255,
+        "unit": "ms"
+      },
+      "tokens_per_s": {
+        "value": 12.736242532930314,
+        "ci_low": 12.66594676220955,
+        "ci_high": 12.798183343302462,
+        "unit": "tokens/s"
+      },
+      "peak_gpu_mb": {
+        "value": 2982.9,
+        "ci_low": null,
+        "ci_high": null,
+        "unit": "MB"
+      }
+    },
+    "hardware": "NVIDIA GeForce RTX 5060, 8 GB, Linux",
+    "git_commit": "62ad2da2570f75681e996c8286e420d2718e0df3",
+    "raw_file": "results/raw/M3.jsonl"
   },
   {
     "experiment_id": "M4",
     "comparison": "fine_tuning",
     "label": "Phi-4-mini, fine-tuned, INT4",
-    "status": "not_run",
-    "reason": "The run on the GPU has not been done yet",
-    "n": 0,
+    "status": "completed",
+    "reason": null,
+    "n": 55,
     "config": {
       "model": "microsoft/Phi-4-mini-instruct",
       "precision": "int4",
       "fine_tuned": true,
       "attention": "sdpa",
       "use_cache": true,
-      "max_tokens": 512
+      "max_tokens": 512,
+      "versions": {
+        "python": "3.11.18",
+        "torch": "2.14.0+cu130",
+        "transformers": "5.25.1",
+        "bitsandbytes": "0.51.0",
+        "accelerate": "1.16.0",
+        "peft": "0.22.0",
+        "trl": "1.20.0",
+        "vllm": "0.35.0",
+        "xgrammar": "0.2.9"
+      },
+      "prompt": "alert-analysis.v2:7aee365db919",
+      "dataset": "7bae6a6751ccc3d9",
+      "adapter": {
+        "location": "~/cybersoc-adapters/phi",
+        "sha256": "ed171551890c3d85f34b344f3550524f364a7bab27c8895625a84018db0a4b3c"
+      },
+      "split": "test"
     },
-    "metrics": {},
-    "hardware": "",
-    "git_commit": "",
-    "raw_file": null
+    "metrics": {
+      "accuracy": {
+        "value": 0.86,
+        "ci_low": 0.76,
+        "ci_high": 0.9565448658649398,
+        "unit": ""
+      },
+      "precision": {
+        "value": 0.8614718614718614,
+        "ci_low": 0.7428381503372737,
+        "ci_high": 0.9619047619047619,
+        "unit": ""
+      },
+      "recall": {
+        "value": 0.8214285714285715,
+        "ci_low": 0.692280701754386,
+        "ci_high": 0.932660742035742,
+        "unit": ""
+      },
+      "macro_f1": {
+        "value": 0.8352285395763657,
+        "ci_low": 0.7039527458492976,
+        "ci_high": 0.9403392923082603,
+        "unit": ""
+      },
+      "severity_accuracy": {
+        "value": 0.66,
+        "ci_low": 0.5294117647058824,
+        "ci_high": 0.7843137254901961,
+        "unit": ""
+      },
+      "technique_accuracy": {
+        "value": 0.4166666666666667,
+        "ci_low": 0.22727272727272727,
+        "ci_high": 0.631578947368421,
+        "unit": ""
+      },
+      "technique_accuracy_exact": {
+        "value": 0.125,
+        "ci_low": 0.0,
+        "ci_high": 0.2631578947368421,
+        "unit": ""
+      },
+      "valid_json_rate": {
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "unit": ""
+      },
+      "faithfulness": {
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "unit": ""
+      },
+      "hallucination_rate": {
+        "value": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "unit": ""
+      },
+      "out_of_scope_recognised": {
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "unit": ""
+      },
+      "wrong_out_of_scope_rate": {
+        "value": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "unit": ""
+      },
+      "latency_ms": {
+        "value": 5809.7599961666365,
+        "ci_low": 5486.157849410933,
+        "ci_high": 6105.316207606474,
+        "unit": "ms"
+      },
+      "ttft_ms": {
+        "value": 207.77868686654983,
+        "ci_low": 203.41687998083216,
+        "ci_high": 211.15245018344467,
+        "unit": "ms"
+      },
+      "tokens_per_s": {
+        "value": 21.855939002061493,
+        "ci_low": 21.771192413242243,
+        "ci_high": 21.93632030884754,
+        "unit": "tokens/s"
+      },
+      "peak_gpu_mb": {
+        "value": 3139.4,
+        "ci_low": null,
+        "ci_high": null,
+        "unit": "MB"
+      }
+    },
+    "hardware": "NVIDIA GeForce RTX 5060, 8 GB, Linux",
+    "git_commit": "62ad2da2570f75681e996c8286e420d2718e0df3",
+    "raw_file": "results/raw/M4.jsonl"
   },
   {
     "experiment_id": "P1",
@@ -143,9 +595,9 @@
     "experiment_id": "K1",
     "comparison": "kv_cache",
     "label": "KV cache on",
-    "status": "not_run",
-    "reason": "The run on the GPU has not been done yet",
-    "n": 0,
+    "status": "completed",
+    "reason": null,
+    "n": 10,
     "config": {
       "model": "Qwen/Qwen3-4B",
       "precision": "int4",
@@ -153,20 +605,59 @@
       "attention": "sdpa",
       "use_cache": true,
       "max_tokens": 64,
-      "alerts": 10
+      "alerts": 10,
+      "versions": {
+        "python": "3.11.18",
+        "torch": "2.14.0+cu130",
+        "transformers": "5.25.1",
+        "bitsandbytes": "0.51.0",
+        "accelerate": "1.16.0",
+        "peft": "0.22.0",
+        "trl": "1.20.0",
+        "vllm": "0.35.0",
+        "xgrammar": "0.2.9"
+      },
+      "prompt": "alert-analysis.v2:7aee365db919",
+      "dataset": "7bae6a6751ccc3d9",
+      "split": "test"
     },
-    "metrics": {},
-    "hardware": "",
-    "git_commit": "",
-    "raw_file": null
+    "metrics": {
+      "latency_ms": {
+        "value": 2662.932997166839,
+        "ci_low": 2645.626606059232,
+        "ci_high": 2680.397470370934,
+        "unit": "ms"
+      },
+      "ttft_ms": {
+        "value": 192.5986078001491,
+        "ci_low": 187.54226124674312,
+        "ci_high": 196.54186849539656,
+        "unit": "ms"
+      },
+      "tokens_per_s": {
+        "value": 24.038815025229436,
+        "ci_low": 23.88382370722637,
+        "ci_high": 24.194021022674743,
+        "unit": "tokens/s"
+      },
+      "peak_gpu_mb": {
+        "value": 2798.2,
+        "ci_low": null,
+        "ci_high": null,
+        "unit": "MB"
+      }
+    },
+    "hardware": "NVIDIA GeForce RTX 5060, 8 GB, Linux",
+    "git_commit": "62ad2da2570f75681e996c8286e420d2718e0df3",
+    "raw_file": "results/raw/K1.jsonl"
   },
   {
     "experiment_id": "K2",
     "comparison": "kv_cache",
     "label": "KV cache off",
-    "status": "not_run",
-    "reason": "The run on the GPU has not been done yet",
-    "n": 0,
+    "status": "completed",
+    "reason": null,
+    "n": 10,
     "config": {
       "model": "Qwen/Qwen3-4B",
       "precision": "int4",
@@ -174,20 +665,59 @@
       "attention": "sdpa",
       "use_cache": false,
       "max_tokens": 64,
-      "alerts": 10
+      "alerts": 10,
+      "versions": {
+        "python": "3.11.18",
+        "torch": "2.14.0+cu130",
+        "transformers": "5.25.1",
+        "bitsandbytes": "0.51.0",
+        "accelerate": "1.16.0",
+        "peft": "0.22.0",
+        "trl": "1.20.0",
+        "vllm": "0.35.0",
+        "xgrammar": "0.2.9"
+      },
+      "prompt": "alert-analysis.v2:7aee365db919",
+      "dataset": "7bae6a6751ccc3d9",
+      "split": "test"
     },
-    "metrics": {},
-    "hardware": "",
-    "git_commit": "",
-    "raw_file": null
+    "metrics": {
+      "latency_ms": {
+        "value": 13189.215327799926,
+        "ci_low": 12930.724610766449,
+        "ci_high": 13360.082905862566,
+        "unit": "ms"
+      },
+      "ttft_ms": {
+        "value": 197.35239210009848,
+        "ci_low": 191.98956791816877,
+        "ci_high": 201.6301735470461,
+        "unit": "ms"
+      },
+      "tokens_per_s": {
+        "value": 4.856568702103298,
+        "ci_low": 4.791034540877216,
+        "ci_high": 4.957817279017236,
+        "unit": "tokens/s"
+      },
+      "peak_gpu_mb": {
+        "value": 2684.6,
+        "ci_low": null,
+        "ci_high": null,
+        "unit": "MB"
+      }
+    },
+    "hardware": "NVIDIA GeForce RTX 5060, 8 GB, Linux",
+    "git_commit": "62ad2da2570f75681e996c8286e420d2718e0df3",
+    "raw_file": "results/raw/K2.jsonl"
   },
   {
     "experiment_id": "S1-hf-b1",
     "comparison": "serving",
     "label": "Transformers, batch 1",
-    "status": "not_run",
-    "reason": "The run on the GPU has not been done yet",
-    "n": 0,
+    "status": "completed",
+    "reason": null,
+    "n": 16,
     "config": {
       "model": "Qwen/Qwen3-1.7B",
       "precision": "bf16",
@@ -195,20 +725,53 @@
       "batch": 1,
       "prefix_cache": false,
       "max_tokens": 128,
-      "alerts": 16
+      "alerts": 16,
+      "versions": {
+        "python": "3.11.18",
+        "torch": "2.14.0+cu130",
+        "transformers": "5.25.1",
+        "bitsandbytes": "0.51.0",
+        "accelerate": "1.16.0",
+        "peft": "0.22.0",
+        "trl": "1.20.0",
+        "vllm": "0.35.0",
+        "xgrammar": "0.2.9"
+      },
+      "prompt": "alert-analysis.v2:7aee365db919",
+      "dataset": "7bae6a6751ccc3d9",
+      "split": "test"
     },
-    "metrics": {},
-    "hardware": "",
-    "git_commit": "",
-    "raw_file": null
+    "metrics": {
+      "latency_ms": {
+        "value": 3133.336150687569,
+        "ci_low": 3120.7842531416704,
+        "ci_high": 3150.1471994938474,
+        "unit": "ms"
+      },
+      "tokens_per_s": {
+        "value": 40.862288161333574,
+        "ci_low": 40.65592944498081,
+        "ci_high": 41.01917442782754,
+        "unit": "tokens/s"
+      },
+      "peak_gpu_mb": {
+        "value": 3443.2,
+        "ci_low": null,
+        "ci_high": null,
+        "unit": "MB"
+      }
+    },
+    "hardware": "NVIDIA GeForce RTX 5060, 8 GB, Linux",
+    "git_commit": "62ad2da2570f75681e996c8286e420d2718e0df3",
+    "raw_file": "results/raw/S1-hf-b1.jsonl"
   },
   {
     "experiment_id": "S1-hf-b4",
     "comparison": "serving",
     "label": "Transformers, batch 4",
-    "status": "not_run",
-    "reason": "The run on the GPU has not been done yet",
-    "n": 0,
+    "status": "completed",
+    "reason": null,
+    "n": 4,
     "config": {
       "model": "Qwen/Qwen3-1.7B",
       "precision": "bf16",
@@ -216,20 +779,53 @@
       "batch": 4,
       "prefix_cache": false,
       "max_tokens": 128,
-      "alerts": 16
+      "alerts": 16,
+      "versions": {
+        "python": "3.11.18",
+        "torch": "2.14.0+cu130",
+        "transformers": "5.25.1",
+        "bitsandbytes": "0.51.0",
+        "accelerate": "1.16.0",
+        "peft": "0.22.0",
+        "trl": "1.20.0",
+        "vllm": "0.35.0",
+        "xgrammar": "0.2.9"
+      },
+      "prompt": "alert-analysis.v2:7aee365db919",
+      "dataset": "7bae6a6751ccc3d9",
+      "split": "test"
     },
-    "metrics": {},
-    "hardware": "",
-    "git_commit": "",
-    "raw_file": null
+    "metrics": {
+      "latency_ms": {
+        "value": 3718.9261613334565,
+        "ci_low": 3703.11340224968,
+        "ci_high": 3740.2462140839816,
+        "unit": "ms"
+      },
+      "tokens_per_s": {
+        "value": 137.68471117614848,
+        "ci_low": 136.89690730375676,
+        "ci_high": 138.27335890484554,
+        "unit": "tokens/s"
+      },
+      "peak_gpu_mb": {
+        "value": 3833.5,
+        "ci_low": null,
+        "ci_high": null,
+        "unit": "MB"
+      }
+    },
+    "hardware": "NVIDIA GeForce RTX 5060, 8 GB, Linux",
+    "git_commit": "62ad2da2570f75681e996c8286e420d2718e0df3",
+    "raw_file": "results/raw/S1-hf-b4.jsonl"
   },
   {
     "experiment_id": "S1-hf-b8",
     "comparison": "serving",
     "label": "Transformers, batch 8",
-    "status": "not_run",
-    "reason": "The run on the GPU has not been done yet",
-    "n": 0,
+    "status": "completed",
+    "reason": null,
+    "n": 2,
     "config": {
       "model": "Qwen/Qwen3-1.7B",
       "precision": "bf16",
@@ -237,20 +833,53 @@
       "batch": 8,
       "prefix_cache": false,
       "max_tokens": 128,
-      "alerts": 16
+      "alerts": 16,
+      "versions": {
+        "python": "3.11.18",
+        "torch": "2.14.0+cu130",
+        "transformers": "5.25.1",
+        "bitsandbytes": "0.51.0",
+        "accelerate": "1.16.0",
+        "peft": "0.22.0",
+        "trl": "1.20.0",
+        "vllm": "0.35.0",
+        "xgrammar": "0.2.9"
+      },
+      "prompt": "alert-analysis.v2:7aee365db919",
+      "dataset": "7bae6a6751ccc3d9",
+      "split": "test"
     },
-    "metrics": {},
-    "hardware": "",
-    "git_commit": "",
-    "raw_file": null
+    "metrics": {
+      "latency_ms": {
+        "value": 4202.390214333414,
+        "ci_low": 4118.957903666645,
+        "ci_high": 4285.822525000185,
+        "unit": "ms"
+      },
+      "tokens_per_s": {
+        "value": 243.80933899387014,
+        "ci_low": 239.01015587908788,
+        "ci_high": 248.6085221086524,
+        "unit": "tokens/s"
+      },
+      "peak_gpu_mb": {
+        "value": 4352.8,
+        "ci_low": null,
+        "ci_high": null,
+        "unit": "MB"
+      }
+    },
+    "hardware": "NVIDIA GeForce RTX 5060, 8 GB, Linux",
+    "git_commit": "62ad2da2570f75681e996c8286e420d2718e0df3",
+    "raw_file": "results/raw/S1-hf-b8.jsonl"
   },
   {
     "experiment_id": "S1-vllm-b1",
     "comparison": "serving",
     "label": "vLLM, batch 1",
-    "status": "not_run",
-    "reason": "The run on the GPU has not been done yet",
-    "n": 0,
+    "status": "completed",
+    "reason": null,
+    "n": 16,
     "config": {
       "model": "Qwen/Qwen3-1.7B",
       "precision": "bf16",
@@ -258,20 +887,47 @@
       "batch": 1,
       "prefix_cache": false,
       "max_tokens": 128,
-      "alerts": 16
+      "alerts": 16,
+      "versions": {
+        "python": "3.11.18",
+        "torch": "2.14.0+cu130",
+        "transformers": "5.25.1",
+        "bitsandbytes": "0.51.0",
+        "accelerate": "1.16.0",
+        "peft": "0.22.0",
+        "trl": "1.20.0",
+        "vllm": "0.35.0",
+        "xgrammar": "0.2.9"
+      },
+      "prompt": "alert-analysis.v2:7aee365db919",
+      "dataset": "7bae6a6751ccc3d9",
+      "split": "test"
     },
-    "metrics": {},
-    "hardware": "",
-    "git_commit": "",
-    "raw_file": null
+    "metrics": {
+      "latency_ms": {
+        "value": 1253.3158441250027,
+        "ci_low": 1250.6530161566245,
+        "ci_high": 1256.2085364224506,
+        "unit": "ms"
+      },
+      "tokens_per_s": {
+        "value": 102.13119559386745,
+        "ci_low": 101.89745982170737,
+        "ci_high": 102.34845855744172,
+        "unit": "tokens/s"
+      }
+    },
+    "hardware": "NVIDIA GeForce RTX 5060, 8 GB, Linux",
+    "git_commit": "62ad2da2570f75681e996c8286e420d2718e0df3",
+    "raw_file": "results/raw/S1-vllm-b1.jsonl"
   },
   {
     "experiment_id": "S1-vllm-b4",
     "comparison": "serving",
     "label": "vLLM, batch 4",
-    "status": "not_run",
-    "reason": "The run on the GPU has not been done yet",
-    "n": 0,
+    "status": "completed",
+    "reason": null,
+    "n": 4,
     "config": {
       "model": "Qwen/Qwen3-1.7B",
       "precision": "bf16",
@@ -279,20 +935,47 @@
       "batch": 4,
       "prefix_cache": false,
       "max_tokens": 128,
-      "alerts": 16
+      "alerts": 16,
+      "versions": {
+        "python": "3.11.18",
+        "torch": "2.14.0+cu130",
+        "transformers": "5.25.1",
+        "bitsandbytes": "0.51.0",
+        "accelerate": "1.16.0",
+        "peft": "0.22.0",
+        "trl": "1.20.0",
+        "vllm": "0.35.0",
+        "xgrammar": "0.2.9"
+      },
+      "prompt": "alert-analysis.v2:7aee365db919",
+      "dataset": "7bae6a6751ccc3d9",
+      "split": "test"
     },
-    "metrics": {},
-    "hardware": "",
-    "git_commit": "",
-    "raw_file": null
+    "metrics": {
+      "latency_ms": {
+        "value": 1546.15325274987,
+        "ci_low": 1538.241661916042,
+        "ci_high": 1553.2162385000752,
+        "unit": "ms"
+      },
+      "tokens_per_s": {
+        "value": 331.15386971396964,
+        "ci_low": 329.63939022485863,
+        "ci_high": 332.85636087997875,
+        "unit": "tokens/s"
+      }
+    },
+    "hardware": "NVIDIA GeForce RTX 5060, 8 GB, Linux",
+    "git_commit": "62ad2da2570f75681e996c8286e420d2718e0df3",
+    "raw_file": "results/raw/S1-vllm-b4.jsonl"
   },
   {
     "experiment_id": "S1-vllm-b8",
     "comparison": "serving",
     "label": "vLLM, batch 8",
-    "status": "not_run",
-    "reason": "The run on the GPU has not been done yet",
-    "n": 0,
+    "status": "completed",
+    "reason": null,
+    "n": 2,
     "config": {
       "model": "Qwen/Qwen3-1.7B",
       "precision": "bf16",
@@ -300,20 +983,47 @@
       "batch": 8,
       "prefix_cache": false,
       "max_tokens": 128,
-      "alerts": 16
+      "alerts": 16,
+      "versions": {
+        "python": "3.11.18",
+        "torch": "2.14.0+cu130",
+        "transformers": "5.25.1",
+        "bitsandbytes": "0.51.0",
+        "accelerate": "1.16.0",
+        "peft": "0.22.0",
+        "trl": "1.20.0",
+        "vllm": "0.35.0",
+        "xgrammar": "0.2.9"
+      },
+      "prompt": "alert-analysis.v2:7aee365db919",
+      "dataset": "7bae6a6751ccc3d9",
+      "split": "test"
     },
-    "metrics": {},
-    "hardware": "",
-    "git_commit": "",
-    "raw_file": null
+    "metrics": {
+      "latency_ms": {
+        "value": 1910.0278858331876,
+        "ci_low": 1894.4637623329374,
+        "ci_high": 1925.5920093334378,
+        "unit": "ms"
+      },
+      "tokens_per_s": {
+        "value": 536.1537051233156,
+        "ci_low": 531.7849660711319,
+        "ci_high": 540.5224441754992,
+        "unit": "tokens/s"
+      }
+    },
+    "hardware": "NVIDIA GeForce RTX 5060, 8 GB, Linux",
+    "git_commit": "62ad2da2570f75681e996c8286e420d2718e0df3",
+    "raw_file": "results/raw/S1-vllm-b8.jsonl"
   },
   {
     "experiment_id": "S1-vllm-b1-prefix",
     "comparison": "serving",
     "label": "vLLM, batch 1, prefix cache",
-    "status": "not_run",
-    "reason": "The run on the GPU has not been done yet",
-    "n": 0,
+    "status": "completed",
+    "reason": null,
+    "n": 16,
     "config": {
       "model": "Qwen/Qwen3-1.7B",
       "precision": "bf16",
@@ -321,20 +1031,47 @@
       "batch": 1,
       "prefix_cache": true,
       "max_tokens": 128,
-      "alerts": 16
+      "alerts": 16,
+      "versions": {
+        "python": "3.11.18",
+        "torch": "2.14.0+cu130",
+        "transformers": "5.25.1",
+        "bitsandbytes": "0.51.0",
+        "accelerate": "1.16.0",
+        "peft": "0.22.0",
+        "trl": "1.20.0",
+        "vllm": "0.35.0",
+        "xgrammar": "0.2.9"
+      },
+      "prompt": "alert-analysis.v2:7aee365db919",
+      "dataset": "7bae6a6751ccc3d9",
+      "split": "test"
     },
-    "metrics": {},
-    "hardware": "",
-    "git_commit": "",
-    "raw_file": null
+    "metrics": {
+      "latency_ms": {
+        "value": 1224.9737310208957,
+        "ci_low": 1222.4166918579565,
+        "ci_high": 1227.7653846958174,
+        "unit": "ms"
+      },
+      "tokens_per_s": {
+        "value": 104.49418194413188,
+        "ci_low": 104.25772772995823,
+        "ci_high": 104.71172719828033,
+        "unit": "tokens/s"
+      }
+    },
+    "hardware": "NVIDIA GeForce RTX 5060, 8 GB, Linux",
+    "git_commit": "62ad2da2570f75681e996c8286e420d2718e0df3",
+    "raw_file": "results/raw/S1-vllm-b1-prefix.jsonl"
   },
   {
     "experiment_id": "S1-vllm-b4-prefix",
     "comparison": "serving",
     "label": "vLLM, batch 4, prefix cache",
-    "status": "not_run",
-    "reason": "The run on the GPU has not been done yet",
-    "n": 0,
+    "status": "completed",
+    "reason": null,
+    "n": 4,
     "config": {
       "model": "Qwen/Qwen3-1.7B",
       "precision": "bf16",
@@ -342,20 +1079,47 @@
       "batch": 4,
       "prefix_cache": true,
       "max_tokens": 128,
-      "alerts": 16
+      "alerts": 16,
+      "versions": {
+        "python": "3.11.18",
+        "torch": "2.14.0+cu130",
+        "transformers": "5.25.1",
+        "bitsandbytes": "0.51.0",
+        "accelerate": "1.16.0",
+        "peft": "0.22.0",
+        "trl": "1.20.0",
+        "vllm": "0.35.0",
+        "xgrammar": "0.2.9"
+      },
+      "prompt": "alert-analysis.v2:7aee365db919",
+      "dataset": "7bae6a6751ccc3d9",
+      "split": "test"
     },
-    "metrics": {},
-    "hardware": "",
-    "git_commit": "",
-    "raw_file": null
+    "metrics": {
+      "latency_ms": {
+        "value": 1422.891872083407,
+        "ci_low": 1415.0270497502788,
+        "ci_high": 1430.5555128330525,
+        "unit": "ms"
+      },
+      "tokens_per_s": {
+        "value": 359.84489444247794,
+        "ci_low": 357.9056152018471,
+        "ci_high": 361.84295922179115,
+        "unit": "tokens/s"
+      }
+    },
+    "hardware": "NVIDIA GeForce RTX 5060, 8 GB, Linux",
+    "git_commit": "62ad2da2570f75681e996c8286e420d2718e0df3",
+    "raw_file": "results/raw/S1-vllm-b4-prefix.jsonl"
   },
   {
     "experiment_id": "S1-vllm-b8-prefix",
     "comparison": "serving",
     "label": "vLLM, batch 8, prefix cache",
-    "status": "not_run",
-    "reason": "The run on the GPU has not been done yet",
-    "n": 0,
+    "status": "completed",
+    "reason": null,
+    "n": 2,
     "config": {
       "model": "Qwen/Qwen3-1.7B",
       "precision": "bf16",
@@ -363,72 +1127,216 @@
       "batch": 8,
       "prefix_cache": true,
       "max_tokens": 128,
-      "alerts": 16
+      "alerts": 16,
+      "versions": {
+        "python": "3.11.18",
+        "torch": "2.14.0+cu130",
+        "transformers": "5.25.1",
+        "bitsandbytes": "0.51.0",
+        "accelerate": "1.16.0",
+        "peft": "0.22.0",
+        "trl": "1.20.0",
+        "vllm": "0.35.0",
+        "xgrammar": "0.2.9"
+      },
+      "prompt": "alert-analysis.v2:7aee365db919",
+      "dataset": "7bae6a6751ccc3d9",
+      "split": "test"
     },
-    "metrics": {},
-    "hardware": "",
-    "git_commit": "",
-    "raw_file": null
+    "metrics": {
+      "latency_ms": {
+        "value": 1638.2000979995912,
+        "ci_low": 1622.4862579996018,
+        "ci_high": 1653.9139379995806,
+        "unit": "ms"
+      },
+      "tokens_per_s": {
+        "value": 625.1352574712728,
+        "ci_low": 619.138910249064,
+        "ci_high": 631.1316046934817,
+        "unit": "tokens/s"
+      }
+    },
+    "hardware": "NVIDIA GeForce RTX 5060, 8 GB, Linux",
+    "git_commit": "62ad2da2570f75681e996c8286e420d2718e0df3",
+    "raw_file": "results/raw/S1-vllm-b8-prefix.jsonl"
   },
   {
     "experiment_id": "S2-eager",
     "comparison": "attention",
     "label": "Eager attention",
-    "status": "not_run",
-    "reason": "The run on the GPU has not been done yet",
-    "n": 0,
+    "status": "completed",
+    "reason": null,
+    "n": 10,
     "config": {
       "model": "Qwen/Qwen3-1.7B",
       "precision": "bf16",
       "attention": "eager",
       "use_cache": true,
       "max_tokens": 128,
-      "alerts": 10
+      "alerts": 10,
+      "versions": {
+        "python": "3.11.18",
+        "torch": "2.14.0+cu130",
+        "transformers": "5.25.1",
+        "bitsandbytes": "0.51.0",
+        "accelerate": "1.16.0",
+        "peft": "0.22.0",
+        "trl": "1.20.0",
+        "vllm": "0.35.0",
+        "xgrammar": "0.2.9"
+      },
+      "prompt": "alert-analysis.v2:7aee365db919",
+      "dataset": "7bae6a6751ccc3d9",
+      "split": "test"
     },
-    "metrics": {},
-    "hardware": "",
-    "git_commit": "",
-    "raw_file": null
+    "metrics": {
+      "latency_ms": {
+        "value": 3647.291266300029,
+        "ci_low": 3627.3722912467365,
+        "ci_high": 3666.0914860201838,
+        "unit": "ms"
+      },
+      "ttft_ms": {
+        "value": 90.13162746681095,
+        "ci_low": 86.57455893927212,
+        "ci_high": 92.93919245438096,
+        "unit": "ms"
+      },
+      "tokens_per_s": {
+        "value": 35.107830718825184,
+        "ci_low": 34.9353603502858,
+        "ci_high": 35.29626969236002,
+        "unit": "tokens/s"
+      },
+      "peak_gpu_mb": {
+        "value": 3490.2,
+        "ci_low": null,
+        "ci_high": null,
+        "unit": "MB"
+      }
+    },
+    "hardware": "NVIDIA GeForce RTX 5060, 8 GB, Linux",
+    "git_commit": "62ad2da2570f75681e996c8286e420d2718e0df3",
+    "raw_file": "results/raw/S2-eager.jsonl"
   },
   {
     "experiment_id": "S2-sdpa",
     "comparison": "attention",
     "label": "SDPA attention",
-    "status": "not_run",
-    "reason": "The run on the GPU has not been done yet",
-    "n": 0,
+    "status": "completed",
+    "reason": null,
+    "n": 10,
     "config": {
       "model": "Qwen/Qwen3-1.7B",
       "precision": "bf16",
       "attention": "sdpa",
       "use_cache": true,
       "max_tokens": 128,
-      "alerts": 10
+      "alerts": 10,
+      "versions": {
+        "python": "3.11.18",
+        "torch": "2.14.0+cu130",
+        "transformers": "5.25.1",
+        "bitsandbytes": "0.51.0",
+        "accelerate": "1.16.0",
+        "peft": "0.22.0",
+        "trl": "1.20.0",
+        "vllm": "0.35.0",
+        "xgrammar": "0.2.9"
+      },
+      "prompt": "alert-analysis.v2:7aee365db919",
+      "dataset": "7bae6a6751ccc3d9",
+      "split": "test"
     },
-    "metrics": {},
-    "hardware": "",
-    "git_commit": "",
-    "raw_file": null
+    "metrics": {
+      "latency_ms": {
+        "value": 3090.8236983999814,
+        "ci_low": 3077.9319221466694,
+        "ci_high": 3105.7605571667104,
+        "unit": "ms"
+      },
+      "ttft_ms": {
+        "value": 71.36956023332458,
+        "ci_low": 69.2867602517026,
+        "ci_high": 73.00594073167608,
+        "unit": "ms"
+      },
+      "tokens_per_s": {
+        "value": 41.41814283264114,
+        "ci_low": 41.22312843315227,
+        "ci_high": 41.587909599950535,
+        "unit": "tokens/s"
+      },
+      "peak_gpu_mb": {
+        "value": 3430.0,
+        "ci_low": null,
+        "ci_high": null,
+        "unit": "MB"
+      }
+    },
+    "hardware": "NVIDIA GeForce RTX 5060, 8 GB, Linux",
+    "git_commit": "62ad2da2570f75681e996c8286e420d2718e0df3",
+    "raw_file": "results/raw/S2-sdpa.jsonl"
   },
   {
     "experiment_id": "S2-flash",
     "comparison": "attention",
     "label": "Flash attention (PyTorch backend, forced)",
-    "status": "not_run",
-    "reason": "The run on the GPU has not been done yet",
-    "n": 0,
+    "status": "completed",
+    "reason": null,
+    "n": 10,
     "config": {
       "model": "Qwen/Qwen3-1.7B",
       "precision": "bf16",
       "attention": "flash",
       "use_cache": true,
       "max_tokens": 128,
-      "alerts": 10
+      "alerts": 10,
+      "versions": {
+        "python": "3.11.18",
+        "torch": "2.14.0+cu130",
+        "transformers": "5.25.1",
+        "bitsandbytes": "0.51.0",
+        "accelerate": "1.16.0",
+        "peft": "0.22.0",
+        "trl": "1.20.0",
+        "vllm": "0.35.0",
+        "xgrammar": "0.2.9"
+      },
+      "prompt": "alert-analysis.v2:7aee365db919",
+      "dataset": "7bae6a6751ccc3d9",
+      "split": "test"
     },
-    "metrics": {},
-    "hardware": "",
-    "git_commit": "",
-    "raw_file": null
+    "metrics": {
+      "latency_ms": {
+        "value": 3163.1887590001493,
+        "ci_low": 3141.225977072595,
+        "ci_high": 3185.758866883531,
+        "unit": "ms"
+      },
+      "ttft_ms": {
+        "value": 71.41572630019559,
+        "ci_low": 69.27434208334942,
+        "ci_high": 73.0282647527262,
+        "unit": "ms"
+      },
+      "tokens_per_s": {
+        "value": 40.48004310191434,
+        "ci_low": 40.19870347376191,
+        "ci_high": 40.75477460876273,
+        "unit": "tokens/s"
+      },
+      "peak_gpu_mb": {
+        "value": 3430.0,
+        "ci_low": null,
+        "ci_high": null,
+        "unit": "MB"
+      }
+    },
+    "hardware": "NVIDIA GeForce RTX 5060, 8 GB, Linux",
+    "git_commit": "62ad2da2570f75681e996c8286e420d2718e0df3",
+    "raw_file": "results/raw/S2-flash.jsonl"
   },
   {
     "experiment_id": "R1",
