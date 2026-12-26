@@ -47,11 +47,16 @@ fine-tuned model was not used: its adapter is only on the computer of Person 1.
 | A repair request too long for the server lost the first answer and failed the investigation | The first answer is kept and marked | `tests/models` |
 | One refused request removed the "no thinking" fields until the restart | Removed only when the request works without them | `tests/models` |
 | Repairs made by the client were not in the metadata of the investigation | Added to `repairs` | `tests/integration` |
+| A fresh clone silently used the small subset of the knowledge base | The setup imports the complete data, and the index command warns | checked in a fresh clone |
 | Scores without a unit filled the bars of the dashboard | Fixed scale from 0 to 1 | `dashboard.test.tsx` |
 | The Experiments page failed without `Map.groupBy` (Node 20, older browsers) | Own function | `dashboard.test.tsx` |
 
 ## For the next parts
 
+- **Complete knowledge base.** Git holds only 135 public documents. Without `import_data.py`, the application works but
+  lacks documents that the labels expect. `setup.ps1` now runs the import, and `build_index.py` warns when it is missing.
+  On Linux or WSL, run `scripts/knowledge/import_data.py` and then `build_index.py` yourself. Before R1 to R4, check that
+  the index has about 4,600 documents (4,624 here), and keep `data/knowledge/full/manifest.json` with the results.
 - **Technique ids.** Some training labels use `T1562.002` and `T1562.004`. The ATT&CK version in our knowledge base does
   not have them: it has `T1685` and `T1686` instead. A model that learned the old ids cannot find them in the RAG. Do not
   change the labels after seeing test results; say it in the limits.
