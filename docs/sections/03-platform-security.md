@@ -7,10 +7,10 @@ The application shows alerts, runs investigations, and lets a human approve a re
 ## 1. Start
 
 ```powershell
-.\scripts\platform\setup.ps1   # once: packages, dashboard, demo accounts, sandbox image, .env
-.\scripts\platform\start.ps1   # http://127.0.0.1:8000
-.\scripts\platform\stop.ps1
-.\scripts\platform\test.ps1    # every check; -SkipDocker without Docker Desktop
+.\setup.ps1   # once: packages, .env, knowledge index, dashboard, demo accounts, sandbox image
+.\start.ps1   # http://127.0.0.1:8000
+.\stop.ps1
+.\test.ps1    # every check; -SkipDocker without Docker Desktop
 ```
 
 The passwords of the accounts `analyst` and `approver` are random. They are in `var/demo_accounts.json`,
