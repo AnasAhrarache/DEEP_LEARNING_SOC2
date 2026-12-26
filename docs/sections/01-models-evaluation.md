@@ -161,12 +161,12 @@ in `results/charts/`. The numbers below come from these files.
 | ID | Weights | Accuracy | Macro F1 | Valid JSON | Tokens/s | Peak memory |
 |---|---|---|---|---|---|---|
 | P1 | FP16 | 0.54 | 0.36 [0.24, 0.50] | 1.00 | 16.0 | 8,128 MB |
-| P2 | INT8 | 0.56 | 0.41 [0.25, 0.56] | 1.00 | 5.3 | 4,672 MB |
+| P2 | INT8 | 0.56 | 0.40 [0.25, 0.56] | 1.00 | 5.3 | 4,672 MB |
 | P3 | INT4 (NF4) | 0.52 | 0.36 [0.23, 0.50] | 0.96 | 13.2 | 3,014 MB |
 
 - **No quality difference is supported** between the three. With 55 alerts, a small loss could stay hidden.
-- **INT4 needs 63% less memory than FP16** and is 17% slower. It is the only one that leaves enough room for the
-  documents on a card with 8 GB, so the application uses it.
+- **INT4 needs 63% less memory than FP16** and is 17% slower. It leaves the most room for the documents on a card
+  with 8 GB, so the application uses it.
 - **INT8 is the slowest**, 3 times slower than FP16, because bitsandbytes converts the values at each step.
 - **Repeat:** P1 and P3 also ran on a T4 of Google Colab with newer libraries (`results/repeat_colab/`). The accuracy
   and macro F1 are the same, and 47 and 53 of the 55 answers are identical word for word. The speeds differ by up to 9%.
