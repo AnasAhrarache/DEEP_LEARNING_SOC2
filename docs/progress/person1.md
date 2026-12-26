@@ -1,21 +1,41 @@
 # Person 1 progress — Models & Evaluation
 
-## Status: not started
+## Status on 26 December 2026: M1 to M4, P1 to P3, K1, K2, S1 and S2 done; the pipeline experiments remain
 
 ## Phases
 
-- [ ] Phase 1: Set up environment, install GPU dependencies, verify Ollama baseline
-- [ ] Phase 2: Implement `ModelClient` real version (`cybersoc.models.factory`)
-- [ ] Phase 3: Run model comparison experiment (Qwen3-4B vs Phi-4-mini)
-- [ ] Phase 4: Fine-tuning (LoRA/QLoRA)
-- [ ] Phase 5: Evaluation and results (`results/results_summary.json`)
-- [ ] Phase 6: LLMOps (MLflow tracking)
-- [ ] Phase 7: Tests and documentation
+- [x] Dataset: 653 training, 55 validation and 55 test alerts, with contract and leakage checks
+- [x] Model client, tested with a fake server
+- [x] Server, training script and experiment scripts: all run on the GPU
+- [x] Metrics, report command, charts, MLflow tracking
+- [x] Pipeline runner for R1 to R4 and A1, tested on mocks
+- [x] Kaggle kernel for P1 to P3, also as a Colab notebook
+- [x] Machine check (`scripts/models/machine_check.py`), then its result in the section document
+- [x] Smoke test of the server with one real alert
+- [x] M1 and M2, on the test and validation sets
+- [x] Fine-tuning of both models, then M3 and M4
+- [x] P1, P2 and P3 on Kaggle, with P1 and P3 repeated on Colab
+- [x] K1, K2, S1 and S2
+- [x] Results and choice of the final model in the section document
+- [ ] After the merge: R1 to R4 and A1
+
+## Next step
+
+After the merge, run R1 to R4 and A1 with the fine-tuned Qwen (M3).
+
+## Notes
+
+- The Transformers server uses the same NF4 format as M1 to M4.
+- `mlflow-skinny` replaces the complete MLflow in `requirements/models.txt`, because it is much smaller. Only the web
+  page of MLflow needs the complete package.
+
+- The adapters are only on the computer of Person 1, in `~/cybersoc-adapters` (133 MB). The others need a copy to use M3.
+- If PyTorch no longer finds the card in WSL, `wsl --shutdown` in Windows and a new start of Ubuntu fix it.
 
 ## Contract requests
 
-_(Note here if a shared contract needs changing — do not edit it directly.)_
+None.
 
 ## Needs human
 
-_(Note here anything only the human can unblock.)_
+- A review of `data/alerts/labels_to_review.csv` by a person of the team

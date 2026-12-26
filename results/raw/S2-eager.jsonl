@@ -1,0 +1,32 @@
+{"kind": "meta", "experiment_id": "S2-eager", "split": "test", "dataset": "7bae6a6751ccc3d9", "config": {"model": "Qwen/Qwen3-1.7B", "precision": "bf16", "attention": "eager", "use_cache": true, "max_tokens": 128, "alerts": 10}, "prompt": "alert-analysis.v2:7aee365db919", "hardware": "NVIDIA GeForce RTX 5060, 8 GB, Linux", "versions": {"python": "3.11.18", "torch": "2.14.0+cu130", "transformers": "5.25.1", "bitsandbytes": "0.51.0", "accelerate": "1.16.0", "peft": "0.22.0", "trl": "1.20.0", "vllm": "0.35.0", "xgrammar": "0.2.9"}, "git_commit": "62ad2da2570f75681e996c8286e420d2718e0df3", "started_at": "2026-12-26T12:44:40+00:00"}
+{"kind": "speed", "item": "alert:3001", "repeat": 0, "prompt_tokens": 706, "completion_tokens": 128, "ttft_ms": 92.45674500016321, "latency_ms": 3585.3255880010693}
+{"kind": "speed", "item": "alert:3002", "repeat": 0, "prompt_tokens": 699, "completion_tokens": 128, "ttft_ms": 89.97044800162257, "latency_ms": 3706.415067001217}
+{"kind": "speed", "item": "alert:3003", "repeat": 0, "prompt_tokens": 703, "completion_tokens": 128, "ttft_ms": 91.50543900068442, "latency_ms": 3800.6612490007683}
+{"kind": "speed", "item": "alert:3004", "repeat": 0, "prompt_tokens": 697, "completion_tokens": 128, "ttft_ms": 90.02893499928177, "latency_ms": 3612.45868900005}
+{"kind": "speed", "item": "alert:3005", "repeat": 0, "prompt_tokens": 691, "completion_tokens": 128, "ttft_ms": 89.63484500054619, "latency_ms": 3634.238071999789}
+{"kind": "speed", "item": "alert:3006", "repeat": 0, "prompt_tokens": 620, "completion_tokens": 128, "ttft_ms": 76.90881099915714, "latency_ms": 3613.700344998506}
+{"kind": "speed", "item": "alert:3007", "repeat": 0, "prompt_tokens": 697, "completion_tokens": 128, "ttft_ms": 89.97507400090399, "latency_ms": 3662.5917560013477}
+{"kind": "speed", "item": "alert:3008", "repeat": 0, "prompt_tokens": 719, "completion_tokens": 128, "ttft_ms": 97.16625299915904, "latency_ms": 3886.6266289987834}
+{"kind": "speed", "item": "alert:3009", "repeat": 0, "prompt_tokens": 700, "completion_tokens": 128, "ttft_ms": 87.82308900117641, "latency_ms": 3680.967148000491}
+{"kind": "speed", "item": "alert:3010", "repeat": 0, "prompt_tokens": 711, "completion_tokens": 128, "ttft_ms": 96.1160259994358, "latency_ms": 3626.1178189997736}
+{"kind": "speed", "item": "alert:3001", "repeat": 1, "prompt_tokens": 706, "completion_tokens": 128, "ttft_ms": 92.59349900094094, "latency_ms": 3630.085336000775}
+{"kind": "speed", "item": "alert:3002", "repeat": 1, "prompt_tokens": 699, "completion_tokens": 128, "ttft_ms": 89.92391500032682, "latency_ms": 3578.9562560003105}
+{"kind": "speed", "item": "alert:3003", "repeat": 1, "prompt_tokens": 703, "completion_tokens": 128, "ttft_ms": 90.4307910004718, "latency_ms": 3602.764354000101}
+{"kind": "speed", "item": "alert:3004", "repeat": 1, "prompt_tokens": 697, "completion_tokens": 128, "ttft_ms": 89.88217299884127, "latency_ms": 3586.7667330003314}
+{"kind": "speed", "item": "alert:3005", "repeat": 1, "prompt_tokens": 691, "completion_tokens": 128, "ttft_ms": 89.63196900003823, "latency_ms": 3587.3930719990312}
+{"kind": "speed", "item": "alert:3006", "repeat": 1, "prompt_tokens": 620, "completion_tokens": 128, "ttft_ms": 76.61407699924894, "latency_ms": 3604.884049998873}
+{"kind": "speed", "item": "alert:3007", "repeat": 1, "prompt_tokens": 697, "completion_tokens": 128, "ttft_ms": 90.10060699984024, "latency_ms": 3615.982470000745}
+{"kind": "speed", "item": "alert:3008", "repeat": 1, "prompt_tokens": 719, "completion_tokens": 128, "ttft_ms": 97.0262940008979, "latency_ms": 3624.6797559997503}
+{"kind": "speed", "item": "alert:3009", "repeat": 1, "prompt_tokens": 700, "completion_tokens": 128, "ttft_ms": 88.50715599874093, "latency_ms": 3591.1251369998354}
+{"kind": "speed", "item": "alert:3010", "repeat": 1, "prompt_tokens": 711, "completion_tokens": 128, "ttft_ms": 96.29300000051444, "latency_ms": 3727.0053709999047}
+{"kind": "speed", "item": "alert:3001", "repeat": 2, "prompt_tokens": 706, "completion_tokens": 128, "ttft_ms": 92.86836299907009, "latency_ms": 3757.664205000765}
+{"kind": "speed", "item": "alert:3002", "repeat": 2, "prompt_tokens": 699, "completion_tokens": 128, "ttft_ms": 90.4743730006885, "latency_ms": 3656.6357179999613}
+{"kind": "speed", "item": "alert:3003", "repeat": 2, "prompt_tokens": 703, "completion_tokens": 128, "ttft_ms": 90.61692600153037, "latency_ms": 3615.1305370003683}
+{"kind": "speed", "item": "alert:3004", "repeat": 2, "prompt_tokens": 697, "completion_tokens": 128, "ttft_ms": 89.87450699896726, "latency_ms": 3592.8853299992625}
+{"kind": "speed", "item": "alert:3005", "repeat": 2, "prompt_tokens": 691, "completion_tokens": 128, "ttft_ms": 89.5461370000703, "latency_ms": 3576.0690749993955}
+{"kind": "speed", "item": "alert:3006", "repeat": 2, "prompt_tokens": 620, "completion_tokens": 128, "ttft_ms": 76.99064100052055, "latency_ms": 3753.2437089994346}
+{"kind": "speed", "item": "alert:3007", "repeat": 2, "prompt_tokens": 697, "completion_tokens": 128, "ttft_ms": 90.00634400035779, "latency_ms": 3664.137985000707}
+{"kind": "speed", "item": "alert:3008", "repeat": 2, "prompt_tokens": 719, "completion_tokens": 128, "ttft_ms": 96.8926020013896, "latency_ms": 3620.5778420007846}
+{"kind": "speed", "item": "alert:3009", "repeat": 2, "prompt_tokens": 700, "completion_tokens": 128, "ttft_ms": 87.80309800022223, "latency_ms": 3598.160805999214}
+{"kind": "speed", "item": "alert:3010", "repeat": 2, "prompt_tokens": 711, "completion_tokens": 128, "ttft_ms": 96.28668699951959, "latency_ms": 3625.4878849995293}
+{"kind": "end", "peak_gpu_mb": 3490.2, "ended_at": "2026-12-26T12:46:45+00:00"}
