@@ -13,7 +13,7 @@ from cybersoc.api.app import create_app
 from cybersoc.api.config import PlatformSettings
 from cybersoc.rag.pipeline import clean_text, ingest
 from cybersoc.security.factory import create_guard
-from cybersoc.shared.contracts import RetrievedItem
+from cybersoc.shared.contracts import InvestigationConfig, RetrievedItem
 from cybersoc.shared.factory import Runtime, Settings, build_runtime
 from tests.knowledge.conftest import ROOT, ScriptedModel
 from tests.knowledge.conftest import knowledge as knowledge
@@ -150,3 +150,18 @@ def test_labels_never_reach_the_model_the_graph_or_the_interface(connected):
     for path in ("/api/alerts", f"/api/alerts/{ALERT}", "/api/investigations", "/api/audit?limit=500", "/api/experiments"):
         answer = client.get(path)
         assert answer.status_code == 200 and secret not in answer.text, path
+
+
+def test_a_repair_made_by_the_model_client_is_counted(connected):
+    """Bug: the client of section 1 repairs a malformed answer itself, and the engine never said so."""
+    runtime, client = connected
+
+    class RepairingModel(TimedModel):
+        def generate(self, messages, **options):
+            return super().generate(messages, **options).model_copy(update={"metadata": {"repaired": True}})
+
+    runtime.engine.model = RepairingModel(AnalysisOutput=ANALYSIS, ResponseOutput=RESPONSE)
+    view = _investigate(client)
+    result = runtime.engine.investigate(client.app.state.investigations._alerts[ALERT], InvestigationConfig())
+    assert view["status"] == "awaiting_approval"
+    assert result.metadata["model_calls"] == result.metadata["repairs"] == 3
