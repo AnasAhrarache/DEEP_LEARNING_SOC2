@@ -62,6 +62,9 @@ fine-tuned model was not used: its adapter is only on the computer of Person 1.
   change the labels after seeing test results; say it in the limits.
 - **Prompts.** Prompts version 3 ran with a real model for the first time here, on eight alerts only. Before Part B
   freezes them, check the out-of-scope rate on the validation set with the final model.
+- **Standby.** In a later run, the laptop went to sleep during a model call (`alert:0007`). The investigation ended as
+  `failed` after 300 s with a clear message and no action, and worked when it was started again. Switch standby off before
+  the experiments and the recording.
 - **Model on another computer.** The setting exists (`setup.ps1 -ModelUrl`, see the README) but no second computer was
   available to try it.
 - **Human review.** Nobody has reviewed the test labels, the playbooks or the security cases yet.
