@@ -29,6 +29,9 @@ try {
     }
     [IO.File]::WriteAllLines("$root\.env", $lines)
 
+    # Git holds only a small subset of the public knowledge. Files that are already there are not downloaded again.
+    & $python scripts/knowledge/import_data.py
+    if ($LASTEXITCODE -ne 0) { Write-Warning "ATT&CK, CWE and KEV were not imported: the index holds only the small subset. Do not measure anything with it. Run this script again with a network." }
     & $python scripts/knowledge/build_index.py; Assert-Success "Building the knowledge index"
 
     Push-Location frontend
