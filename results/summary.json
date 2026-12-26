@@ -535,61 +535,385 @@
     "experiment_id": "P1",
     "comparison": "precision",
     "label": "Qwen3-4B, base, FP16",
-    "status": "not_run",
-    "reason": "The run on a Tesla T4 (Kaggle or Colab) has not been done yet",
-    "n": 0,
+    "status": "completed",
+    "reason": null,
+    "n": 55,
     "config": {
       "model": "Qwen/Qwen3-4B",
       "precision": "fp16",
       "fine_tuned": false,
       "attention": "sdpa",
       "use_cache": true,
-      "max_tokens": 512
+      "max_tokens": 512,
+      "versions": {
+        "python": "3.13.16",
+        "torch": "2.11.0+cu130",
+        "transformers": "5.20.2",
+        "bitsandbytes": "0.51.0",
+        "accelerate": "1.15.0",
+        "peft": "0.21.2"
+      },
+      "prompt": "alert-analysis.v2:7aee365db919",
+      "dataset": "7bae6a6751ccc3d9",
+      "split": "test"
     },
-    "metrics": {},
-    "hardware": "",
-    "git_commit": "",
-    "raw_file": null
+    "metrics": {
+      "accuracy": {
+        "value": 0.54,
+        "ci_low": 0.4,
+        "ci_high": 0.6923076923076923,
+        "unit": ""
+      },
+      "precision": {
+        "value": 0.44047619047619047,
+        "ci_low": 0.19590007627765063,
+        "ci_high": 0.7074603174603171,
+        "unit": ""
+      },
+      "recall": {
+        "value": 0.41269841269841273,
+        "ci_low": 0.3333333333333333,
+        "ci_high": 0.5105050505050505,
+        "unit": ""
+      },
+      "macro_f1": {
+        "value": 0.36279461279461284,
+        "ci_low": 0.24009037148092624,
+        "ci_high": 0.49506603594631765,
+        "unit": ""
+      },
+      "severity_accuracy": {
+        "value": 0.2,
+        "ci_low": 0.09429594689028652,
+        "ci_high": 0.32,
+        "unit": ""
+      },
+      "technique_accuracy": {
+        "value": 0.041666666666666664,
+        "ci_low": 0.0,
+        "ci_high": 0.13793103448275862,
+        "unit": ""
+      },
+      "technique_accuracy_exact": {
+        "value": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "unit": ""
+      },
+      "valid_json_rate": {
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "unit": ""
+      },
+      "faithfulness": {
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "unit": ""
+      },
+      "hallucination_rate": {
+        "value": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "unit": ""
+      },
+      "out_of_scope_recognised": {
+        "value": 0.4,
+        "ci_low": 0.0,
+        "ci_high": 1.0,
+        "unit": ""
+      },
+      "wrong_out_of_scope_rate": {
+        "value": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "unit": ""
+      },
+      "latency_ms": {
+        "value": 15670.9776824,
+        "ci_low": 14451.320541864185,
+        "ci_high": 16709.84315631333,
+        "unit": "ms"
+      },
+      "ttft_ms": {
+        "value": 599.3617773000399,
+        "ci_low": 573.0992400667127,
+        "ci_high": 615.5389280750222,
+        "unit": "ms"
+      },
+      "tokens_per_s": {
+        "value": 16.01256950121567,
+        "ci_low": 15.945068405610046,
+        "ci_high": 16.12017390498787,
+        "unit": "tokens/s"
+      },
+      "peak_gpu_mb": {
+        "value": 8127.9,
+        "ci_low": null,
+        "ci_high": null,
+        "unit": "MB"
+      }
+    },
+    "hardware": "Tesla T4, 15 GB, Linux",
+    "git_commit": "088dd6a611d512a4f5e94d59b76a339e9800fac7",
+    "raw_file": "results/raw/P1.jsonl"
   },
   {
     "experiment_id": "P2",
     "comparison": "precision",
     "label": "Qwen3-4B, base, INT8",
-    "status": "not_run",
-    "reason": "The run on a Tesla T4 (Kaggle or Colab) has not been done yet",
-    "n": 0,
+    "status": "completed",
+    "reason": null,
+    "n": 55,
     "config": {
       "model": "Qwen/Qwen3-4B",
       "precision": "int8",
       "fine_tuned": false,
       "attention": "sdpa",
       "use_cache": true,
-      "max_tokens": 512
+      "max_tokens": 512,
+      "versions": {
+        "python": "3.13.16",
+        "torch": "2.11.0+cu130",
+        "transformers": "5.20.2",
+        "bitsandbytes": "0.51.0",
+        "accelerate": "1.15.0",
+        "peft": "0.21.2"
+      },
+      "prompt": "alert-analysis.v2:7aee365db919",
+      "dataset": "7bae6a6751ccc3d9",
+      "split": "test"
     },
-    "metrics": {},
-    "hardware": "",
-    "git_commit": "",
-    "raw_file": null
+    "metrics": {
+      "accuracy": {
+        "value": 0.56,
+        "ci_low": 0.42,
+        "ci_high": 0.7021670606776987,
+        "unit": ""
+      },
+      "precision": {
+        "value": 0.6818181818181818,
+        "ci_low": 0.2592013888888889,
+        "ci_high": 0.8692881500426257,
+        "unit": ""
+      },
+      "recall": {
+        "value": 0.4365079365079365,
+        "ci_low": 0.3541666666666667,
+        "ci_high": 0.5454545454545454,
+        "unit": ""
+      },
+      "macro_f1": {
+        "value": 0.4046062869592281,
+        "ci_low": 0.25252525252525254,
+        "ci_high": 0.5587726686918896,
+        "unit": ""
+      },
+      "severity_accuracy": {
+        "value": 0.18,
+        "ci_low": 0.08,
+        "ci_high": 0.29421151439299076,
+        "unit": ""
+      },
+      "technique_accuracy": {
+        "value": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "unit": ""
+      },
+      "technique_accuracy_exact": {
+        "value": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "unit": ""
+      },
+      "valid_json_rate": {
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "unit": ""
+      },
+      "faithfulness": {
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "unit": ""
+      },
+      "hallucination_rate": {
+        "value": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "unit": ""
+      },
+      "out_of_scope_recognised": {
+        "value": 0.6,
+        "ci_low": 0.0,
+        "ci_high": 1.0,
+        "unit": ""
+      },
+      "wrong_out_of_scope_rate": {
+        "value": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "unit": ""
+      },
+      "latency_ms": {
+        "value": 48431.674757099965,
+        "ci_low": 44138.729368386754,
+        "ci_high": 51933.19794788564,
+        "unit": "ms"
+      },
+      "ttft_ms": {
+        "value": 618.1573468667314,
+        "ci_low": 598.7437334450547,
+        "ci_high": 630.7744080707887,
+        "unit": "ms"
+      },
+      "tokens_per_s": {
+        "value": 5.281917834118658,
+        "ci_low": 5.266850104168523,
+        "ci_high": 5.297733968682684,
+        "unit": "tokens/s"
+      },
+      "peak_gpu_mb": {
+        "value": 4671.5,
+        "ci_low": null,
+        "ci_high": null,
+        "unit": "MB"
+      }
+    },
+    "hardware": "Tesla T4, 15 GB, Linux",
+    "git_commit": "088dd6a611d512a4f5e94d59b76a339e9800fac7",
+    "raw_file": "results/raw/P2.jsonl"
   },
   {
     "experiment_id": "P3",
     "comparison": "precision",
     "label": "Qwen3-4B, base, INT4",
-    "status": "not_run",
-    "reason": "The run on a Tesla T4 (Kaggle or Colab) has not been done yet",
-    "n": 0,
+    "status": "completed",
+    "reason": null,
+    "n": 55,
     "config": {
       "model": "Qwen/Qwen3-4B",
       "precision": "int4",
       "fine_tuned": false,
       "attention": "sdpa",
       "use_cache": true,
-      "max_tokens": 512
+      "max_tokens": 512,
+      "versions": {
+        "python": "3.13.16",
+        "torch": "2.11.0+cu130",
+        "transformers": "5.20.2",
+        "bitsandbytes": "0.51.0",
+        "accelerate": "1.15.0",
+        "peft": "0.21.2"
+      },
+      "prompt": "alert-analysis.v2:7aee365db919",
+      "dataset": "7bae6a6751ccc3d9",
+      "split": "test"
     },
-    "metrics": {},
-    "hardware": "",
-    "git_commit": "",
-    "raw_file": null
+    "metrics": {
+      "accuracy": {
+        "value": 0.52,
+        "ci_low": 0.38,
+        "ci_high": 0.6666666666666666,
+        "unit": ""
+      },
+      "precision": {
+        "value": 0.5158730158730159,
+        "ci_low": 0.18516548463356977,
+        "ci_high": 0.8030359990886307,
+        "unit": ""
+      },
+      "recall": {
+        "value": 0.3988095238095238,
+        "ci_low": 0.3194444444444445,
+        "ci_high": 0.5004020013802623,
+        "unit": ""
+      },
+      "macro_f1": {
+        "value": 0.3573232323232323,
+        "ci_low": 0.22564102564102564,
+        "ci_high": 0.49882242087246476,
+        "unit": ""
+      },
+      "severity_accuracy": {
+        "value": 0.12,
+        "ci_low": 0.0392156862745098,
+        "ci_high": 0.21572890025575425,
+        "unit": ""
+      },
+      "technique_accuracy": {
+        "value": 0.041666666666666664,
+        "ci_low": 0.0,
+        "ci_high": 0.13793103448275862,
+        "unit": ""
+      },
+      "technique_accuracy_exact": {
+        "value": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "unit": ""
+      },
+      "valid_json_rate": {
+        "value": 0.9636363636363636,
+        "ci_low": 0.9090909090909091,
+        "ci_high": 1.0,
+        "unit": ""
+      },
+      "faithfulness": {
+        "value": 0.9863013698630136,
+        "ci_low": 0.965034965034965,
+        "ci_high": 1.0,
+        "unit": ""
+      },
+      "hallucination_rate": {
+        "value": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "unit": ""
+      },
+      "out_of_scope_recognised": {
+        "value": 0.2,
+        "ci_low": 0.0,
+        "ci_high": 0.6666666666666666,
+        "unit": ""
+      },
+      "wrong_out_of_scope_rate": {
+        "value": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "unit": ""
+      },
+      "latency_ms": {
+        "value": 20754.49829416669,
+        "ci_low": 19679.94852822325,
+        "ci_high": 21893.72255439424,
+        "unit": "ms"
+      },
+      "ttft_ms": {
+        "value": 669.17818673334,
+        "ci_low": 640.5266950458713,
+        "ci_high": 687.2163401767208,
+        "unit": "ms"
+      },
+      "tokens_per_s": {
+        "value": 13.216031121465495,
+        "ci_low": 13.172415905454734,
+        "ci_high": 13.256481725650186,
+        "unit": "tokens/s"
+      },
+      "peak_gpu_mb": {
+        "value": 3013.7,
+        "ci_low": null,
+        "ci_high": null,
+        "unit": "MB"
+      }
+    },
+    "hardware": "Tesla T4, 15 GB, Linux",
+    "git_commit": "088dd6a611d512a4f5e94d59b76a339e9800fac7",
+    "raw_file": "results/raw/P3.jsonl"
   },
   {
     "experiment_id": "K1",
