@@ -7,10 +7,13 @@ $python = "$root\.venv\Scripts\python.exe"
 $pytest = "-m pytest -q --timeout 120 -p no:cacheprovider"
 $fast = '-m "not gpu and not neo4j and not llm and not docker"'
 $first = @(
-    @("Ruff", $python, "-m ruff check src tests evaluation/security scripts/platform", $root),
+    @("Ruff", $python, "-m ruff check src tests evaluation/security scripts/platform scripts/models scripts/knowledge experiments", $root),
     @("Contract, guard and audit tests", $python, "$pytest $fast tests/contract tests/platform/test_guard.py tests/platform/test_audit.py", $root),
     @("API and approval tests", $python, "$pytest $fast tests/platform/test_api.py tests/platform/test_approvals.py", $root),
-    @("Knowledge tests", $python, "$pytest $fast tests/knowledge", $root),
+    @("Agent tests", $python, "$pytest $fast tests/knowledge/test_agents.py", $root),
+    @("Knowledge tests", $python, "$pytest $fast tests/knowledge --ignore tests/knowledge/test_agents.py", $root),
+    @("Experiment tests", $python, "$pytest $fast tests/models/test_experiments.py", $root),
+    @("Model tests", $python, "$pytest $fast tests/models --ignore tests/models/test_experiments.py", $root),
     @("Integration tests", $python, "$pytest $fast tests/integration", $root),
     @("ESLint", "cmd.exe", "/c npm run lint", "$root\frontend"),
     @("Type check and build", "cmd.exe", "/c npm run build", "$root\frontend"),

@@ -42,7 +42,8 @@ give the commands.
 **The client** (`cybersoc.models.factory`) checks the answer against the JSON schema, asks once for a repair, removes
 thinking blocks, has one time limit for the whole call, and measures the time to first token by streaming.
 
-**The server** has no password. It listens on `127.0.0.1` only, answers one request at a time, and refuses a prompt
+**The server** has no password. It listens on `127.0.0.1` unless `--host` says otherwise (only on a trusted private
+network, see the README), answers one request at a time, and refuses a prompt
 that does not fit in its context of 8,192 tokens.
 
 ## 3. Dataset
