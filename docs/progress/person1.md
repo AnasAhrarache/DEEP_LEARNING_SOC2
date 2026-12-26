@@ -1,6 +1,6 @@
 # Person 1 progress — Models & Evaluation
 
-## Status on 26 December 2026: M1 to M4, K1, K2, S1 and S2 done; Kaggle and the pipeline experiments remain
+## Status on 26 December 2026: M1 to M4, P1 to P3, K1, K2, S1 and S2 done; the pipeline experiments remain
 
 ## Phases
 
@@ -9,19 +9,19 @@
 - [x] Server, training script and experiment scripts: all run on the GPU
 - [x] Metrics, report command, charts, MLflow tracking
 - [x] Pipeline runner for R1 to R4 and A1, tested on mocks
-- [x] Kaggle kernel for P1 to P3: written, not yet run
+- [x] Kaggle kernel for P1 to P3, also as a Colab notebook
 - [x] Machine check (`scripts/models/machine_check.py`), then its result in the section document
 - [x] Smoke test of the server with one real alert
 - [x] M1 and M2, on the test and validation sets
 - [x] Fine-tuning of both models, then M3 and M4
-- [ ] P1, P2 and P3 on Kaggle
+- [x] P1, P2 and P3 on Kaggle, with P1 and P3 repeated on Colab
 - [x] K1, K2, S1 and S2
 - [x] Results and choice of the final model in the section document
 - [ ] After the merge: R1 to R4 and A1
 
 ## Next step
 
-Run P1 to P3 on Kaggle with `kaggle/build.py`. After the merge, run R1 to R4 and A1 with the fine-tuned Qwen (M3).
+After the merge, run R1 to R4 and A1 with the fine-tuned Qwen (M3).
 
 ## Notes
 
@@ -38,5 +38,4 @@ None.
 
 ## Needs human
 
-- A Kaggle token, for P1 to P3
 - A review of `data/alerts/labels_to_review.csv` by a person of the team

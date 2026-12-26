@@ -170,5 +170,91 @@
         "supported": false
       }
     }
+  },
+  {
+    "first": "P1",
+    "second": "P2",
+    "question": "INT8 against FP16",
+    "metrics": {
+      "accuracy": {
+        "difference": 0.020000000000000018,
+        "ci_low": 0.0,
+        "ci_high": 0.06250000000000006,
+        "supported": false
+      },
+      "macro_f1": {
+        "difference": 0.04181167416461529,
+        "ci_low": -0.00991459776033081,
+        "ci_high": 0.11884695479222152,
+        "supported": false
+      },
+      "technique_accuracy": {
+        "difference": -0.041666666666666664,
+        "ci_low": -0.13793103448275862,
+        "ci_high": 0.0,
+        "supported": false
+      },
+      "valid_json_rate": {
+        "difference": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "supported": false
+      },
+      "faithfulness": {
+        "difference": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "supported": false
+      },
+      "hallucination_rate": {
+        "difference": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "supported": false
+      }
+    }
+  },
+  {
+    "first": "P1",
+    "second": "P3",
+    "question": "INT4 against FP16",
+    "metrics": {
+      "accuracy": {
+        "difference": -0.020000000000000018,
+        "ci_low": -0.06382978723404253,
+        "ci_high": 0.0,
+        "supported": false
+      },
+      "macro_f1": {
+        "difference": -0.005471380471380516,
+        "ci_low": -0.027432429593271947,
+        "ci_high": 0.012696449760573016,
+        "supported": false
+      },
+      "technique_accuracy": {
+        "difference": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "supported": false
+      },
+      "valid_json_rate": {
+        "difference": -0.036363636363636376,
+        "ci_low": -0.09090909090909094,
+        "ci_high": 0.0,
+        "supported": false
+      },
+      "faithfulness": {
+        "difference": -0.013698630136986356,
+        "ci_low": -0.034965034965035,
+        "ci_high": 0.0,
+        "supported": false
+      },
+      "hallucination_rate": {
+        "difference": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "supported": false
+      }
+    }
   }
 ]

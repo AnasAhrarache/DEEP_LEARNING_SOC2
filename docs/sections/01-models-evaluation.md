@@ -3,9 +3,9 @@
 This section chooses the language model of the assistant, teaches it our task, and measures it. It also gives the
 other sections one client for the model, and one command that runs every experiment of the complete application.
 
-> **State on 26 December 2026:** M1 to M4, K1, K2, S1 and S2 have real results from an RTX 5060 with 8 GB. P1 to P3
-> (Kaggle) and R1 to R4 and A1 (complete application) have **not run yet**. `results/summary.json` lists every
-> experiment with its state.
+> **State on 26 December 2026:** M1 to M4, K1, K2, S1 and S2 have real results from an RTX 5060 with 8 GB, and P1 to
+> P3 from a Tesla T4 on Kaggle. R1 to R4 and A1 (complete application) have **not run yet**. `results/summary.json`
+> lists every experiment with its state.
 
 ## 1. Commands
 
@@ -26,7 +26,8 @@ python scripts/models/ask.py                      # one real alert through the s
 python experiments/run_pipeline.py                # R1 to R4 and A1
 ```
 
-`kaggle/build.py` makes the private Kaggle kernel for P1 to P3, and its first lines give the commands.
+`kaggle/build.py` makes the private Kaggle kernel for P1 to P3, or the same thing as a Colab notebook. Its first lines
+give the commands.
 
 ## 2. Choices
 
@@ -155,6 +156,22 @@ in `results/charts/`. The numbers below come from these files.
   shorter after fine-tuning, so the time per alert does not rise: 10.7 s for M3 against 11.5 s for M1.
 - **Valid JSON:** the 2 invalid answers of M1 have a backslash or a quotation mark that is not escaped.
 
+### Precision of the weights (base Qwen, one Tesla T4)
+
+| ID | Weights | Accuracy | Macro F1 | Valid JSON | Tokens/s | Peak memory |
+|---|---|---|---|---|---|---|
+| P1 | FP16 | 0.54 | 0.36 [0.24, 0.50] | 1.00 | 16.0 | 8,128 MB |
+| P2 | INT8 | 0.56 | 0.41 [0.25, 0.56] | 1.00 | 5.3 | 4,672 MB |
+| P3 | INT4 (NF4) | 0.52 | 0.36 [0.23, 0.50] | 0.96 | 13.2 | 3,014 MB |
+
+- **No quality difference is supported** between the three. With 55 alerts, a small loss could stay hidden.
+- **INT4 needs 63% less memory than FP16** and is 17% slower. It is the only one that leaves enough room for the
+  documents on a card with 8 GB, so the application uses it.
+- **INT8 is the slowest**, 3 times slower than FP16, because bitsandbytes converts the values at each step.
+- **Repeat:** P1 and P3 also ran on a T4 of Google Colab with newer libraries (`results/repeat_colab/`). The accuracy
+  and macro F1 are the same, and 47 and 53 of the 55 answers are identical word for word. The speeds differ by up to 9%.
+  The table uses the Kaggle runs only, because the three ran there on one machine with the same libraries.
+
 ### Speed
 
 | Comparison | Result |
@@ -224,7 +241,7 @@ This is why a model of 4 billion parameters can be trained on a card with 8 GB.
 **4. What do FP16, INT8 and INT4 change?**
 They are 16, 8 and 4 bits per weight, so about 8, 4 and 2 GB for a 4B model. Fewer bits need less memory but round the
 weights, which can cost quality. INT8 is not always faster, because the values are converted during the computation.
-Experiments P1 to P3 will measure the real effect.
+In P1 to P3, INT4 used 63% less memory than FP16 without a supported loss of quality, and INT8 was the slowest.
 
 **5. What does the KV cache do?**
 To write a token, the model needs the keys and values of all the tokens before it. With the cache they are kept.

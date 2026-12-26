@@ -30,3 +30,15 @@ Second run minus first run on the same alerts, with a paired 95% bootstrap inter
 | Effect of fine-tuning on Phi | M4 - M2 | Valid JSON | +0.000 | [+0.000, +0.000] | no |
 | Effect of fine-tuning on Phi | M4 - M2 | Faithfulness | +0.008 | [+0.000, +0.026] | no |
 | Effect of fine-tuning on Phi | M4 - M2 | Hallucination rate | -0.018 | [-0.055, +0.000] | no |
+| INT8 against FP16 | P2 - P1 | Accuracy | +0.020 | [+0.000, +0.063] | no |
+| INT8 against FP16 | P2 - P1 | Macro F1 | +0.042 | [-0.010, +0.119] | no |
+| INT8 against FP16 | P2 - P1 | Technique accuracy | -0.042 | [-0.138, +0.000] | no |
+| INT8 against FP16 | P2 - P1 | Valid JSON | +0.000 | [+0.000, +0.000] | no |
+| INT8 against FP16 | P2 - P1 | Faithfulness | +0.000 | [+0.000, +0.000] | no |
+| INT8 against FP16 | P2 - P1 | Hallucination rate | +0.000 | [+0.000, +0.000] | no |
+| INT4 against FP16 | P3 - P1 | Accuracy | -0.020 | [-0.064, +0.000] | no |
+| INT4 against FP16 | P3 - P1 | Macro F1 | -0.005 | [-0.027, +0.013] | no |
+| INT4 against FP16 | P3 - P1 | Technique accuracy | +0.000 | [+0.000, +0.000] | no |
+| INT4 against FP16 | P3 - P1 | Valid JSON | -0.036 | [-0.091, +0.000] | no |
+| INT4 against FP16 | P3 - P1 | Faithfulness | -0.014 | [-0.035, +0.000] | no |
+| INT4 against FP16 | P3 - P1 | Hallucination rate | +0.000 | [+0.000, +0.000] | no |
