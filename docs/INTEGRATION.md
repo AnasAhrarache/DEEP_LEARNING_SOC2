@@ -1,5 +1,9 @@
 # Integration of the three sections (Part A)
 
+> **Part B is done (27 December 2026).** The results are in [section 01](sections/01-models-evaluation.md) (models and
+> application) and [section 03](sections/03-platform-security.md) (security). The Experiments page of the dashboard reads
+> the two older security tests only, not `evaluation/security/results_pipeline/`.
+
 State on 26 December 2026. This page says how the sections were connected, what was checked with every backend real, what
 was repaired, and what the next parts must know. The test alerts (`data/alerts/test.jsonl`) were **not** run or read.
 
