@@ -10,6 +10,7 @@ from .pipeline import (
     BUILD_COMMAND,
     KnowledgeError,
     ingest_samples,
+    logs_collection,
     open_client,
     open_collection,
     preprocess,
@@ -36,4 +37,7 @@ def create_retriever(settings: Settings, *, graph: GraphStore) -> HybridRetrieve
     elif info.get("embedding_model") != settings.embedding_model:
         raise KnowledgeError(f"The index was built with {info.get('embedding_model')!r}, but EMBEDDING_MODEL is "
                              f"{settings.embedding_model!r}. Build it again with: {BUILD_COMMAND}")
-    return HybridRetriever(collection, lambda: create_embedder(settings.embedding_model), graph)
+    logs = open_collection(client, logs_collection(settings.collection_name))
+    if logs is None and (collection.metadata or {}).get("corpus") != "samples":
+        raise KnowledgeError(f"The index has no SOC logs: it was built by an older version. Update it with: {BUILD_COMMAND}")
+    return HybridRetriever(collection, lambda: create_embedder(settings.embedding_model), graph, logs=logs)
