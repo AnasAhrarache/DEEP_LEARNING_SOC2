@@ -25,10 +25,13 @@ It needs `setup.ps1`, ffmpeg, Docker Desktop and the model server of `.env`. Eve
 1. `git switch final/demo`, `git merge origin/main`, then run `setup.ps1` again.
 2. Read the sentences of scenes 5, 7 and 8 again. The numbers follow the result files, but the words do not: compare them
    with `results/tables/differences.md` and `evaluation/security/results_pipeline/REPORT.md` if a result changed.
-3. Choose the model. With the fine-tuned model on Moun1m's computer, both computers must be on the **same private network**:
-   `.\setup.ps1 -ModelUrl http://<private address>:8001/v1 -ModelName cybersoc-qwen-ft`. Otherwise record on that computer, or
-   keep the small model: the narration then says so by itself. Rehearse again after a change of model. If the computer that
-   records or serves the model has a graphics card, change the text shown at the cuts with `--hardware`.
+3. Start the model, and set `MODEL_BASE_URL` and `MODEL_NAME` in `.env`. `make_demo.py` takes the sentence on the model from its name:
+   - `cybersoc-qwen-ft-gguf`: the fine-tuned model converted for this laptop, see below. The plan for the video.
+   - `cybersoc-qwen-ft`: the original on Moun1m's computer, only on the **same private network**
+     (`.\setup.ps1 -ModelUrl http://<private address>:8001/v1 -ModelName cybersoc-qwen-ft`), or record on that computer.
+   - `cybersoc-dev`: the small model. The narration then says so.
+
+   Rehearse again after a change of model. If the computer has a graphics card, change the text shown at the cuts with `--hardware`.
 4. Switch standby off, close other programs, then run `.\.venv\Scripts\python demo\make_demo.py --final`.
 5. Look at the frames in `var/demo/check`, then watch and listen to the whole video.
 6. Commit `demo.mp4` and `demo.srt`.
@@ -36,14 +39,29 @@ It needs `setup.ps1`, ffmpeg, Docker Desktop and the model server of `.env`. Eve
 `--final` refuses to start while a result or a sentence is missing, or while `origin/main` has commits that are not in this branch.
 It fails if the video is outside 4:00 to 4:45, larger than 95 MB, or silent.
 
+## The fine-tuned model on a laptop
+
+The adapter of the release `adapters-v1` (its hash is the one in `results/raw/train_qwen.json`), converted with
+`convert_lora_to_gguf.py` of llama.cpp, on the official `Qwen3-4B-Q4_K_M.gguf`. The files are in `var/final-model/`, outside Git.
+Ollama no longer accepts adapters, so the server is the one of llama.cpp (build b13731). It needs about 4 GB of free memory:
+
+```powershell
+cd var\final-model
+.\bin-vulkan\llama-server.exe -m Qwen3-4B-Q4_K_M.gguf --lora qwen-adapter.gguf --alias cybersoc-qwen-ft-gguf --host 127.0.0.1 --port 8001 -c 8192 -np 1 -ngl 99 --jinja
+```
+
+The 4-bit format is not the one of the experiments (NF4), so **the measured results belong to the original**. One check so far, on
+`alert:2030`: same verdict, severity and actions as the original, other technique ids in part, 224 s. `alert:2008` is not checked yet.
+
 ## What the video does not hide
 
 - The application, answers and actions are real, on a new database. Every backend must be real, and a scene that shows
   "Mock data" stops the recording.
 - The waiting time of the model in scene 4 is cut, with its length on the screen. The answer of scene 6 is prepared before.
-- The alerts come from the **validation** set. `alert:2030` was **chosen** because the small model handles it well: on the first
-  six attacks that we tried on 27 December 2026, it gave a true positive with a containment action for two, and "out of
-  scope" for four. The narration says that the alert was chosen.
+- The alerts come from the **validation** set, and were **chosen**. The fine-tuned model recognised only one of the five validation
+  alerts with too little evidence, `alert:2008`: scene 6 shows that one, and scene 8 gives the result on the test set.
+- With the small model, `alert:2030` is not reliable: a true positive in one run on 27 December 2026, "out of scope" in the next.
+  The recording then stops.
 - The recorder enlarges the page and draws a pointer. It does not change the content.
 - The narration is **synthetic**: [Piper](https://github.com/OHF-Voice/piper1-gpl), voice `en_US-ljspeech-high`, trained on the
   public-domain LJ Speech recordings.
