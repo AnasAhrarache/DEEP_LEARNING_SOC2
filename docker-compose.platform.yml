@@ -1,0 +1,14 @@
+# Builds the sandbox image. Containers are started one by one by the API, never by compose:
+#   docker compose -f docker-compose.platform.yml build
+services:
+  sandbox:
+    image: cybersoc-sandbox:1
+    build:
+      context: src/cybersoc/sandbox
+      dockerfile: ../../../sandbox/Dockerfile
+    profiles: ["build-only"]
+    network_mode: none
+    read_only: true
+    user: "65534:65534"
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges"]

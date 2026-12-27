@@ -147,7 +147,8 @@ difference remains: in multi-agent mode, Triage adds search terms to the query, 
   if they do not fit alone, the investigation fails with a clear message.
 - Any failure gives `status="failed"`, never an exception.
 
-These limits can be changed with `CYBERSOC_CONTEXT_TOKENS`, `CYBERSOC_MODEL_TIMEOUT_S` and `CYBERSOC_RUN_TIMEOUT_S`.
+These limits can be changed with `CYBERSOC_CONTEXT_TOKENS`, `CYBERSOC_MODEL_TIMEOUT_S` and `CYBERSOC_RUN_TIMEOUT_S`, in
+the environment or in `.env`. The model client uses the same `CYBERSOC_MODEL_TIMEOUT_S`.
 
 **Risk score**
 

@@ -1,0 +1,85 @@
+{
+  "status": "decided",
+  "choice": "M3",
+  "label": "Qwen3-4B, fine-tuned, INT4",
+  "split": "validation",
+  "rule": "highest macro F1, then highest rate of valid JSON",
+  "scores": {
+    "M1": {
+      "macro_f1": {
+        "value": 0.38359788359788355,
+        "ci_low": 0.24240530303030303,
+        "ci_high": 0.498999063999064,
+        "unit": ""
+      },
+      "valid_json_rate": {
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "unit": ""
+      }
+    },
+    "M2": {
+      "macro_f1": {
+        "value": 0.28209993674889317,
+        "ci_low": 0.18747735507246377,
+        "ci_high": 0.3668568912812332,
+        "unit": ""
+      },
+      "valid_json_rate": {
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "unit": ""
+      }
+    },
+    "M3": {
+      "macro_f1": {
+        "value": 0.8659329140461215,
+        "ci_low": 0.7255811202686202,
+        "ci_high": 0.9696512435068978,
+        "unit": ""
+      },
+      "valid_json_rate": {
+        "value": 0.9818181818181818,
+        "ci_low": 0.9454545454545454,
+        "ci_high": 1.0,
+        "unit": ""
+      }
+    },
+    "M4": {
+      "macro_f1": {
+        "value": 0.8288361398525733,
+        "ci_low": 0.6712005708716235,
+        "ci_high": 0.9518582500055847,
+        "unit": ""
+      },
+      "valid_json_rate": {
+        "value": 0.9818181818181818,
+        "ci_low": 0.9454545454545454,
+        "ci_high": 1.0,
+        "unit": ""
+      }
+    }
+  },
+  "difference_with": {
+    "M4": {
+      "difference": 0.037096774193548177,
+      "ci_low": -0.01282051282051278,
+      "ci_high": 0.13407140833137035,
+      "supported": false
+    },
+    "M1": {
+      "difference": 0.48233503044823794,
+      "ci_low": 0.27555347707815114,
+      "ci_high": 0.6914941554718584,
+      "supported": true
+    },
+    "M2": {
+      "difference": 0.5838329772972284,
+      "ci_low": 0.4157421842681547,
+      "ci_high": 0.7246350851553434,
+      "supported": true
+    }
+  }
+}
