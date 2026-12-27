@@ -1,6 +1,6 @@
 # Person 1 progress — Models & Evaluation
 
-## Status on 26 December 2026: M1 to M4, P1 to P3, K1, K2, S1 and S2 done; the pipeline experiments remain
+## Status on 27 December 2026: all experiments done, including the complete application
 
 ## Phases
 
@@ -17,11 +17,12 @@
 - [x] P1, P2 and P3 on Kaggle, with P1 and P3 repeated on Colab
 - [x] K1, K2, S1 and S2
 - [x] Results and choice of the final model in the section document
-- [ ] After the merge: R1 to R4 and A1
+- [x] R1 to R4 and A1 on the complete application
+- [x] Security cases on the complete application, guard off and on
 
 ## Next step
 
-After the merge, run R1 to R4 and A1 with the fine-tuned Qwen (M3).
+The report (Part C) and the demo (Part D) can use the final results.
 
 ## Notes
 

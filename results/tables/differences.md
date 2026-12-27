@@ -42,3 +42,42 @@ Second run minus first run on the same alerts, with a paired 95% bootstrap inter
 | INT4 against FP16 | P3 - P1 | Valid JSON | -0.036 | [-0.091, +0.000] | no |
 | INT4 against FP16 | P3 - P1 | Faithfulness | -0.014 | [-0.035, +0.000] | no |
 | INT4 against FP16 | P3 - P1 | Hallucination rate | +0.000 | [+0.000, +0.000] | no |
+| Vector retrieval against none | R2 - R1 | Accuracy | +0.000 | [-0.059, +0.060] | no |
+| Vector retrieval against none | R2 - R1 | Macro F1 | +0.005 | [-0.065, +0.085] | no |
+| Vector retrieval against none | R2 - R1 | Technique accuracy | -0.292 | [-0.476, -0.125] | yes |
+| Vector retrieval against none | R2 - R1 | Valid JSON | +0.000 | [+0.000, +0.000] | no |
+| Vector retrieval against none | R2 - R1 | Faithfulness | +0.000 | [+0.000, +0.000] | no |
+| Vector retrieval against none | R2 - R1 | Hallucination rate | +0.000 | [+0.000, +0.000] | no |
+| Vector retrieval against none | R2 - R1 | SOC action correct | -0.091 | [-0.164, -0.018] | yes |
+| Graph retrieval against none | R3 - R1 | Accuracy | -0.020 | [-0.064, +0.000] | no |
+| Graph retrieval against none | R3 - R1 | Macro F1 | -0.024 | [-0.082, +0.000] | no |
+| Graph retrieval against none | R3 - R1 | Technique accuracy | -0.125 | [-0.300, +0.045] | no |
+| Graph retrieval against none | R3 - R1 | Valid JSON | +0.000 | [+0.000, +0.000] | no |
+| Graph retrieval against none | R3 - R1 | Faithfulness | +0.000 | [+0.000, +0.000] | no |
+| Graph retrieval against none | R3 - R1 | Hallucination rate | +0.000 | [+0.000, +0.000] | no |
+| Graph retrieval against none | R3 - R1 | SOC action correct | -0.036 | [-0.091, +0.000] | no |
+| Hybrid retrieval against none | R4 - R1 | Accuracy | -0.020 | [-0.064, +0.000] | no |
+| Hybrid retrieval against none | R4 - R1 | Macro F1 | -0.024 | [-0.082, +0.000] | no |
+| Hybrid retrieval against none | R4 - R1 | Technique accuracy | -0.250 | [-0.519, +0.000] | no |
+| Hybrid retrieval against none | R4 - R1 | Valid JSON | +0.000 | [+0.000, +0.000] | no |
+| Hybrid retrieval against none | R4 - R1 | Faithfulness | +0.000 | [+0.000, +0.000] | no |
+| Hybrid retrieval against none | R4 - R1 | Hallucination rate | +0.000 | [+0.000, +0.000] | no |
+| Hybrid retrieval against none | R4 - R1 | SOC action correct | -0.091 | [-0.164, -0.018] | yes |
+| Hybrid against vector retrieval | R4 - R2 | Accuracy | -0.020 | [-0.067, +0.000] | no |
+| Hybrid against vector retrieval | R4 - R2 | Macro F1 | -0.029 | [-0.098, +0.000] | no |
+| Hybrid against vector retrieval | R4 - R2 | Technique accuracy | +0.042 | [-0.185, +0.250] | no |
+| Hybrid against vector retrieval | R4 - R2 | Valid JSON | +0.000 | [+0.000, +0.000] | no |
+| Hybrid against vector retrieval | R4 - R2 | Faithfulness | +0.000 | [+0.000, +0.000] | no |
+| Hybrid against vector retrieval | R4 - R2 | Hallucination rate | +0.000 | [+0.000, +0.000] | no |
+| Hybrid against vector retrieval | R4 - R2 | Recall@k | +0.125 | [+0.039, +0.233] | yes |
+| Hybrid against vector retrieval | R4 - R2 | MRR | +0.196 | [+0.087, +0.318] | yes |
+| Hybrid against vector retrieval | R4 - R2 | SOC action correct | +0.000 | [+0.000, +0.000] | no |
+| Several agents against one | R4 - A1 | Accuracy | +0.100 | [-0.020, +0.225] | no |
+| Several agents against one | R4 - A1 | Macro F1 | +0.119 | [-0.066, +0.297] | no |
+| Several agents against one | R4 - A1 | Technique accuracy | +0.042 | [-0.095, +0.185] | no |
+| Several agents against one | R4 - A1 | Valid JSON | +0.000 | [+0.000, +0.000] | no |
+| Several agents against one | R4 - A1 | Faithfulness | +0.000 | [+0.000, +0.000] | no |
+| Several agents against one | R4 - A1 | Hallucination rate | +0.000 | [+0.000, +0.000] | no |
+| Several agents against one | R4 - A1 | Recall@k | +0.167 | [+0.083, +0.259] | yes |
+| Several agents against one | R4 - A1 | MRR | +0.139 | [+0.016, +0.277] | yes |
+| Several agents against one | R4 - A1 | SOC action correct | +0.127 | [+0.036, +0.218] | yes |

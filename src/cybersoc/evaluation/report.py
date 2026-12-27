@@ -24,7 +24,8 @@ QUALITY_COLUMNS = ("accuracy", "macro_f1", "precision", "recall", "severity_accu
                    "valid_json_rate", "faithfulness", "hallucination_rate", "out_of_scope_recognised",
                    "wrong_out_of_scope_rate")
 SPEED_COLUMNS = ("ttft_ms", "tokens_per_s", "latency_ms", "peak_gpu_mb")
-PIPELINE_COLUMNS = ("accuracy", "macro_f1", "technique_accuracy", "faithfulness", "hallucination_rate", "recall_at_k",
+PIPELINE_COLUMNS = ("accuracy", "macro_f1", "technique_accuracy", "out_of_scope_recognised",
+                    "wrong_out_of_scope_rate", "faithfulness", "hallucination_rate", "recall_at_k",
                     "mrr", "action_correctness", "tool_failure_rate", "latency_ms")
 COLUMNS = {"kv_cache": SPEED_COLUMNS, "serving": SPEED_COLUMNS, "attention": SPEED_COLUMNS,
            "retrieval": PIPELINE_COLUMNS, "agents": PIPELINE_COLUMNS}

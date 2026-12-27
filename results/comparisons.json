@@ -256,5 +256,274 @@
         "supported": false
       }
     }
+  },
+  {
+    "first": "R1",
+    "second": "R2",
+    "question": "Vector retrieval against none",
+    "metrics": {
+      "accuracy": {
+        "difference": 0.0,
+        "ci_low": -0.05882352941176472,
+        "ci_high": 0.05999999999999994,
+        "supported": false
+      },
+      "macro_f1": {
+        "difference": 0.004836382713620524,
+        "ci_low": -0.06502603650295548,
+        "ci_high": 0.08504445001021399,
+        "supported": false
+      },
+      "technique_accuracy": {
+        "difference": -0.2916666666666667,
+        "ci_low": -0.4762422360248447,
+        "ci_high": -0.125,
+        "supported": true
+      },
+      "valid_json_rate": {
+        "difference": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "supported": false
+      },
+      "faithfulness": {
+        "difference": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "supported": false
+      },
+      "hallucination_rate": {
+        "difference": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "supported": false
+      },
+      "action_correctness": {
+        "difference": -0.09090909090909083,
+        "ci_low": -0.1636363636363637,
+        "ci_high": -0.018181818181818188,
+        "supported": true
+      }
+    }
+  },
+  {
+    "first": "R1",
+    "second": "R3",
+    "question": "Graph retrieval against none",
+    "metrics": {
+      "accuracy": {
+        "difference": -0.020000000000000018,
+        "ci_low": -0.06382978723404253,
+        "ci_high": 0.0,
+        "supported": false
+      },
+      "macro_f1": {
+        "difference": -0.02381096028154861,
+        "ci_low": -0.0823403036837358,
+        "ci_high": 0.0,
+        "supported": false
+      },
+      "technique_accuracy": {
+        "difference": -0.125,
+        "ci_low": -0.3,
+        "ci_high": 0.045454545454545414,
+        "supported": false
+      },
+      "valid_json_rate": {
+        "difference": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "supported": false
+      },
+      "faithfulness": {
+        "difference": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "supported": false
+      },
+      "hallucination_rate": {
+        "difference": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "supported": false
+      },
+      "action_correctness": {
+        "difference": -0.036363636363636265,
+        "ci_low": -0.09090909090909094,
+        "ci_high": 0.0,
+        "supported": false
+      }
+    }
+  },
+  {
+    "first": "R1",
+    "second": "R4",
+    "question": "Hybrid retrieval against none",
+    "metrics": {
+      "accuracy": {
+        "difference": -0.020000000000000018,
+        "ci_low": -0.06382978723404253,
+        "ci_high": 0.0,
+        "supported": false
+      },
+      "macro_f1": {
+        "difference": -0.02381096028154861,
+        "ci_low": -0.0823403036837358,
+        "ci_high": 0.0,
+        "supported": false
+      },
+      "technique_accuracy": {
+        "difference": -0.25,
+        "ci_low": -0.5185555555555555,
+        "ci_high": 0.0,
+        "supported": false
+      },
+      "valid_json_rate": {
+        "difference": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "supported": false
+      },
+      "faithfulness": {
+        "difference": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "supported": false
+      },
+      "hallucination_rate": {
+        "difference": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "supported": false
+      },
+      "action_correctness": {
+        "difference": -0.09090909090909083,
+        "ci_low": -0.1636363636363637,
+        "ci_high": -0.018181818181818188,
+        "supported": true
+      }
+    }
+  },
+  {
+    "first": "R2",
+    "second": "R4",
+    "question": "Hybrid against vector retrieval",
+    "metrics": {
+      "accuracy": {
+        "difference": -0.020000000000000018,
+        "ci_low": -0.06670454545454543,
+        "ci_high": 0.0,
+        "supported": false
+      },
+      "macro_f1": {
+        "difference": -0.028647342995169134,
+        "ci_low": -0.09795004648570624,
+        "ci_high": 0.0,
+        "supported": false
+      },
+      "technique_accuracy": {
+        "difference": 0.04166666666666666,
+        "ci_low": -0.18518518518518517,
+        "ci_high": 0.25,
+        "supported": false
+      },
+      "valid_json_rate": {
+        "difference": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "supported": false
+      },
+      "faithfulness": {
+        "difference": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "supported": false
+      },
+      "hallucination_rate": {
+        "difference": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "supported": false
+      },
+      "recall_at_k": {
+        "difference": 0.12500000000000006,
+        "ci_low": 0.038878205128205105,
+        "ci_high": 0.2333712121212121,
+        "supported": true
+      },
+      "mrr": {
+        "difference": 0.1958333333333332,
+        "ci_low": 0.08679315476190484,
+        "ci_high": 0.31785824514991173,
+        "supported": true
+      },
+      "action_correctness": {
+        "difference": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "supported": false
+      }
+    }
+  },
+  {
+    "first": "A1",
+    "second": "R4",
+    "question": "Several agents against one",
+    "metrics": {
+      "accuracy": {
+        "difference": 0.09999999999999998,
+        "ci_low": -0.020408163265306145,
+        "ci_high": 0.2245379283788985,
+        "supported": false
+      },
+      "macro_f1": {
+        "difference": 0.11892873208662669,
+        "ci_low": -0.06594624016614707,
+        "ci_high": 0.2970984229429608,
+        "supported": false
+      },
+      "technique_accuracy": {
+        "difference": 0.04166666666666666,
+        "ci_low": -0.09523809523809523,
+        "ci_high": 0.18518518518518517,
+        "supported": false
+      },
+      "valid_json_rate": {
+        "difference": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "supported": false
+      },
+      "faithfulness": {
+        "difference": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "supported": false
+      },
+      "hallucination_rate": {
+        "difference": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "supported": false
+      },
+      "recall_at_k": {
+        "difference": 0.16666666666666674,
+        "ci_low": 0.08333333333333343,
+        "ci_high": 0.25925925925925924,
+        "supported": true
+      },
+      "mrr": {
+        "difference": 0.13888888888888873,
+        "ci_low": 0.015939311594202935,
+        "ci_high": 0.2773494047619045,
+        "supported": true
+      },
+      "action_correctness": {
+        "difference": 0.12727272727272732,
+        "ci_low": 0.036363636363636376,
+        "ci_high": 0.21818181818181825,
+        "supported": true
+      }
+    }
   }
 ]
