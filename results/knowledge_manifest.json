@@ -1,0 +1,17 @@
+{
+ "attack": {
+  "version": "20.2",
+  "documents": 1788,
+  "sha256": "3c1241303e9bac247574e1754c37cb0c21358b322fa95e6475c454c279b0a577"
+ },
+ "cwe": {
+  "version": "5.1",
+  "documents": 957,
+  "sha256": "80a5cc6afa1a8921a914cd7a36b46cdea8581f56ee634a948b20e9fa7ee84d8e"
+ },
+ "cve": {
+  "version": "2026.12.23",
+  "documents": 1867,
+  "sha256": "a3f9e35384b410faf0a31248ec922163be10495022af76ba2086c2890a20ca4b"
+ }
+}

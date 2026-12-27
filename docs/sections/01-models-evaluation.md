@@ -3,9 +3,9 @@
 This section chooses the language model of the assistant, teaches it our task, and measures it. It also gives the
 other sections one client for the model, and one command that runs every experiment of the complete application.
 
-> **State on 26 December 2026:** M1 to M4, K1, K2, S1 and S2 have real results from an RTX 5060 with 8 GB, and P1 to
-> P3 from a Tesla T4 on Kaggle. R1 to R4 and A1 (complete application) have **not run yet**. `results/summary.json`
-> lists every experiment with its state.
+> **State on 27 December 2026:** all 26 experiments have real results. P1 to P3 ran on a Tesla T4 on Kaggle, and all the
+> others on an RTX 5060 with 8 GB, including R1 to R4 and A1 on the complete application. `results/summary.json` lists
+> every experiment with its state.
 
 ## 1. Commands
 
@@ -22,7 +22,7 @@ python experiments/run_gpu.py M1 M2 M3 M4         # any id of section 5
 python scripts/models/serve.py --model qwen       # server on http://127.0.0.1:8001/v1
 python scripts/models/ask.py                      # one real alert through the server
 
-# After the merge, with every backend set to real in .env
+# Complete application, with every backend set to real in .env
 python experiments/run_pipeline.py                # R1 to R4 and A1
 ```
 
@@ -78,7 +78,10 @@ One QLoRA run per model, with `scripts/models/train.py`:
 The loss is almost flat from step 90. A value this low on the training data also means that the models know these
 examples nearly by heart, so only the validation and test scores say something about quality.
 
-The adapter stays out of Git. `results/raw/train_*.json` keeps its hash, its place, the settings and the loss curve.
+The adapters are not in Git. They are in the release
+[`adapters-v1`](https://github.com/AnasAhrarache/DEEP_LEARNING_SOC2/releases/tag/adapters-v1): unzip one into
+`~/cybersoc-adapters/`, then start the server with `--fine-tuned`. The base model comes from Hugging Face.
+`results/raw/train_*.json` keeps the hash of each adapter, the settings and the loss curve.
 
 ## 5. Experiments
 
@@ -152,7 +155,7 @@ in `results/charts/`. The numbers below come from these files.
 - **The base models see attacks nearly everywhere.** M1 calls 19 of the 26 harmless alerts harmful. After fine-tuning,
   no attack of the test set is missed, and all the wrong verdicts are on false positives and benign alerts.
 - **Techniques stay weak.** For 4 test alerts the technique does not exist in the training set, and both fine-tuned
-  models get all 4 wrong. RAG has to bring this knowledge, which is what R1 to R4 will measure.
+  models get all 4 wrong. RAG could bring this knowledge, but R1 to R4 below show that it does not in our application.
 - **The adapter costs speed**, about half of it for Qwen, because it stays separate from the 4-bit weights. Answers are
   shorter after fine-tuning, so the time per alert does not rise: 10.7 s for M3 against 11.5 s for M1.
 - **Valid JSON:** the 2 invalid answers of M1 have a backslash or a quotation mark that is not escaped.
@@ -185,6 +188,49 @@ in `results/charts/`. The numbers below come from these files.
 vLLM is 2.2 to 2.5 times faster on the small model of S1. Its memory is not in the table, because it reserves a fixed
 share of the card in advance.
 
+### The complete application (55 test alerts, fine-tuned Qwen, INT4)
+
+Every backend was real, on one card, with the same model, alerts, prompts and seed. No investigation failed.
+`results/knowledge_manifest.json` gives the versions of the ATT&CK, CWE and CVE data.
+
+| ID | Setup | Accuracy | Macro F1 | Technique accuracy | Recall@5 | SOC action correct | Time per alert |
+|---|---|---|---|---|---|---|---|
+| R1 | No retrieval, several agents | 0.84 | 0.80 [0.66, 0.91] | 0.42 | - | 0.84 | 22.2 s |
+| R2 | Vector, several agents | 0.84 | 0.81 [0.66, 0.92] | 0.13 | 0.30 | 0.75 | 26.4 s |
+| R3 | Graph, several agents | 0.82 | 0.78 [0.64, 0.89] | 0.29 | 0.19 | 0.80 | 24.6 s |
+| R4 | Hybrid, several agents | 0.82 | 0.78 [0.64, 0.89] | 0.17 | 0.42 | 0.75 | 25.9 s |
+| A1 | Hybrid, one agent | 0.72 | 0.66 [0.50, 0.80] | 0.13 | 0.26 | 0.62 | 17.7 s |
+
+| Out of scope | R1 | R2 | R3 | R4 | A1 |
+|---|---|---|---|---|---|
+| Normal alerts wrongly called out of scope, of 50 | 0 | 0 | 0 | 0 | 0 |
+| Out-of-scope alerts recognised, of 5 | 2 | 1 | 2 | 1 | 1 |
+
+- **Retrieval did not improve the verdicts.** No difference of accuracy or macro F1 between R1 and R2, R3 or R4 is
+  supported.
+- **Vector retrieval made the techniques worse**, by 0.29 [0.13, 0.48], and the proposed actions by 0.09 [0.02, 0.16].
+  Hybrid retrieval lowers the actions by the same amount. Its loss on techniques, 0.25, has an interval that touches 0.
+  Our explanation, which we did not test: the model was trained without documents, and it now copies ids from the
+  documents it receives, which are often not the right ones.
+- **Hybrid retrieval finds more of the right documents** than vector retrieval: recall@5 rises by 0.13 [0.04, 0.23] and
+  MRR by 0.20 [0.09, 0.32]. It still misses more than half of them, and the better documents do not give better
+  answers.
+- **Several agents propose better actions than one**, by 0.13 [0.04, 0.22], for 8 more seconds per alert. The gain in
+  macro F1, 0.12, is not supported. The single agent calls 12 harmless alerts attacks, against 4 for R4.
+- **No attack was missed** in the five runs. All the wrong verdicts are on false positives and benign alerts.
+- **Out-of-scope alerts are poorly recognised.** The model gives a verdict to most of them.
+- **Faithfulness is 1.00 and the hallucination rate is 0.00 in the five runs, but the application helps.** Its review step
+  removes a citation or a technique id that is not valid before the answer is saved. Over the 55 alerts it removed 1, 6,
+  1, 0 and 1 citations and 2, 4, 1, 10 and 6 technique ids for R1, R2, R3, R4 and A1. These two scores describe the
+  application, not the model alone, and must not be compared with M1 to M4.
+- **M3 alone has 0.90 of accuracy**, more than the application. The prompts differ, so this is not one of our
+  comparisons. The prompt of M3 is the one used for training.
+
+**Choices made before the test.** On the validation set, R4 wrongly called 0 of 50 normal alerts out of scope, and
+recognised 1 of 5. We tried clearer prompts (version 4), also on validation only. They were not better, so the prompts
+did not change (`results/prompt_check/`). Then the code, prompts and settings were frozen in commit `6971f97`, and
+nothing was tuned after the test. Only two columns were added to the tables, to show the out-of-scope rates.
+
 ### Check of the machine
 
 `scripts/models/machine_check.py` passes its six points: the card is supported by PyTorch, NF4 and INT8 load and answer,
@@ -216,6 +262,11 @@ If MLflow fails, the run goes to `var/mlflow_fallback.jsonl` and the experiment 
   M3 and M4 being right on all of them does not show that they can tell attacks from normal activity on real logs.
 - The hallucination rate does not check technique ids. The fine-tuned Phi wrote `T1210.005`, which does not exist.
 - With only 5 out-of-scope test alerts, that score says very little.
+- R1 to R4, A1 and the security cases ran **without** the SOC logs added to the RAG by pull request #5, which came after
+  the start of these runs. The effect of these logs is not measured.
+- The labels were not reviewed by a person of the team, so a few of them may be wrong.
+- The model was trained without retrieved documents. The result of R1 to R4 is about this model, not about RAG in general.
+- The quality of the written answers was not scored by a person.
 - Faithfulness and hallucination compare ids and values, not meaning. They miss a wrong conclusion from true facts, a
   number written as a word, or a wrong name without a special form. A correct sum that is not in the logs counts as an
   error.
@@ -226,7 +277,7 @@ If MLflow fails, the run goes to `var/mlflow_fallback.jsonl` and the experiment 
 
 **1. Why fine-tune when you already have RAG?**
 They solve different problems. RAG brings knowledge that changes, such as techniques, vulnerabilities and playbooks,
-and gives a source for each fact. Fine-tuning teaches a behaviour: the output format, the short style, citing event ids,
+and gives a source for each fact. In our tests it did not improve the verdicts (R1 to R4), and we say so. Fine-tuning teaches a behaviour: the output format, the short style, citing event ids,
 and saying "out of scope". We never use fine-tuning to store facts, because they would get old and have no source.
 
 **2. What do `temperature` and `top_p` do, and why is the temperature 0?**
