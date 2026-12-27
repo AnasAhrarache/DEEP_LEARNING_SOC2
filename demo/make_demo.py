@@ -42,10 +42,14 @@ GAP, TAIL, LEAD = 0.35, 0.9, 0.5  # seconds between sentences, and at the end an
 MIN_S, MAX_S, MAX_MB = 240, 285, 95
 PIPELINE = ("R1", "R2", "R3", "R4", "A1")
 # Alerts of the validation set.
-INCIDENT, ATTACKED, UNCLEAR = "alert:2030", "alert:2009", "alert:2004"
+INCIDENT, ATTACKED = "alert:2030", "alert:2009"
 SMALL_MODEL = ("Our final model needs a graphics card, so this laptop uses a smaller development model, "
                "which often finds no verdict. We chose an alert that it handles well.")
 FINAL_MODEL = "It uses our final model, the fine-tuned Qwen."
+CONVERTED_MODEL = "It uses our final model, the fine-tuned Qwen, converted to run on this laptop."
+# By MODEL_NAME: the sentence on the model, and an alert that this model calls out of scope.
+MODELS = {"cybersoc-dev": (SMALL_MODEL, "alert:2004"), "cybersoc-qwen-ft": (FINAL_MODEL, "alert:2008"),
+          "cybersoc-qwen-ft-gguf": (CONVERTED_MODEL, "alert:2008")}
 
 
 def run(*command: Any, **options: Any) -> subprocess.CompletedProcess[str]:
@@ -73,7 +77,7 @@ def value(results: dict[str, Any], name: str) -> str:
         return results[experiment]["metrics"][metric]["value"]
     try:
         if name == "model_sentence":
-            return SMALL_MODEL if Settings().model_name == "cybersoc-dev" else FINAL_MODEL
+            return MODELS[Settings().model_name][0]
         if name == "int4_memory_saving":
             return f"{100 * (1 - raw('P3', 'peak_gpu_mb') / raw('P1', 'peak_gpu_mb')):.0f}"
         if name.startswith("attacks_"):  # counts of the final security test, guard on
@@ -194,7 +198,7 @@ def record(scenes: list[dict[str, Any]], results: dict[str, Any], hardware: str)
     url = f"http://127.0.0.1:{port}"
     plan = {"url": url, "accounts": str(data / "demo_accounts.json"), "work": str(WORK / "frames"),
             "result": str(WORK / "recording.json"), "hardware": hardware, "tables": result_tables(results),
-            "incident": INCIDENT, "attacked": ATTACKED, "unclear": UNCLEAR, "scenes": scenes}
+            "incident": INCIDENT, "attacked": ATTACKED, "unclear": MODELS[settings.model_name][1], "scenes": scenes}
     shutil.rmtree(WORK / "frames", ignore_errors=True)
     (WORK / "frames").mkdir(parents=True)
     (WORK / "plan.json").write_text(json.dumps(plan), encoding="utf-8")
@@ -287,7 +291,7 @@ def main() -> int:
     parser.add_argument("--final", action="store_true")
     parser.add_argument("--voice-only", action="store_true")
     parser.add_argument("--scenes", nargs="+", type=int)
-    parser.add_argument("--hardware", default="This laptop has no graphics card.", help="shown where waiting time is cut")
+    parser.add_argument("--hardware", default="This laptop only has integrated graphics.", help="shown where waiting time is cut")
     args = parser.parse_args()
     if args.final and (args.scenes or args.voice_only):
         parser.error("--final makes the complete video")
