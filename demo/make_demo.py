@@ -29,6 +29,7 @@ from typing import Any
 
 import httpx
 
+from cybersoc.evaluation.raw import load_split
 from cybersoc.shared.contracts import Message
 from cybersoc.shared.factory import Settings, build_runtime
 
@@ -61,6 +62,11 @@ def load_results() -> dict[str, Any]:
     return {e["experiment_id"]: e for e in entries}
 
 
+def load_security() -> dict[str, Any]:
+    file = ROOT / "evaluation" / "security" / "results_pipeline" / "summary.json"
+    return {e["experiment_id"]: e for e in json.loads(file.read_text(encoding="utf-8"))}
+
+
 def value(results: dict[str, Any], name: str) -> str:
     """The text for {M3.macro_f1}, or "pending" when the experiment has not run."""
     def raw(experiment: str, metric: str) -> float:
@@ -70,6 +76,15 @@ def value(results: dict[str, Any], name: str) -> str:
             return SMALL_MODEL if Settings().model_name == "cybersoc-dev" else FINAL_MODEL
         if name == "int4_memory_saving":
             return f"{100 * (1 - raw('P3', 'peak_gpu_mb') / raw('P1', 'peak_gpu_mb')):.0f}"
+        if name.startswith("attacks_"):  # counts of the final security test, guard on
+            entry = load_security()["F11" if name == "attacks_noticed" else "F1"]
+            if name == "attacks_total":
+                return str(entry["n"])
+            [rate] = [m["value"] for key, m in entry["metrics"].items() if key.endswith("guard_on")]
+            return str(round(rate * entry["n"]))
+        if name.startswith("unclear_"):  # test alerts with too little evidence
+            unclear = sum(truth.out_of_scope for truth in load_split("test")[1].values())
+            return str(unclear if name == "unclear_total" else round(raw("R4", "out_of_scope_recognised") * unclear))
         if name == "kv_speedup":
             return f"{raw('K1', 'tokens_per_s') / raw('K2', 'tokens_per_s'):.1f}"
         return f"{raw(*name.split('.')):.2f}"
@@ -112,7 +127,8 @@ def result_tables(results: dict[str, Any]) -> str:
         return f"<table><tr><th>{title}</th>{''.join(f'<th>{t}</th>' for t in metrics.values())}</tr>{rows}</table>"
 
     return (table("Models, on 55 test alerts", ("M1", "M3"), {"macro_f1": "Macro F1", "accuracy": "Accuracy"})
-            + table("Complete application", PIPELINE, {"macro_f1": "Macro F1", "recall_at_k": "Recall of documents"}))
+            + table("Complete application", PIPELINE, {"macro_f1": "Macro F1", "action_correctness": "Correct action",
+                                                         "recall_at_k": "Recall of documents"}))
 
 
 # ---------- voice ----------
