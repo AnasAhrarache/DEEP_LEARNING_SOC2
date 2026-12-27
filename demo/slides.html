@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>CyberSOC AI: slides of the demo</title>
+<style>
+  :root { --ink: #1c2730; --muted: #5a6771; --line: #c3cdd4; --side: #1f3a4d; --accent: #1b5e86; --ground: #f3f5f6; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--ground); color: var(--ink); font: 32px/1.4 "Segoe UI", system-ui, sans-serif; }
+  section { display: none; width: 1920px; height: 960px; padding: 50px 110px; }
+  section.on { display: block; }
+  h1 { font-size: 84px; margin: 230px 0 10px; } h2 { font-size: 54px; margin: 0 0 28px; }
+  .sub { font-size: 38px; color: var(--muted); }
+  .flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px 60px; }
+  .box { position: relative; background: #fff; border: 2px solid var(--line); border-radius: 8px; padding: 20px 24px; min-height: 150px; font-size: 27px; }
+  .box b { display: block; font-size: 33px; } .wide { grid-column: span 4; min-height: 0; padding: 14px 24px; }
+  .dark { background: var(--side); border-color: var(--side); color: #fff; }
+  .next::after { content: "→"; position: absolute; right: -50px; top: 45px; font-size: 40px; color: var(--accent); }
+  .agents { grid-column: span 4; display: grid; grid-template-columns: 1fr 1.7fr 1fr 1fr; gap: 60px; }
+  .stack { position: relative; display: grid; gap: 10px; } .stack .box { min-height: 0; padding: 10px 24px; }
+  ol, ul { margin: 0; padding-left: 50px; font-size: 38px; } li { margin: 0 0 24px; }
+  table { border-collapse: collapse; width: 100%; background: #fff; margin-bottom: 34px; font-size: 32px; }
+  th, td { text-align: left; padding: 12px 24px; border-bottom: 2px solid var(--line); } th { color: var(--muted); font-size: 27px; }
+  td.n { font-variant-numeric: tabular-nums; } .note { color: var(--muted); font-size: 27px; }
+</style></head><body>
+<section id="title"><h1>CyberSOC AI</h1><p class="sub">An assistant for security analysts that shows its sources and never acts alone</p>
+  <p class="sub">Master SITBD, FST Tanger</p></section>
+<section id="architecture"><h2>Architecture</h2><div class="flow">
+  <div class="agents">
+    <div class="box next"><b>Alert</b>Cleaned by the security guard</div>
+    <div class="stack next"><div class="box"><b>Hybrid search</b>Meaning and keywords: ChromaDB, BM25</div>
+      <div class="box"><b>Knowledge graph</b>NetworkX or Neo4j</div><div class="box"><b>Threat intelligence</b>Known indicators</div></div>
+    <div class="box next"><b>Investigation</b>Verdict, sourced claims, or out of scope</div>
+    <div class="box"><b>Response</b>Proposed actions, checked by a policy</div></div>
+  <div class="box wide">A <strong>triage</strong> agent reads the alert before the three searches. The local language model answers in a fixed JSON format.</div>
+  <div class="box wide dark"><b>A person approves or rejects</b>Then the action runs in an isolated Docker sandbox, on a simulated environment</div>
+  <div class="box wide">Every step goes to an <strong>audit log</strong>, where each entry holds the hash of the one before</div>
+</div></section>
+<section id="steps"><h2>Steps followed</h2><ol>
+  <li>Shared contracts and mocks, so that three people could work at the same time</li>
+  <li>Dataset: 653 training, 55 validation and 55 test alerts, from separate scenarios</li>
+  <li>Fine-tuning of Qwen3-4B and Phi-4-mini with QLoRA, then speed and precision tests</li>
+  <li>Knowledge: ingest, preprocess, embed, store, retrieve, generate, review</li>
+  <li>Application, approval, sandbox, audit log, and security tests</li>
+  <li>Integration with every component real, then the final experiments</li></ol></section>
+<section id="results"><h2>Main results</h2><div id="tables"></div>
+  <p class="note">95 % bootstrap intervals in brackets. Generated from results/summary.json.</p></section>
+<section id="limits"><h2>Limits</h2><ul>
+  <li>55 test alerts: small differences cannot be shown</li>
+  <li>Most alerts are synthetic, and cleaner than real logs</li>
+  <li>The labels have not been reviewed by a person yet</li>
+  <li>The guard misses new forms of attack</li>
+  <li>Response actions are simulated</li></ul>
+  <p class="note">The voice of this video is synthetic (Piper, LJSpeech).</p></section>
+</body></html>
