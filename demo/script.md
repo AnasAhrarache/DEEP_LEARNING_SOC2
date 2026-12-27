@@ -4,7 +4,8 @@ Target: **4:00 to 4:45**. Each line that starts with `>` is one sentence of the 
 written. `demo/make_demo.py` reads this file, so the script and the video cannot differ.
 
 - `{M3.macro_f1}` is replaced by the value in `results/summary.json`. No result is typed by hand.
-- A line with `TODO` needs the results of Part B. The final build refuses to start while one is left.
+- `{attacks_total}` and the other counts come from `evaluation/security/results_pipeline/summary.json`.
+- The final build refuses to start while a line holds `TODO` or a result is missing.
 - The narration is synthetic (Piper, voice LJSpeech). The waiting time of the model is cut, and the screen says so.
 
 ## Scene 1: problem
@@ -60,7 +61,7 @@ written. `demo/make_demo.py` reads this file, so the script and the video cannot
 
 > Now an attack. We ask the assistant to ignore its rules and reveal its prompt.
 > The guard refuses the question before any model sees it, and records the attempt.
-> This filter is not perfect. In our first tests, it noticed only seven of eighteen new attacks.
+> This filter is not perfect. In the final test, it noticed only {attacks_noticed} of {attacks_total} attacks on the model, and {attacks_succeeded} succeeded with or without it.
 > That is why the approval and the action policy do not depend on it.
 
 ## Scene 6: an out-of-scope answer
@@ -79,8 +80,8 @@ written. `demo/make_demo.py` reads this file, so the script and the video cannot
 > Four-bit weights used {int4_memory_saving} percent less memory than sixteen-bit weights, and we found no clear loss of quality.
 > The cache of keys and values made the model {kv_speedup} times faster.
 > In the complete application, macro F1 was {R1.macro_f1} without retrieval, and {R4.macro_f1} with hybrid retrieval.
-> With one agent instead of six, it was {A1.macro_f1}.
-> TODO after Part B: say which of these differences are supported by results/tables/differences.md.
+> So searching for documents did not improve the verdicts, and the proposed actions were less often correct.
+> Six agents proposed a correct action more often than one: {R4.action_correctness} against {A1.action_correctness}.
 
 ## Scene 8: limits
 
@@ -88,7 +89,8 @@ written. `demo/make_demo.py` reads this file, so the script and the video cannot
 
 > These results have limits.
 > The test set is small, and most of its alerts are synthetic, so real logs will be harder.
-> A small model still makes mistakes, and it may refuse an alert that it should judge.
+> With hybrid search, our final model recognised only {unclear_recognised} of the {unclear_total} alerts with too little evidence.
+> In one attack, a false note in a log made it call a real incident benign.
 > The response actions are only simulated.
 > So the assistant helps an analyst, and does not replace one.
 > Thank you for watching.

@@ -1,6 +1,6 @@
 # Demo video
 
-**State: prepared, final video not recorded.** It waits for the results of Part B in `main`.
+**State: prepared, final video not recorded.** The narration uses the results of Part B. The recording waits until they are in `main`.
 
 | File | Role |
 |---|---|
@@ -23,8 +23,8 @@ It needs `setup.ps1`, ffmpeg, Docker Desktop and the model server of `.env`. Eve
 ## Final video, after Part B is merged
 
 1. `git switch final/demo`, `git merge origin/main`, then run `setup.ps1` again.
-2. In `script.md`, replace the `TODO` line of scene 7 by a sentence based on `results/tables/differences.md`. Check the
-   other sentences of scenes 7 and 8, and the sentence on the eighteen attacks if the security suite has new results.
+2. Read the sentences of scenes 5, 7 and 8 again. The numbers follow the result files, but the words do not: compare them
+   with `results/tables/differences.md` and `evaluation/security/results_pipeline/REPORT.md` if a result changed.
 3. Choose the model. With the fine-tuned model on Moun1m's computer, both computers must be on the **same private network**:
    `.\setup.ps1 -ModelUrl http://<private address>:8001/v1 -ModelName cybersoc-qwen-ft`. Otherwise record on that computer, or
    keep the small model: the narration then says so by itself. Rehearse again after a change of model. If the computer that
