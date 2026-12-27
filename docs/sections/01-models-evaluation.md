@@ -262,6 +262,8 @@ If MLflow fails, the run goes to `var/mlflow_fallback.jsonl` and the experiment 
   M3 and M4 being right on all of them does not show that they can tell attacks from normal activity on real logs.
 - The hallucination rate does not check technique ids. The fine-tuned Phi wrote `T1210.005`, which does not exist.
 - With only 5 out-of-scope test alerts, that score says very little.
+- R1 to R4, A1 and the security cases ran **without** the SOC logs added to the RAG by pull request #5, which came after
+  the start of these runs. The effect of these logs is not measured.
 - The labels were not reviewed by a person of the team, so a few of them may be wrong.
 - The model was trained without retrieved documents. The result of R1 to R4 is about this model, not about RAG in general.
 - The quality of the written answers was not scored by a person.
