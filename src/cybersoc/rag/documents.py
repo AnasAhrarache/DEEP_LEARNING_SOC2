@@ -6,7 +6,8 @@ from dataclasses import dataclass, field
 
 LABELS = {  # prefix of an ATT&CK id -> node label
     "TA": "Tactic", "T": "Technique", "G": "Group", "S": "Software", "M": "Mitigation"}
-KIND_LABELS = {"cve": "Vulnerability", "cwe": "Weakness", "playbook": "Playbook", "threat_intel": "ThreatIntel"}
+KIND_LABELS = {"cve": "Vulnerability", "cwe": "Weakness", "playbook": "Playbook", "threat_intel": "ThreatIntel",
+               "log": "Log"}
 
 # Common abbreviations of ATT&CK entries that analysts write in alerts.
 ALIASES = {"attack:T1021.001": ("RDP",), "attack:TA0011": ("C2",), "attack:T1021.002": ("SMB",)}

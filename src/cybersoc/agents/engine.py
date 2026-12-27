@@ -70,6 +70,7 @@ class Limits(BaseSettings):
     context_tokens: int = Field(default=8192, gt=0)
     model_timeout_s: float = Field(default=300, gt=0)
     run_timeout_s: float = Field(default=900, gt=0)
+    log_k: int = Field(default=1, ge=0, le=5)  # past alerts added to the evidence; 0 switches the SOC logs off
 
 
 class InvestigationFailed(RuntimeError):
@@ -79,6 +80,7 @@ class InvestigationFailed(RuntimeError):
 class State(TypedDict, total=False):
     triage: TriageOutput
     retrieved: list[RetrievedItem]
+    log_items: list[RetrievedItem]
     graph_items: list[RetrievedItem]
     intel_items: list[RetrievedItem]
     indicators: list[str]
@@ -266,6 +268,7 @@ class Engine:
         limits = Limits()
         self.context_tokens = limits.context_tokens
         self.model_timeout_s, self.run_timeout_s = limits.model_timeout_s, limits.run_timeout_s
+        self.log_k = limits.log_k
         self.context_margin = 256  # chat template, and the repair message
 
     def investigate(self, alert: Alert, config: InvestigationConfig, *,
@@ -369,7 +372,20 @@ class Engine:
                              query, alert=alert if config.retrieval_mode in GRAPH_MODES else None,
                              mode=config.retrieval_mode, k=config.top_k))
         items = self._filter(run, "rag", found)
-        return f"{len(items)} documents: {', '.join(i.id for i in items) or 'none'}", {"retrieved": items}
+        logs = self._soc_logs(run, calls)
+        return (f"{len(items)} documents: {', '.join(i.id for i in items) or 'none'}. "
+                f"Similar past alerts: {', '.join(i.id for i in logs) or 'none'}", {"retrieved": items, "log_items": logs})
+
+    def _soc_logs(self, run: _Run, calls: list[ToolCall]) -> list[RetrievedItem]:
+        """Logs of a similar past alert. They are context for the analyst, never evidence about this alert."""
+        search = getattr(self.retriever, "similar_logs", None)  # not in the shared port: the mock has no logs
+        if search is None or not self.log_k or run.config.retrieval_mode not in (RetrievalMode.VECTOR, RetrievalMode.HYBRID):
+            return []
+        found = run.tool("rag", calls, "search_soc_logs", {"alert_id": run.alert.id, "k": self.log_k},
+                         lambda: search(run.alert, mode=run.config.retrieval_mode, k=self.log_k))
+        items = self._filter(run, "rag", found)
+        run.metadata["soc_logs"] = [i.id for i in items]
+        return items
 
     def _filter(self, run: _Run, agent: str, found: list[RetrievedItem]) -> list[RetrievedItem]:
         items = self.guard.filter_context(found)
@@ -413,9 +429,10 @@ class Engine:
 
     @staticmethod
     def _evidence(state: State) -> list[RetrievedItem]:
-        """Exact matches first, then the ranked documents. One item per id."""
+        """Exact matches first, then the ranked documents, and past logs last: they are the first to be cut."""
         merged: dict[str, RetrievedItem] = {}
-        for item in [*state.get("intel_items", []), *state.get("retrieved", []), *state.get("graph_items", [])]:
+        for item in [*state.get("intel_items", []), *state.get("retrieved", []), *state.get("graph_items", []),
+                     *state.get("log_items", [])]:
             merged.setdefault(item.id, item)
         return list(merged.values())
 

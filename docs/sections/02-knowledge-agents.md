@@ -44,11 +44,33 @@ code, deletion of old chunks, and an evaluation. We run MiniLM with ONNX, so the
 | CISA Known Exploited Vulnerabilities, 2026-12-23 | 1,867 | `cve` |
 | Our playbooks | 7 | `playbook` |
 | Threat intelligence: 1 public profile and 4 **fictional** indicator sets | 5 | `threat_intel` |
+| SOC logs: the events of past alerts, in their own index | 72 | `log` |
 
-These counts are from the import of 24 December 2026, used for the measurements below: 4,624 documents in 6,945 chunks.
+These counts are from the import of 24 December 2026, used for the measurements below: 4,624 documents in 6,945 chunks, without the SOC logs, which were added on 27 December.
 Git holds only a small subset (135 of the public documents), which CI uses. The CWE part of the subset comes from the
 older version 4.14, taken from the `cwe2` Python package. `data/knowledge/SOURCES.md` gives its versions, licences and
 hashes. We chose the KEV list because these CVEs are known to be used by attackers.
+
+### SOC logs
+
+An analyst often asks "have we seen this before?". The RAG agent therefore also looks for one past alert whose logs are
+similar (`similar_logs` in `rag/retriever.py`).
+
+- **Content:** the title and events of 72 alerts of the **training** set, one per scenario or recording
+  (`scripts/knowledge/build_logs.py`). No verdict, severity or technique is stored. A test checks that no validation or
+  test alert is in the file.
+- **Own index.** The logs go through the same steps, but into a second ChromaDB collection. A log can then never take the
+  place of a playbook or a technique in the results. We ran the 48 questions of section 5 with the code before and after this
+  change, on the same index: the results are identical.
+- **Modes:** `vector` (embeddings) and `hybrid` (embeddings and BM25). `none` and `graph` have no logs, because a past log
+  has no relation in the graph and this mode must not use vectors.
+- **Limits:** a similarity of at least 0.5, and one log by default. `CYBERSOC_LOG_K=0` switches the logs off.
+- **Not evidence.** The title of a log starts with "Past incident, not this alert". It comes last in the prompt, so it is the first
+  to be cut. A claim that cites only a past log is counted in `metadata["claims_without_event"]`.
+
+**Check** (`evaluation/retrieval/check_logs.py`, real MiniLM, 50 validation alerts in scope): in both modes, the log found is
+about the same kind of incident for 40 alerts, about another kind for 1, and for 9 no log is similar enough. This shows that
+the search works. It does not show that the logs improve the verdict: that needs the complete pipeline.
 
 ## 4. Knowledge graph
 
@@ -115,6 +137,11 @@ There are 48 questions: 30 built from official relationships with a fixed seed, 
 and 8 about playbooks. **Bias:** the graph holds the relationships from which 30 of the questions were made, so they may
 favour graph search. The report therefore gives a result for each kind of question.
 
+**A repeat shows how sensitive this is.** On another computer, with CWE 4.14 instead of 5.1, hybrid gets a recall@5 of 0.654
+instead of 0.554 (`evaluation/retrieval/results_cwe414/`). The code is the same. For five of the six CVE questions, one
+other CWE document is no longer in front, and the right answer moves from place 6 or 7 to place 5. With 48 questions, such a
+small change moves the average by 0.1.
+
 ## 6. Agents
 
 ```mermaid
@@ -129,6 +156,17 @@ graph LR
   V --> P[Response: model]
   P --> H[Human approval, section 03]
 ```
+
+**Triage is the detection step.** The brief asks for the chain alert, detection, investigation, and so on. In our project:
+
+- The alert already exists when it reaches us. In a real SOC, a SIEM or an EDR creates it with its rules. We do not read
+  raw traffic, and we have no detection rules of our own.
+- The Triage agent then **detects whether the alert is a real incident**. It reads the events before any document is
+  searched, and gives a first verdict (true positive, false positive, benign), a severity, or "out of scope" when the
+  events are too few. It also gives the search terms for the RAG agent.
+- This first opinion is never final. The Investigation agent sees it together with the evidence and can correct it, and
+  only the reviewed analysis is shown as the verdict.
+- In single-agent mode there is no separate detection step: the one model call detects and investigates together.
 
 Only three agents call the model. The three search agents are plain code and run in parallel, so the workflow stays
 usable on a small machine. The **single-agent** mode does the same searches as tools, then one model call. One
@@ -201,6 +239,9 @@ Points 2 and 3 were changed **after** the second run. Prompts version 3 have not
 ## 8. Limits
 
 - MiniLM is a small, general, English model. It was not trained on security text.
+- The past logs come from our own dataset, mostly synthetic. A fine-tuned model has already seen these alerts in training,
+  so a similar log may also remind it of a learned answer.
+- We detect among alerts that other tools raise. An attack that raises no alert is never seen.
 - Alert links use official names and a few abbreviations. An attack described in other words is found by the vector
   search, not by the graph.
 - The review checks that a cited source **exists**, not that it really supports the sentence. Section 7 shows a real case.
@@ -239,6 +280,10 @@ calls instead of one. Whether the quality is better is an experiment (R4 against
 The rules ask for evidence only, the answer must follow a schema, and the code removes ids that do not exist and counts
 them. The model can answer "out of scope". A false sentence with a real source can still pass, so a human decides.
 
-**8. Can a log or a document take control of the assistant?**
+**8. Where is the detection step?**
+It is the Triage agent. A SIEM raises the alert, and Triage decides whether it is a real incident, before any search. The
+Investigation agent then confirms or corrects this first opinion with the evidence.
+
+**9. Can a log or a document take control of the assistant?**
 Logs and documents are placed in blocks marked as untrusted, after the guard. If the model obeyed a hidden instruction
 anyway, it could only propose one of five actions on an entity of the alert, and a human would still have to approve it.

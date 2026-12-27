@@ -13,7 +13,15 @@ from pathlib import Path
 
 from cybersoc.graph.factory import create_graph_store
 from cybersoc.rag.embedders import create_embedder
-from cybersoc.rag.pipeline import KnowledgeError, ingest, open_client, preprocess, store
+from cybersoc.rag.pipeline import (
+    KnowledgeError,
+    ingest,
+    ingest_logs,
+    logs_collection,
+    open_client,
+    preprocess,
+    store,
+)
 from cybersoc.shared.factory import Settings
 
 
@@ -27,10 +35,14 @@ def main() -> None:
               "For the complete data: python scripts/knowledge/import_data.py")
     chunks = preprocess(documents, chunk_size=settings.chunk_size, chunk_overlap=settings.chunk_overlap)
     print(f"preprocess: {len(chunks)} chunks of at most {settings.chunk_size} characters")
-    result = store(open_client(settings.chroma_path), settings.collection_name, chunks,
-                   create_embedder(settings.embedding_model), progress=True)
+    client, embedder = open_client(settings.chroma_path), create_embedder(settings.embedding_model)
+    result = store(client, settings.collection_name, chunks, embedder, progress=True)
     print(f"embed and store: {result['written']} written, {result['deleted']} deleted, "
           f"{result['chunks'] - result['written']} unchanged ({time.perf_counter() - start:.0f} s)")
+    logs = ingest_logs(settings.knowledge_path)
+    result = store(client, logs_collection(settings.collection_name),
+                   preprocess(logs, chunk_size=settings.chunk_size, chunk_overlap=settings.chunk_overlap), embedder)
+    print(f"SOC logs, in their own index: {len(logs)} past alerts, {result['chunks']} chunks, {result['written']} written")
     if settings.graph_engine == "neo4j":
         create_graph_store(settings)
         print("graph: loaded in Neo4j")
