@@ -4,12 +4,23 @@ A SOC analyst assistant built as a student project. Three sections — models/ev
 
 ## Quick start
 
-```bash
+On Windows, with Python 3.11 or later, Node 20, Docker Desktop (for the sandbox) and [Ollama](https://ollama.com):
+
+```powershell
 git clone https://github.com/AnasAhrarache/DEEP_LEARNING_SOC2.git cybersoc
 cd cybersoc
-pip install -r requirements/dev.txt
-pytest -m "not gpu and not neo4j and not llm and not docker"
+.\setup.ps1                                     # packages, .env, knowledge index, dashboard, accounts, sandbox image
+.\.venv\Scripts\python scripts\shared\setup_ollama.py   # once: the small development model, about 2 GB
+.\start.ps1                                     # http://127.0.0.1:8000, passwords in var\demo_accounts.json
+.\stop.ps1
+.\test.ps1                                      # every check; -SkipDocker without Docker Desktop
 ```
+
+**Model server on another computer.** `.\setup.ps1 -ModelUrl http://192.168.1.20:8001/v1 -ModelName cybersoc-qwen-ft`
+writes both values in `.env`; then restart. On the other computer, start `scripts/models/serve.py` with `--host` and its
+private address. The server has **no password** and the prompts are **not encrypted**: do this only on a private network
+that you trust, never on public Wi-Fi or with a port opened to the internet, and allow only your own computer in the
+firewall.
 
 ## Structure
 
@@ -36,7 +47,7 @@ ingest → preprocess → embed → store → retrieve → generate → review
 
 ## Configuration
 
-Copy `.env.example` to `.env`. All backends default to `mock`.  
-Set `MODEL_BACKEND=basic` and run `python scripts/shared/setup_ollama.py` to use Ollama.
+`setup.ps1` creates `.env` with every backend real, the validation alerts and the real results. In `.env.example`, all
+backends are `mock`: this needs no model and is enough for the tests. `docs/INTEGRATION.md` describes the merged application.
 
 See `docs/CONTRACTS.md` for the full interface specification.

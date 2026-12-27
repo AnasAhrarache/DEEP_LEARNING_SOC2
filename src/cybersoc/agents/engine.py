@@ -10,7 +10,6 @@ from __future__ import annotations
 import json
 import logging
 import operator
-import os
 import threading
 import time
 import uuid
@@ -19,7 +18,8 @@ from datetime import UTC, datetime
 from typing import Annotated, Any, TypedDict, TypeVar
 
 from langgraph.graph import END, START, StateGraph
-from pydantic import BaseModel, ValidationError
+from pydantic import BaseModel, Field, ValidationError
+from pydantic_settings import BaseSettings, SettingsConfigDict
 
 from cybersoc.shared.contracts import (
     ActionType,
@@ -63,8 +63,13 @@ MAX_GRAPH_ITEMS = 3
 STEP_LIMIT = 12  # LangGraph stops a run after this many super-steps; the longest path uses 4
 
 
-def _number(name: str, default: int) -> int:
-    return int(os.environ.get(name, default))
+class Limits(BaseSettings):
+    """CYBERSOC_CONTEXT_TOKENS and so on, from the environment or .env. They are not in the shared Settings."""
+    model_config = SettingsConfigDict(env_file=".env", extra="ignore", env_prefix="CYBERSOC_", protected_namespaces=())
+
+    context_tokens: int = Field(default=8192, gt=0)
+    model_timeout_s: float = Field(default=300, gt=0)
+    run_timeout_s: float = Field(default=900, gt=0)
 
 
 class InvestigationFailed(RuntimeError):
@@ -93,7 +98,7 @@ class _Run:
         self.steps: dict[str, AgentStep] = {}
         self.counts = ReviewCounts()
         self.metadata: dict[str, Any] = {"prompts": [], "repairs": 0, "evidence_cut": 0, "model_calls": 0,
-                                         "prompt_tokens": 0, "completion_tokens": 0, "ttft_ms": []}
+                                         "prompt_tokens": 0, "completion_tokens": 0, "model_latency_ms": 0.0, "ttft_ms": []}
         self.model_name = ""
         self.question = ""
         self.deadline = time.monotonic() + engine.run_timeout_s
@@ -141,7 +146,7 @@ class _Run:
 
     def check_time(self) -> None:
         if time.monotonic() > self.deadline:
-            raise InvestigationFailed(f"The investigation took more than {self.engine.run_timeout_s} s")
+            raise InvestigationFailed(f"The investigation took more than {self.engine.run_timeout_s:.0f} s")
 
     # ---------- audit and tools ----------
     def audit(self, event_type: str, actor: str, payload: dict[str, Any]) -> None:
@@ -229,8 +234,10 @@ class _Run:
         response: ModelResponse = result["response"]
         self.model_name = response.model
         self.metadata["model_calls"] += 1
+        self.metadata["repairs"] += bool(response.metadata.get("repaired"))  # the client may repair an answer itself
         self.metadata["prompt_tokens"] += response.prompt_tokens
         self.metadata["completion_tokens"] += response.completion_tokens
+        self.metadata["model_latency_ms"] += response.latency_ms
         if response.ttft_ms is not None:
             self.metadata["ttft_ms"].append(round(response.ttft_ms, 1))
         self.audit("decision", name, {"model": response.model, "answer": response.text})
@@ -256,10 +263,9 @@ class Engine:
                  audit: AuditSink, intel: ThreatIntelIndex) -> None:
         self.model, self.retriever, self.graph = model, retriever, graph
         self.guard, self.audit, self.intel = guard, audit, intel
-        # Limits of this section. They are not in the shared Settings, so they have their own variables.
-        self.context_tokens = _number("CYBERSOC_CONTEXT_TOKENS", 8192)
-        self.model_timeout_s = _number("CYBERSOC_MODEL_TIMEOUT_S", 300)
-        self.run_timeout_s = _number("CYBERSOC_RUN_TIMEOUT_S", 900)
+        limits = Limits()
+        self.context_tokens = limits.context_tokens
+        self.model_timeout_s, self.run_timeout_s = limits.model_timeout_s, limits.run_timeout_s
         self.context_margin = 256  # chat template, and the repair message
 
     def investigate(self, alert: Alert, config: InvestigationConfig, *,

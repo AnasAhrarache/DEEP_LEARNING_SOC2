@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import sys
 import time
+from pathlib import Path
 
 from cybersoc.graph.factory import create_graph_store
 from cybersoc.rag.embedders import create_embedder
@@ -20,6 +21,10 @@ def main() -> None:
     settings, start = Settings(), time.perf_counter()
     documents = ingest(settings.knowledge_path)
     print(f"ingest: {len(documents)} documents")
+    missing = [n for n in ("attack", "cwe", "cve") if not (Path(settings.knowledge_path) / "full" / f"{n}.json").is_file()]
+    if missing:
+        print(f"WARNING: only the small subset of Git for {', '.join(missing)}. "
+              "For the complete data: python scripts/knowledge/import_data.py")
     chunks = preprocess(documents, chunk_size=settings.chunk_size, chunk_overlap=settings.chunk_overlap)
     print(f"preprocess: {len(chunks)} chunks of at most {settings.chunk_size} characters")
     result = store(open_client(settings.chroma_path), settings.collection_name, chunks,
