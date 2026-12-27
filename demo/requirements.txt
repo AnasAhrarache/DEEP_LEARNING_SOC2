@@ -1,0 +1,2 @@
+# Free, offline text to speech. In its own environment: the application does not need it.
+piper-tts>=1.9,<2
