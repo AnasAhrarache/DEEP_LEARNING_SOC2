@@ -139,7 +139,7 @@ favour graph search. The report therefore gives a result for each kind of questi
 
 **A repeat shows how sensitive this is.** On another computer, with CWE 4.14 instead of 5.1, hybrid gets a recall@5 of 0.654
 instead of 0.554 (`evaluation/retrieval/results_cwe414/`). The code is the same. For five of the six CVE questions, one
-other CWE document is no longer in front, and the right answer moves from place 6 or 7 to place 5. With 48 questions, such a
+or two other CWE documents are no longer in front, and the right answer moves from place 6 or 7 to place 5. With 48 questions, such a
 small change moves the average by 0.1.
 
 ## 6. Agents
