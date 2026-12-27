@@ -29,7 +29,7 @@ After the merge, run R1 to R4 and A1 with the fine-tuned Qwen (M3).
 - `mlflow-skinny` replaces the complete MLflow in `requirements/models.txt`, because it is much smaller. Only the web
   page of MLflow needs the complete package.
 
-- The adapters are only on the computer of Person 1, in `~/cybersoc-adapters` (133 MB). The others need a copy to use M3.
+- The adapters are in the GitHub release `adapters-v1`. They need the base model, about 8 GB, and an NVIDIA card.
 - If PyTorch no longer finds the card in WSL, `wsl --shutdown` in Windows and a new start of Ubuntu fix it.
 
 ## Contract requests

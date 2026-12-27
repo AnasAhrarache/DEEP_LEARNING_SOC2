@@ -77,7 +77,10 @@ One QLoRA run per model, with `scripts/models/train.py`:
 The loss is almost flat from step 90. A value this low on the training data also means that the models know these
 examples nearly by heart, so only the validation and test scores say something about quality.
 
-The adapter stays out of Git. `results/raw/train_*.json` keeps its hash, its place, the settings and the loss curve.
+The adapters are not in Git. They are in the release
+[`adapters-v1`](https://github.com/AnasAhrarache/DEEP_LEARNING_SOC2/releases/tag/adapters-v1): unzip one into
+`~/cybersoc-adapters/`, then start the server with `--fine-tuned`. The base model comes from Hugging Face.
+`results/raw/train_*.json` keeps the hash of each adapter, the settings and the loss curve.
 
 ## 5. Experiments
 
