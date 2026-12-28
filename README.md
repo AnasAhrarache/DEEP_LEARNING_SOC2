@@ -2,7 +2,7 @@
 
 **Master SITBD, Faculté des Sciences et Techniques de Tanger. Deep Learning project, 2026/2027.**
 
-**Team:** [NAME OF PERSON 1] · [NAME OF PERSON 2] · [NAME OF PERSON 3] <!-- TODO: the three names -->
+**Team:** Mounim Nadir · Mohamed Ait Ezzaouite · Anas Ahrarache
 
 CyberSOC AI helps a security analyst to study an alert. It reads the alert, searches a cybersecurity knowledge base,
 explains what probably happened with its sources, gives a risk score and proposes an action. A person approves or
@@ -282,16 +282,26 @@ The dashboard has eight pages: login, incidents, incident detail, knowledge grap
 monitoring. On an incident, the analyst follows the agents live, opens each source, asks a question about the alert and
 sees exactly what an action would change.
 
-<!-- TODO Part D: replace these images with captures made with every backend real, then remove the note below. -->
-> **Note:** these images were made with the simulated engine, as their banner says. They show the pages, not results.
+These images come from the real application, with no simulated component. The model is our fine-tuned Qwen, converted to run on
+a laptop (see the demo below). The two alerts were chosen from the validation set.
 
 | Incident | Knowledge graph |
 |---|---|
-| ![Incident page](frontend/screenshots/incident.png) | ![Knowledge graph](frontend/screenshots/graph.png) |
+| ![Incident page](docs/screenshots/incident.png) | ![Knowledge graph](docs/screenshots/graph.png) |
 | **Approval** | **Out of scope** |
-| ![Approval page](frontend/screenshots/approvals.png) | ![Out-of-scope alert](frontend/screenshots/out-of-scope.png) |
+| ![Approval page](docs/screenshots/approvals.png) | ![Out-of-scope alert](docs/screenshots/out-of-scope.png) |
 | **Audit log** | **Monitoring** |
-| ![Audit log](frontend/screenshots/audit.png) | ![Monitoring page](frontend/screenshots/monitoring.png) |
+| ![Audit log](docs/screenshots/audit.png) | ![Monitoring page](docs/screenshots/monitoring.png) |
+
+**Demo video:** [`demo/demo.mp4`](demo/demo.mp4), 4 min 18 s, with [subtitles](demo/demo.srt).
+
+- It shows the real application: one alert from the investigation to the audit log, a refused injection and an alert without evidence.
+- The narration is **synthetic** (Piper). The waiting time of the model is cut in two places, and the screen says so.
+- The model is the fine-tuned Qwen in another 4-bit format (GGUF), because the laptop has no NVIDIA card. The results of section 11
+  belong to the original format.
+- The application uses the SOC logs in the video and in these images, but not in the experiments of section 11.
+
+[`demo/README.md`](demo/README.md) says how the video was made and what it does not hide.
 
 ## 10. Experimental method
 
