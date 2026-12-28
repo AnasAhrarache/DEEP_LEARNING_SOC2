@@ -51,15 +51,18 @@ cd var\final-model
 ```
 
 The 4-bit format is not the one of the experiments (NF4), so **the measured results belong to the original**. One check so far, on
-`alert:2030`: same verdict, severity and actions as the original, other technique ids in part, 224 s. `alert:2008` is not checked yet.
+`alert:2030`, before the SOC logs were added: same verdict, severity and actions as the original, other technique ids in part, 224 s.
+`alert:2008`, with the SOC logs (none was similar): same result as the original, out of scope with a ticket only, 80 s, but for
+another reason. The original said that the evidence was missing. The converted model described a proxy and cited no event, so
+the application did not keep its verdict. Scene 6 says this, and the recorder checks it.
 
 ## What the video does not hide
 
 - The application, answers and actions are real, on a new database. Every backend must be real, and a scene that shows
   "Mock data" stops the recording.
-- The waiting time of the model in scene 4 is cut, with its length on the screen. The answer of scene 6 is prepared before.
+- The waiting time of the model in scene 4 is cut in two places, each with its length on the screen. The answer of scene 6 is prepared before.
 - The alerts come from the **validation** set, and were **chosen**. The fine-tuned model recognised only one of the five validation
-  alerts with too little evidence, `alert:2008`: scene 6 shows that one, and scene 8 gives the result on the test set.
+  alerts with too little evidence, `alert:2008`: scene 6 shows that one, with the converted model, and scene 8 gives the result on the test set.
 - With the small model, `alert:2030` is not reliable: a true positive in one run on 27 December 2026, "out of scope" in the next.
   The recording then stops.
 - The recorder enlarges the page and draws a pointer. It does not change the content.
