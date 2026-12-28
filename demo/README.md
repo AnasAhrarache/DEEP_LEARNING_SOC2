@@ -1,6 +1,7 @@
 # Demo video
 
-**State: prepared, final video not recorded.** The narration uses the results of Part B. The recording waits until they are in `main`.
+**State: recorded on 28 December 2026.** `demo.mp4` (4:18) and `demo.srt`, with the fine-tuned model converted for a laptop
+(`cybersoc-qwen-ft-gguf`) in every scene, on `main` with the results of Part B and the SOC logs. Waiting time cut: 11 s and 55 s.
 
 | File | Role |
 |---|---|
@@ -20,7 +21,7 @@ It needs `setup.ps1`, ffmpeg, Docker Desktop and the model server of `.env`. Eve
 .\.venv\Scripts\python demo\make_demo.py                  # everything: var\demo\rehearsal.mp4
 ```
 
-## Final video, after Part B is merged
+## Record the final video again
 
 1. `git switch final/demo`, `git merge origin/main`, then run `setup.ps1` again.
 2. Read the sentences of scenes 5, 7 and 8 again. The numbers follow the result files, but the words do not: compare them
