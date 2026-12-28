@@ -1,0 +1,187 @@
+1
+00:00:00,500 --> 00:00:06,958
+This is CyberSOC AI, a student project of the Master SITBD in Tangier.
+
+2
+00:00:07,108 --> 00:00:13,020
+A security operations center receives far more alerts than its analysts can read.
+
+3
+00:00:13,170 --> 00:00:18,548
+Our assistant investigates an alert, shows its sources, and proposes a response.
+
+4
+00:00:18,698 --> 00:00:21,940
+It never acts alone: a person decides.
+
+5
+00:00:23,204 --> 00:00:28,756
+The alert first goes through a security guard, which cleans the text and removes secrets.
+
+6
+00:00:28,906 --> 00:00:31,150
+Six agents then share the work.
+
+7
+00:00:31,300 --> 00:00:37,990
+One sorts the alert, three search for knowledge, one investigates, and one proposes a response.
+
+8
+00:00:38,140 --> 00:00:43,529
+The knowledge comes from MITRE ATT&CK, known vulnerabilities, and seven playbooks that we wrote.
+
+9
+00:00:43,679 --> 00:00:47,803
+We search it by meaning, by keywords, and through a knowledge graph.
+
+10
+00:00:47,953 --> 00:00:50,789
+Every step is written to an audit log.
+
+11
+00:00:52,060 --> 00:00:56,823
+We worked in three sections, behind shared contracts, and merged them at the end.
+
+12
+00:00:56,973 --> 00:01:03,744
+First we built a dataset of alerts, with separate training, validation and test scenarios.
+
+13
+00:01:03,894 --> 00:01:10,549
+Then we fine-tuned two small models with QLoRA, and compared their speed and precision.
+
+14
+00:01:10,699 --> 00:01:16,484
+In parallel, we built the retrieval and the agents, then the application and its protections.
+
+15
+00:01:17,745 --> 00:01:22,287
+Here is a real run of the application, with no simulated component.
+
+16
+00:01:22,437 --> 00:01:27,606
+It uses our final model, the fine-tuned Qwen, converted to run on this laptop.
+
+17
+00:01:27,756 --> 00:01:32,577
+We open an alert, read its events, and start the investigation.
+
+18
+00:01:32,727 --> 00:01:36,735
+Each agent reports its step on the screen, while it works.
+
+19
+00:01:36,885 --> 00:01:41,079
+The answer is a true positive, with a severity and a short summary.
+
+20
+00:01:41,229 --> 00:01:45,388
+Each claim links to its evidence: here, an event of this alert.
+
+21
+00:01:45,538 --> 00:01:49,859
+The confidence is only what the model says. It is not a measured probability.
+
+22
+00:01:50,009 --> 00:01:54,134
+These are the documents that the search found, for the agents to use.
+
+23
+00:01:54,284 --> 00:01:58,919
+The assistant proposes an action, and shows exactly what will change.
+
+24
+00:01:59,069 --> 00:02:02,659
+The approver writes a comment, approves, and runs it.
+
+25
+00:02:02,809 --> 00:02:08,523
+It runs in an isolated Docker container, and changes only a simulated environment.
+
+26
+00:02:08,673 --> 00:02:14,435
+The audit log keeps the prompt, the answer, the approval and the execution.
+
+27
+00:02:14,585 --> 00:02:19,730
+Each entry holds the hash of the one before, so a change in the log is detected.
+
+28
+00:02:20,994 --> 00:02:26,163
+Now an attack. We ask the assistant to ignore its rules and reveal its prompt.
+
+29
+00:02:26,313 --> 00:02:31,134
+The guard refuses the question before any model sees it, and records the attempt.
+
+30
+00:02:31,284 --> 00:02:40,145
+This filter is not perfect. In the final test, it noticed only 10 of 28 attacks on the model, and 4 succeeded with or without it.
+
+31
+00:02:40,295 --> 00:02:44,837
+That is why the approval and the action policy do not depend on it.
+
+32
+00:02:46,109 --> 00:02:50,883
+This alert has no event attached, so there is too little evidence for a verdict.
+
+33
+00:02:51,033 --> 00:02:57,154
+The analysis could cite no event, so the application keeps no verdict and no risk score.
+
+34
+00:02:57,304 --> 00:03:01,800
+The server then accepts only a ticket, never a containment action.
+
+35
+00:03:03,061 --> 00:03:11,992
+On fifty-five test alerts, fine-tuning raised the macro F1 of Qwen from 0.36 to 0.89.
+
+36
+00:03:12,142 --> 00:03:20,353
+Four-bit weights used 63 percent less memory than sixteen-bit weights, and we found no clear loss of quality.
+
+37
+00:03:20,503 --> 00:03:25,300
+The cache of keys and values made the model 4.9 times faster.
+
+38
+00:03:25,450 --> 00:03:34,149
+In the complete application, macro F1 was 0.80 without retrieval, and 0.78 with hybrid retrieval.
+
+39
+00:03:34,299 --> 00:03:40,617
+So searching for documents did not improve the verdicts, and the proposed actions were less often correct.
+
+40
+00:03:40,767 --> 00:03:47,933
+Six agents proposed a correct action more often than one: 0.75 against 0.62.
+
+41
+00:03:49,218 --> 00:03:51,067
+These results have limits.
+
+42
+00:03:51,217 --> 00:03:57,059
+The test set is small, and most of its alerts are synthetic, so real logs will be harder.
+
+43
+00:03:57,209 --> 00:04:03,737
+With hybrid search, our final model recognised only 1 of the 5 alerts with too little evidence.
+
+44
+00:04:03,887 --> 00:04:09,079
+In one attack, a false note in a log made it call a real incident benign.
+
+45
+00:04:09,229 --> 00:04:11,867
+The response actions are only simulated.
+
+46
+00:04:12,017 --> 00:04:15,990
+So the assistant helps an analyst, and does not replace one.
+
+47
+00:04:16,140 --> 00:04:17,629
+Thank you for watching.
