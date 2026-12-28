@@ -47,11 +47,22 @@ def graph(settings):
     return create_graph_store(settings)
 
 
+def written_collections(client, path: str, *names: str) -> list:
+    """Close the client that wrote the index, then open the finished index, as the application does.
+
+    With ChromaDB 1.5.9, searching with the client that has just written sometimes fails until the index is opened again
+    ("Nothing found on disk", 6 of 368 indexes on a busy computer). The files are correct.
+    """
+    client.close()
+    client = open_client(path)
+    return [client.get_collection(name, embedding_function=None) for name in names]
+
+
 @pytest.fixture
 def retriever(settings, documents, graph):
     client = open_client(settings.chroma_path)
     store(client, "test", preprocess(documents, chunk_size=500, chunk_overlap=150), HashEmbedder())
-    return HybridRetriever(client.get_collection("test", embedding_function=None), HashEmbedder, graph)
+    return HybridRetriever(*written_collections(client, settings.chroma_path, "test"), HashEmbedder, graph)
 
 
 @pytest.fixture(scope="session")
