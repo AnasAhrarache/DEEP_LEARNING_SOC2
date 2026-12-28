@@ -71,4 +71,7 @@ fine-tuned model was not used: its adapter is only on the computer of Person 1.
   the experiments and the recording.
 - **Model on another computer.** The setting exists (`setup.ps1 -ModelUrl`, see the README) but no second computer was
   available to try it.
+- **SOC logs in the RAG** (added after `integrated-v1`). The RAG agent also searches the logs of past alerts, in a second
+  index. **Run `scripts/knowledge/build_index.py` once after the update**, or the application stops with a message that
+  gives this command. `CYBERSOC_LOG_K=0` in `.env` switches them off. All runs of one comparison must use the same value.
 - **Human review.** Nobody has reviewed the test labels, the playbooks or the security cases yet.

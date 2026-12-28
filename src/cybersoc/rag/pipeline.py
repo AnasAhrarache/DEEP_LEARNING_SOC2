@@ -63,6 +63,17 @@ def ingest(knowledge_path: str | Path) -> list[Document]:
     return documents
 
 
+def ingest_logs(knowledge_path: str | Path) -> list[Document]:
+    """The logs of past alerts (soc_logs.json). They have their own index: see logs_collection."""
+    file = Path(knowledge_path) / "soc_logs.json"
+    return [Document(**row) for row in json.loads(file.read_text(encoding="utf-8"))] if file.is_file() else []
+
+
+def logs_collection(name: str) -> str:
+    """Name of the collection of the logs. A separate one, so that a log never takes the place of a document."""
+    return f"{name}_logs"
+
+
 def ingest_samples(path: str | Path) -> list[Document]:
     """The sample items of the foundation, used by the tests."""
     lines = Path(path).read_text(encoding="utf-8").splitlines()
