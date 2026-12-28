@@ -14,6 +14,8 @@ from .documents import Lexicon
 from .embedders import Embedder
 
 RRF_K = 60  # usual constant of reciprocal rank fusion
+MIN_LOG_SIMILARITY = 0.5  # cosine. Below, the past alert is about something else
+LOG_QUERY_CHARS = 800  # MiniLM reads at most 256 tokens
 _CANDIDATES = 20  # documents that each search gives to the fusion
 
 _STOPWORDS = frozenset("""a an and are as at be by did do does for from has have how in into is it its of on or that the
@@ -50,7 +52,8 @@ def reciprocal_rank_fusion(rankings: Iterable[list[str]], k: int = RRF_K) -> dic
 
 
 class HybridRetriever:
-    def __init__(self, collection: Any, embedder_factory: Callable[[], Embedder], graph: GraphStore) -> None:
+    def __init__(self, collection: Any, embedder_factory: Callable[[], Embedder], graph: GraphStore | None, *,
+                 logs: Any | None = None) -> None:
         from rank_bm25 import BM25Okapi
         self._collection = collection
         self._embedder_factory = embedder_factory
@@ -74,6 +77,8 @@ class HybridRetriever:
         self._bm25 = BM25Okapi([tokenize(f"{self._meta[d]['title']} {d} {t}")
                                 for d, t in zip(self._docs, self._texts, strict=True)])
         self._lexicon = Lexicon({d: [tuple(n) for n in json.loads(m["names"])] for d, m in self._meta.items()})
+        # The logs of past alerts: same searches, separate index, same embedder.
+        self._logs = HybridRetriever(logs, self._shared_embedder, None) if logs is not None and logs.count() else None
         self._title_words = {d: set(tokenize(f"{m['title']} {m['label']}")) for d, m in self._meta.items()}
 
     def retrieve(self, query: str, *, alert: Alert | None = None, mode: RetrievalMode = RetrievalMode.HYBRID,
@@ -95,6 +100,30 @@ class HybridRetriever:
             found = sorted(((d, score, chunks[d]) for d, score in fused.items()), key=lambda r: (-r[1], r[0]))
         return [self._item(doc, score, chunk) for doc, score, chunk in found[:k]]
 
+    def similar_logs(self, alert: Alert, *, mode: RetrievalMode, k: int = 1) -> list[RetrievedItem]:
+        """Past alerts whose logs look like those of this alert, in vector and hybrid modes.
+
+        They are returned apart from the documents, so they never push a playbook or a technique out of the results.
+        Graph mode has none: a past log has no relation in the graph, and this mode must not use vectors.
+        """
+        if self._logs is None or k < 1 or mode not in (RetrievalMode.VECTOR, RetrievalMode.HYBRID):
+            return []
+        query = "\n".join([alert.title, *(e.message for e in alert.events)])[:LOG_QUERY_CHARS]
+        near = {doc: (score, text) for doc, score, text in self._logs._vector_search(query, _CANDIDATES)
+                if score >= MIN_LOG_SIMILARITY and doc != alert.id}
+        rankings = [list(near)]
+        if mode == RetrievalMode.HYBRID:
+            rankings.append([doc for doc, _, _ in self._logs._bm25_search(query, _CANDIDATES) if doc in near])
+        fused = reciprocal_rank_fusion(rankings)
+        best = sorted(fused, key=lambda d: (-fused[d], d))[:k]
+        # The score is the cosine similarity: here it says how much two alerts look alike.
+        return [self._logs._item(doc, near[doc][0], near[doc][1]) for doc in best]
+
+    def _shared_embedder(self) -> Embedder:
+        if self._embedder is None:
+            self._embedder = self._embedder_factory()
+        return self._embedder
+
     def _item(self, doc_id: str, score: float, text: str) -> RetrievedItem:
         meta = self._meta[doc_id]
         return RetrievedItem(id=doc_id, kind=meta["kind"], title=meta["title"], text=text, score=round(score, 6),
@@ -104,9 +133,7 @@ class HybridRetriever:
     def _vector_search(self, query: str, n: int) -> list[tuple[str, float, str]]:
         if not query.strip():
             return []
-        if self._embedder is None:
-            self._embedder = self._embedder_factory()
-        vector = self._embedder([query])[0]
+        vector = self._shared_embedder()([query])[0]
         wanted, best = n * 4, {}
         while True:  # a long document can fill the first places with its chunks: ask for more until n documents
             wanted = min(wanted, len(self._texts))

@@ -61,7 +61,8 @@ def test_single_agent_makes_one_model_call_after_the_same_searches(make, alert):
     inv = make(model).investigate(alert, _config(AgentMode.SINGLE))
     assert inv.status == "awaiting_approval" and len(model.calls) == 1
     assert [s.agent for s in inv.steps] == ["single"]
-    assert [c.name for c in inv.steps[0].tool_calls] == ["retrieve", "add_alert", "neighbors", "lookup_indicators"]
+    assert [c.name for c in inv.steps[0].tool_calls] == [
+        "retrieve", "search_soc_logs", "add_alert", "neighbors", "lookup_indicators"]
     assert inv.analysis and inv.risk and inv.actions and inv.retrieved
 
 
