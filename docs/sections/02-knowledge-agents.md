@@ -234,7 +234,8 @@ What the runs taught us:
 4. In multi-agent mode, alert 0001 got severity "low" and a risk of 11, although a login succeeded after the failures. The
    risk formula depends on the severity and confidence given by the model.
 
-Points 2 and 3 were changed **after** the second run. Prompts version 3 have not been run with a real model yet.
+Points 2 and 3 were changed **after** the second run. The final experiments then used
+version 3 with the fine-tuned model: see the results in [section 01](01-models-evaluation.md).
 
 ## 8. Limits
 
