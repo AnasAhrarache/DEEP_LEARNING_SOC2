@@ -68,8 +68,8 @@ written. `demo/make_demo.py` reads this file, so the script and the video cannot
 
 **Screen:** an alert with too little evidence.
 
-> This alert has too little evidence for a verdict.
-> The assistant says so, and gives no verdict and no risk score.
+> This alert has no event attached, so there is too little evidence for a verdict.
+> The analysis could cite no event, so the application keeps no verdict and no risk score.
 > The server then accepts only a ticket, never a containment action.
 
 ## Scene 7: results

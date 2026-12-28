@@ -57,6 +57,7 @@ async function cut(work) {
   await work()
   const seconds = Math.round((Date.now() - scene.paused) / 1000)
   await page.evaluate((text) => {
+    document.getElementById('demo-cut')?.remove() // the text of an earlier cut
     const box = document.createElement('div')
     box.id = 'demo-cut'
     box.textContent = text
@@ -125,7 +126,9 @@ const scenes = {
     await click(page.getByRole('button', { name: 'Investigate', exact: true }))
     await expect(page.locator('.step').first()).toBeVisible({ timeout: 60_000 })
     await at(3)
-    await pause(3000)
+    await still()
+    await cut(() => expect(page.locator('.step-completed').nth(3)).toBeVisible({ timeout: 300_000 })) // triage and the searches
+    await pause(Math.max(0, scene.cues[3].end * 1000 - clock()))
     await cut(finished)
     await expect(page.locator('.verdict')).toContainText('True positive') // else this alert cannot show the scene
     await at(4)
@@ -151,6 +154,7 @@ const scenes = {
     await point(action.locator('.changes'))
     await at(11)
     await click(page.getByRole('link', { name: 'Audit entries of this investigation' }))
+    await expect(page.getByRole('heading', { name: 'Audit log' })).toBeVisible() // the page before has a table too
     await expect(page.locator('tbody tr').first()).toBeVisible()
     await point(page.locator('tbody tr').first())
     await at(12)
@@ -175,9 +179,10 @@ const scenes = {
     await page.getByRole('button', { name: 'Investigate', exact: true }).click()
     await finished()
     await expect(page.getByRole('heading', { name: 'Out of scope: not enough evidence' })).toBeVisible()
+    await expect(page.locator('body')).toContainText('cited no event of this alert') // the narration says so
     await page.mouse.move(5, 5)
   }, async () => {
-    await point(page.locator('.event').first())
+    await point(page.getByText('No event is attached.'))
     await at(1)
     await point(page.locator('#scope-title'))
     await at(2)
@@ -198,7 +203,7 @@ try {
     mkdirSync(folder, { recursive: true })
     scene = { id: item.id, folder, cues: item.cues, start: Date.now(), cut: 0, paused: null, frames: [], cuts: [] }
     await still()
-    await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 92, maxWidth: size.width, maxHeight: size.height, everyNthFrame: 2 })
+    await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 92, maxWidth: size.width, maxHeight: size.height, everyNthFrame: 1 })
     await play()
     await pause(Math.max(0, item.duration * 1000 - clock()))
     await cdp.send('Page.stopScreencast')

@@ -120,8 +120,8 @@ def why_not_final(scenes: list[dict[str, Any]], results: dict[str, Any]) -> list
 def result_tables(results: dict[str, Any]) -> str:
     def cell(experiment: str, metric: str) -> str:
         found = results[experiment]["metrics"].get(metric)
-        if not found:
-            return "pending"
+        if not found:  # a completed experiment without retrieval has no recall
+            return "n/a" if results[experiment]["status"] == "completed" else "pending"
         interval = "" if found["ci_low"] is None else f" [{found['ci_low']:.2f}, {found['ci_high']:.2f}]"
         return f"{found['value']:.2f}{interval}"
 
