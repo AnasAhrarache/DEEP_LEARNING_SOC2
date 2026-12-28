@@ -25,7 +25,7 @@ from cybersoc.security.factory import create_guard
 from cybersoc.shared.contracts import AgentMode, Alert, InvestigationConfig, RetrievalMode
 from cybersoc.shared.mocks import create_audit_sink
 
-from .conftest import GOOD, ScriptedModel
+from .conftest import GOOD, ScriptedModel, written_collections
 
 ROOT = Path(__file__).resolve().parents[2]
 KNOWLEDGE = ROOT / "data" / "knowledge"
@@ -42,8 +42,8 @@ def with_logs(settings, documents, logs, graph):
     client = open_client(settings.chroma_path)
     for name, docs in (("test", documents), (logs_collection("test"), logs)):
         store(client, name, preprocess(docs, chunk_size=500, chunk_overlap=150), HashEmbedder())
-    return HybridRetriever(client.get_collection("test", embedding_function=None), HashEmbedder, graph,
-                           logs=client.get_collection(logs_collection("test"), embedding_function=None))
+    collection, past = written_collections(client, settings.chroma_path, "test", logs_collection("test"))
+    return HybridRetriever(collection, HashEmbedder, graph, logs=past)
 
 
 @pytest.fixture
