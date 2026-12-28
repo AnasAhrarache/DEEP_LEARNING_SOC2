@@ -4,6 +4,7 @@
     python demo/make_demo.py                    # rehearsal in var/demo/, marked REHEARSAL
     python demo/make_demo.py --voice-only       # voice and duration only, about one minute
     python demo/make_demo.py --scenes 1 5       # rehearse some scenes
+    python demo/make_demo.py --screenshots      # docs/screenshots/, for the report
     python demo/make_demo.py --final            # demo/demo.mp4, only after Part B is merged
 
 It needs ffmpeg, Docker, the packages of setup.ps1 and the model server of .env. It uses its own database.
@@ -177,7 +178,8 @@ def duration(file: Path) -> float:
 
 
 # ---------- application ----------
-def record(scenes: list[dict[str, Any]], results: dict[str, Any], hardware: str) -> list[dict[str, Any]]:
+def record(scenes: list[dict[str, Any]], results: dict[str, Any], hardware: str,
+           player: str = "record.mjs") -> list[dict[str, Any]]:
     settings = Settings()
     not_real = [n for n in ("model", "retriever", "graph", "engine", "guard", "audit")
                 if getattr(settings, f"{n}_backend") != "real"]
@@ -214,7 +216,7 @@ def record(scenes: list[dict[str, Any]], results: dict[str, Any], hardware: str)
             else:
                 raise SystemExit("The application did not start: see var/demo/server.log")
             print("Recording...", flush=True)
-            if subprocess.run(["node", str(DEMO / "record.mjs"), str(WORK / "plan.json")], cwd=ROOT).returncode:
+            if subprocess.run(["node", str(DEMO / player), str(WORK / "plan.json")], cwd=ROOT).returncode:
                 raise SystemExit("The recording failed: see var/demo/frames/failure.png")
         finally:
             server.terminate()
@@ -290,12 +292,17 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--final", action="store_true")
     parser.add_argument("--voice-only", action="store_true")
+    parser.add_argument("--screenshots", action="store_true")
     parser.add_argument("--scenes", nargs="+", type=int)
     parser.add_argument("--hardware", default="This laptop only has integrated graphics.", help="shown where waiting time is cut")
     args = parser.parse_args()
-    if args.final and (args.scenes or args.voice_only):
+    if args.final and (args.scenes or args.voice_only or args.screenshots):
         parser.error("--final makes the complete video")
     results = load_results()
+    if args.screenshots:
+        WORK.mkdir(parents=True, exist_ok=True)
+        record([], results, args.hardware, "screenshots.mjs")
+        return 0
     scenes = read_script(results)
     if args.final and (reasons := why_not_final(scenes, results)):
         print("The final video cannot be made yet:\n- " + "\n- ".join(reasons), file=sys.stderr)
