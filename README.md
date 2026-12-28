@@ -2,7 +2,7 @@
 
 **Master SITBD, Faculté des Sciences et Techniques de Tanger. Deep Learning project, 2026/2027.**
 
-**Team:** [NAME OF PERSON 1] · [NAME OF PERSON 2] · [NAME OF PERSON 3] <!-- TODO: the three names -->
+**Team:** Mounim Nadir · Mohamed Ait Ezzaouite · Anas Ahrarache
 
 CyberSOC AI helps a security analyst to study an alert. It reads the alert, searches a cybersecurity knowledge base,
 explains what probably happened with its sources, gives a risk score and proposes an action. A person approves or
