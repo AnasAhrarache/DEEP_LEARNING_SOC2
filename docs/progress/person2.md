@@ -27,6 +27,11 @@
 In a temporary copy, the engine ran with the real guard and the real audit log on the 11 sample alerts, in the four
 retrieval modes and both agent modes, with the mock model and the test embedder. No investigation failed.
 
+## After the integration (27 December 2026)
+
+- [x] SOC logs in the RAG, in their own index, with a check on the validation alerts
+- [x] The Triage agent is documented as the detection step (section 6 of the document)
+
 ## Contract requests
 
 None. Notes for the integration:
