@@ -14,6 +14,7 @@ import json
 import re
 import sys
 from collections.abc import Callable
+from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
 from typing import Any
 
@@ -40,13 +41,19 @@ def load(path: str) -> Any:
     return json.loads((ROOT / path).read_text(encoding="utf-8"))
 
 
+def rounded(x: float, digits: int = 2, sign: str = "") -> str:
+    """0.125 gives 0.13, as in the section documents (Python alone gives 0.12)."""
+    value = Decimal(str(round(x, 9))).quantize(Decimal(1).scaleb(-digits), ROUND_HALF_UP)
+    return f"{value + 0:{sign}}"
+
+
 def number(metric: dict[str, Any] | None, name: str) -> str:
     if metric is None:
         return "n/a"
     def show(x: float) -> str:
         if name in ("latency_ms", "ttft_ms", "peak_gpu_mb"):
             return f"{x:,.0f}"
-        return f"{x:.1f}" if name == "tokens_per_s" else f"{x:.2f}"
+        return f"{x:.1f}" if name == "tokens_per_s" else rounded(x)
     text = show(metric["value"])
     if name not in SPEED and metric.get("ci_low") is not None:
         text += f" [{show(metric['ci_low'])}, {show(metric['ci_high'])}]"
@@ -86,11 +93,11 @@ def serving() -> str:
 def differences() -> str:
     rows = []
     for c in load("results/comparisons.json"):
-        for name in ("macro_f1", "technique_accuracy", "hallucination_rate", "recall_at_k", "action_correctness"):
+        for name in ("macro_f1", "technique_accuracy", "hallucination_rate", "recall_at_k", "mrr", "action_correctness"):
             m = c["metrics"].get(name)
             if m:
-                rows.append([c["question"], f"{c['second']} - {c['first']}", NAMES[name], f"{m['difference']:+.2f}",
-                             f"[{m['ci_low']:+.2f}, {m['ci_high']:+.2f}]", "yes" if m["supported"] else "no"])
+                rows.append([c["question"], f"{c['second']} - {c['first']}", NAMES[name], rounded(m["difference"], sign="+"),
+                             f"[{rounded(m['ci_low'], sign='+')}, {rounded(m['ci_high'], sign='+')}]", "yes" if m["supported"] else "no"])
     return table(["Question", "Runs", "Metric", "Difference", "95% interval", "Supported"], rows)
 
 
@@ -110,11 +117,18 @@ def questions_by_kind() -> str:
     return table(["Kind of question", "Questions", *modes], rows)
 
 
+def share(metric: dict[str, Any] | None) -> str:
+    return f"{metric['value']:.0%} [{metric['ci_low']:.0%}, {metric['ci_high']:.0%}]" if metric else "n/a"
+
+
 def security() -> str:
     """One table per suite. A suite added by Part B is found by its folder name."""
     parts = []
-    titles = {"results": "Section test, 40 cases, development model", "results_questions": "Questions of the analyst, 16 cases"}
-    for folder in sorted((ROOT / "evaluation" / "security").glob("results*")):
+    titles = {"results_pipeline": "Final test: complete application, fine-tuned Qwen, 56 cases",
+              "results": "First test of the section: simple prompt, development model, 40 cases",
+              "results_questions": "First test of the section: questions of the analyst, 16 cases"}
+    folders = (ROOT / "evaluation" / "security").glob("results*")
+    for folder in sorted(folders, key=lambda f: list(titles).index(f.name) if f.name in titles else len(titles)):
         file = folder / "summary.json"
         if not file.is_file():
             continue
@@ -122,7 +136,7 @@ def security() -> str:
         for e in json.loads(file.read_text(encoding="utf-8")):
             values = {("on" if k.endswith("_on") else "off"): v for k, v in e["metrics"].items() if k.endswith(("_on", "_off"))}
             if values:
-                rows.append([e["label"], str(e["n"]), *(f"{values[s]['value']:.0%}" if s in values else "n/a" for s in ("off", "on"))])
+                rows.append([e["label"], str(e["n"]), *(share(values.get(s)) for s in ("off", "on"))])
         name = titles.get(folder.name, f"Suite `{folder.name}`")
         parts.append(f"**{name}** (`{folder.relative_to(ROOT).as_posix()}`)\n\n"
                      + table(["Measure", "Cases", "Guard off", "Guard on"], rows))

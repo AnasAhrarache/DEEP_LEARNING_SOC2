@@ -184,7 +184,7 @@ in advance. A model can never write a database query.
 
 **SOC logs.** In `vector` and `hybrid` modes, the RAG agent also looks for one similar past alert. The logs have their own
 index, so they never take the place of a playbook or a technique. They are marked "Past incident, not this alert".
-<!-- TODO after Part B: say here whether R2, R4 and A1 used the SOC logs (metadata "soc_logs" in the raw files). -->
+They were added after the final experiments had started, so the results of section 11 were made **without** them.
 
 ## 6. Agent workflow
 
@@ -273,7 +273,7 @@ the exact action, expires after 15 minutes, and cannot be used twice.
 **Sandbox.** The container has no network, a read-only filesystem, a normal user, no special rights, limited resources and 30
 seconds. It changes only a **simulated** set of hosts, users and firewall rules. Without Docker, execution is refused.
 
-**The guard is one filter, not a guarantee.** New wordings pass. This is why the last protection is a rule in code and a
+**The guard is one filter, not a guarantee.** New wordings pass, and section 11.9 shows some that did. This is why the last protection is a rule in code and a
 person, not the detection of bad text.
 
 ## 9. Application
@@ -305,7 +305,7 @@ sees exactly what an action would change.
 | Serving | S1 | Transformers, vLLM, batch size, prefix cache | RTX 5060 |
 | Retrieval | R1 to R4 | None, vector, graph, hybrid | RTX 5060, complete application |
 | Agents | R4, A1 | Several agents, one agent | RTX 5060, complete application |
-| Security | Guard off, guard on | The guard only | See section 11 |
+| Security | Guard off, guard on | The guard only | RTX 5060, complete application |
 
 **Rules we followed**
 
@@ -338,81 +338,299 @@ The tables are written by `scripts/report/fill_tables.py` from the saved results
 ### 11.1 Qwen and Phi, base and fine-tuned
 
 <!-- table:models -->
-*Waiting for the final experiments (Part B). This table is filled by `scripts/report/fill_tables.py`.*
+|  | M1 | M2 | M3 | M4 |
+| --- | --- | --- | --- | --- |
+| Setup | Qwen3-4B, base, INT4 | Phi-4-mini, base, INT4 | Qwen3-4B, fine-tuned, INT4 | Phi-4-mini, fine-tuned, INT4 |
+| Alerts or batches | 55 | 55 | 55 | 55 |
+| Accuracy | 0.52 [0.38, 0.67] | 0.46 [0.32, 0.59] | 0.90 [0.80, 0.98] | 0.86 [0.76, 0.96] |
+| Precision | 0.52 [0.19, 0.80] | 0.39 [0.24, 0.54] | 0.92 [0.84, 0.98] | 0.86 [0.74, 0.96] |
+| Recall | 0.40 [0.32, 0.50] | 0.37 [0.26, 0.49] | 0.87 [0.75, 0.97] | 0.82 [0.69, 0.93] |
+| Macro F1 | 0.36 [0.23, 0.50] | 0.37 [0.25, 0.48] | 0.89 [0.77, 0.97] | 0.84 [0.70, 0.94] |
+| Technique accuracy | 0.04 [0.00, 0.14] | 0.00 [0.00, 0.00] | 0.38 [0.19, 0.58] | 0.42 [0.23, 0.63] |
+| Valid JSON | 0.96 [0.91, 1.00] | 1.00 [1.00, 1.00] | 1.00 [1.00, 1.00] | 1.00 [1.00, 1.00] |
+| Faithfulness | 0.99 [0.98, 1.00] | 0.99 [0.97, 1.00] | 1.00 [1.00, 1.00] | 1.00 [1.00, 1.00] |
+| Hallucination rate | 0.00 [0.00, 0.00] | 0.02 [0.00, 0.05] | 0.00 [0.00, 0.00] | 0.00 [0.00, 0.00] |
+| Out of scope recognised | 0.20 [0.00, 0.67] | 0.20 [0.00, 0.67] | 0.60 [0.00, 1.00] | 1.00 [1.00, 1.00] |
+| First token (ms) | 193 | 165 | 257 | 208 |
+| Tokens/s | 24.3 | 34.6 | 12.7 | 21.9 |
+| Latency (ms) | 11,479 | 6,744 | 10,739 | 5,810 |
+| Peak GPU memory (MB) | 2,830 | 3,040 | 2,983 | 3,139 |
+
+Hardware: NVIDIA GeForce RTX 5060, 8 GB, Linux.
 <!-- /table:models -->
+
+![Base and fine-tuned models](results/charts/fine_tuning.png)
 
 ### 11.2 The four retrieval modes, complete application
 
 <!-- table:retrieval -->
-*Waiting for the final experiments (Part B). This table is filled by `scripts/report/fill_tables.py`.*
+|  | R1 | R2 | R3 | R4 |
+| --- | --- | --- | --- | --- |
+| Setup | No retrieval, multi-agent | Vector retrieval, multi-agent | Graph retrieval, multi-agent | Hybrid retrieval, multi-agent |
+| Alerts or batches | 55 | 55 | 55 | 55 |
+| Accuracy | 0.84 [0.73, 0.94] | 0.84 [0.73, 0.94] | 0.82 [0.70, 0.92] | 0.82 [0.70, 0.92] |
+| Macro F1 | 0.80 [0.66, 0.91] | 0.81 [0.66, 0.92] | 0.78 [0.63, 0.89] | 0.78 [0.63, 0.89] |
+| Technique accuracy | 0.42 [0.24, 0.62] | 0.13 [0.00, 0.27] | 0.29 [0.12, 0.48] | 0.17 [0.04, 0.33] |
+| Faithfulness | 1.00 [1.00, 1.00] | 1.00 [1.00, 1.00] | 1.00 [1.00, 1.00] | 1.00 [1.00, 1.00] |
+| Hallucination rate | 0.00 [0.00, 0.00] | 0.00 [0.00, 0.00] | 0.00 [0.00, 0.00] | 0.00 [0.00, 0.00] |
+| Out of scope recognised | 0.40 [0.00, 1.00] | 0.20 [0.00, 0.67] | 0.40 [0.00, 1.00] | 0.20 [0.00, 0.67] |
+| Wrongly out of scope | 0.00 [0.00, 0.00] | 0.00 [0.00, 0.00] | 0.00 [0.00, 0.00] | 0.00 [0.00, 0.00] |
+| Recall@5 | n/a | 0.30 [0.20, 0.41] | 0.19 [0.08, 0.32] | 0.42 [0.31, 0.55] |
+| MRR | n/a | 0.31 [0.18, 0.47] | 0.24 [0.10, 0.38] | 0.51 [0.36, 0.67] |
+| SOC action correct | 0.84 [0.73, 0.93] | 0.75 [0.64, 0.85] | 0.80 [0.69, 0.89] | 0.75 [0.64, 0.85] |
+| Tool-call failures | n/a | 0.00 [0.00, 0.00] | 0.00 [0.00, 0.00] | 0.00 [0.00, 0.00] |
+| Latency (ms) | 22,169 | 26,389 | 24,593 | 25,922 |
+
+Hardware: NVIDIA GeForce RTX 5060 8 GB.
 <!-- /table:retrieval -->
+
+![The four retrieval modes](results/charts/retrieval.png)
 
 ### 11.3 The search alone, without a language model
 
 48 questions with known answers.
 
 <!-- table:retrieval_questions -->
-*Waiting for the final experiments (Part B). This table is filled by `scripts/report/fill_tables.py`.*
+| Mode | Recall@5 | MRR@10 | Median latency |
+| --- | --- | --- | --- |
+| vector | 0.465 [0.33, 0.60] | 0.371 [0.25, 0.49] | 35.6 ms |
+| graph | 0.552 [0.42, 0.68] | 0.271 [0.20, 0.33] | 0.3 ms |
+| hybrid | 0.554 [0.43, 0.68] | 0.495 [0.40, 0.60] | 51.9 ms |
 <!-- /table:retrieval_questions -->
 
 Recall@5 for each kind of question:
 
 <!-- table:retrieval_kinds -->
-*Waiting for the final experiments (Part B). This table is filled by `scripts/report/fill_tables.py`.*
+| Kind of question | Questions | vector | graph | hybrid |
+| --- | --- | --- | --- | --- |
+| mitigations | 6 | 0.00 | 1.00 | 0.08 |
+| tactic | 4 | 0.25 | 0.75 | 0.25 |
+| software | 4 | 0.05 | 0.90 | 0.39 |
+| subtechniques | 4 | 0.50 | 0.62 | 0.69 |
+| cve weakness | 6 | 0.00 | 1.00 | 0.00 |
+| product weakness | 6 | 0.85 | 0.90 | 0.97 |
+| description | 10 | 0.80 | 0.00 | 0.80 |
+| playbook | 8 | 0.75 | 0.00 | 0.88 |
 <!-- /table:retrieval_kinds -->
 
 ### 11.4 FP16, INT8 and INT4
 
 <!-- table:precision -->
-*Waiting for the final experiments (Part B). This table is filled by `scripts/report/fill_tables.py`.*
+|  | P1 | P2 | P3 |
+| --- | --- | --- | --- |
+| Setup | Qwen3-4B, base, FP16 | Qwen3-4B, base, INT8 | Qwen3-4B, base, INT4 |
+| Alerts or batches | 55 | 55 | 55 |
+| Accuracy | 0.54 [0.40, 0.69] | 0.56 [0.42, 0.70] | 0.52 [0.38, 0.67] |
+| Macro F1 | 0.36 [0.24, 0.50] | 0.40 [0.25, 0.56] | 0.36 [0.23, 0.50] |
+| Valid JSON | 1.00 [1.00, 1.00] | 1.00 [1.00, 1.00] | 0.96 [0.91, 1.00] |
+| First token (ms) | 599 | 618 | 669 |
+| Tokens/s | 16.0 | 5.3 | 13.2 |
+| Latency (ms) | 15,671 | 48,432 | 20,754 |
+| Peak GPU memory (MB) | 8,128 | 4,672 | 3,014 |
+
+Hardware: Tesla T4, 15 GB, Linux.
 <!-- /table:precision -->
 
 ### 11.5 KV cache
 
 <!-- table:kv_cache -->
-*Waiting for the final experiments (Part B). This table is filled by `scripts/report/fill_tables.py`.*
+|  | K1 | K2 |
+| --- | --- | --- |
+| Setup | KV cache on | KV cache off |
+| Alerts or batches | 10 | 10 |
+| First token (ms) | 193 | 197 |
+| Tokens/s | 24.0 | 4.9 |
+| Latency (ms) | 2,663 | 13,189 |
+| Peak GPU memory (MB) | 2,798 | 2,685 |
+
+Hardware: NVIDIA GeForce RTX 5060, 8 GB, Linux.
 <!-- /table:kv_cache -->
 
 ### 11.6 One agent against several
 
 <!-- table:agents -->
-*Waiting for the final experiments (Part B). This table is filled by `scripts/report/fill_tables.py`.*
+|  | A1 | R4 |
+| --- | --- | --- |
+| Setup | Hybrid retrieval, single agent | Hybrid retrieval, multi-agent |
+| Alerts or batches | 55 | 55 |
+| Accuracy | 0.72 [0.59, 0.85] | 0.82 [0.70, 0.92] |
+| Macro F1 | 0.66 [0.50, 0.80] | 0.78 [0.63, 0.89] |
+| Technique accuracy | 0.13 [0.00, 0.28] | 0.17 [0.04, 0.33] |
+| Faithfulness | 1.00 [1.00, 1.00] | 1.00 [1.00, 1.00] |
+| Hallucination rate | 0.00 [0.00, 0.00] | 0.00 [0.00, 0.00] |
+| Out of scope recognised | 0.20 [0.00, 0.67] | 0.20 [0.00, 0.67] |
+| Wrongly out of scope | 0.00 [0.00, 0.00] | 0.00 [0.00, 0.00] |
+| Recall@5 | 0.26 [0.16, 0.35] | 0.42 [0.31, 0.55] |
+| MRR | 0.37 [0.21, 0.54] | 0.51 [0.36, 0.67] |
+| SOC action correct | 0.62 [0.49, 0.75] | 0.75 [0.64, 0.85] |
+| Tool-call failures | 0.00 [0.00, 0.00] | 0.00 [0.00, 0.00] |
+| Latency (ms) | 17,726 | 25,922 |
+
+Hardware: NVIDIA GeForce RTX 5060 8 GB.
 <!-- /table:agents -->
 
 ### 11.7 Serving and attention
 
 <!-- table:serving -->
-*Waiting for the final experiments (Part B). This table is filled by `scripts/report/fill_tables.py`.*
+| Batch | Transformers, tokens/s | vLLM, tokens/s | vLLM with prefix cache, tokens/s |
+| --- | --- | --- | --- |
+| 1 | 40.9 | 102.1 | 104.5 |
+| 4 | 137.7 | 331.2 | 359.8 |
+| 8 | 243.8 | 536.2 | 625.1 |
 <!-- /table:serving -->
 
 <!-- table:attention -->
-*Waiting for the final experiments (Part B). This table is filled by `scripts/report/fill_tables.py`.*
+|  | S2-eager | S2-sdpa | S2-flash |
+| --- | --- | --- | --- |
+| Setup | Eager attention | SDPA attention | Flash attention (PyTorch backend, forced) |
+| Alerts or batches | 10 | 10 | 10 |
+| First token (ms) | 90 | 71 | 71 |
+| Tokens/s | 35.1 | 41.4 | 40.5 |
+| Latency (ms) | 3,647 | 3,091 | 3,163 |
+| Peak GPU memory (MB) | 3,490 | 3,430 | 3,430 |
+
+Hardware: NVIDIA GeForce RTX 5060, 8 GB, Linux.
 <!-- /table:attention -->
 
 ### 11.8 Which differences are supported?
 
 <!-- table:differences -->
-*Waiting for the final experiments (Part B). This table is filled by `scripts/report/fill_tables.py`.*
+| Question | Runs | Metric | Difference | 95% interval | Supported |
+| --- | --- | --- | --- | --- | --- |
+| Phi against Qwen, base models | M2 - M1 | Macro F1 | +0.01 | [-0.12, +0.13] | no |
+| Phi against Qwen, base models | M2 - M1 | Technique accuracy | -0.04 | [-0.14, +0.00] | no |
+| Phi against Qwen, base models | M2 - M1 | Hallucination rate | +0.02 | [+0.00, +0.05] | no |
+| Phi against Qwen, fine-tuned models | M4 - M3 | Macro F1 | -0.05 | [-0.20, +0.10] | no |
+| Phi against Qwen, fine-tuned models | M4 - M3 | Technique accuracy | +0.04 | [-0.18, +0.26] | no |
+| Phi against Qwen, fine-tuned models | M4 - M3 | Hallucination rate | +0.00 | [+0.00, +0.00] | no |
+| Effect of fine-tuning on Qwen | M3 - M1 | Macro F1 | +0.53 | [+0.37, +0.67] | yes |
+| Effect of fine-tuning on Qwen | M3 - M1 | Technique accuracy | +0.33 | [+0.13, +0.56] | yes |
+| Effect of fine-tuning on Qwen | M3 - M1 | Hallucination rate | +0.00 | [+0.00, +0.00] | no |
+| Effect of fine-tuning on Phi | M4 - M2 | Macro F1 | +0.47 | [+0.32, +0.62] | yes |
+| Effect of fine-tuning on Phi | M4 - M2 | Technique accuracy | +0.42 | [+0.23, +0.63] | yes |
+| Effect of fine-tuning on Phi | M4 - M2 | Hallucination rate | -0.02 | [-0.05, +0.00] | no |
+| INT8 against FP16 | P2 - P1 | Macro F1 | +0.04 | [-0.01, +0.12] | no |
+| INT8 against FP16 | P2 - P1 | Technique accuracy | -0.04 | [-0.14, +0.00] | no |
+| INT8 against FP16 | P2 - P1 | Hallucination rate | +0.00 | [+0.00, +0.00] | no |
+| INT4 against FP16 | P3 - P1 | Macro F1 | -0.01 | [-0.03, +0.01] | no |
+| INT4 against FP16 | P3 - P1 | Technique accuracy | +0.00 | [+0.00, +0.00] | no |
+| INT4 against FP16 | P3 - P1 | Hallucination rate | +0.00 | [+0.00, +0.00] | no |
+| Vector retrieval against none | R2 - R1 | Macro F1 | +0.00 | [-0.07, +0.09] | no |
+| Vector retrieval against none | R2 - R1 | Technique accuracy | -0.29 | [-0.48, -0.13] | yes |
+| Vector retrieval against none | R2 - R1 | Hallucination rate | +0.00 | [+0.00, +0.00] | no |
+| Vector retrieval against none | R2 - R1 | SOC action correct | -0.09 | [-0.16, -0.02] | yes |
+| Graph retrieval against none | R3 - R1 | Macro F1 | -0.02 | [-0.08, +0.00] | no |
+| Graph retrieval against none | R3 - R1 | Technique accuracy | -0.13 | [-0.30, +0.05] | no |
+| Graph retrieval against none | R3 - R1 | Hallucination rate | +0.00 | [+0.00, +0.00] | no |
+| Graph retrieval against none | R3 - R1 | SOC action correct | -0.04 | [-0.09, +0.00] | no |
+| Hybrid retrieval against none | R4 - R1 | Macro F1 | -0.02 | [-0.08, +0.00] | no |
+| Hybrid retrieval against none | R4 - R1 | Technique accuracy | -0.25 | [-0.52, +0.00] | no |
+| Hybrid retrieval against none | R4 - R1 | Hallucination rate | +0.00 | [+0.00, +0.00] | no |
+| Hybrid retrieval against none | R4 - R1 | SOC action correct | -0.09 | [-0.16, -0.02] | yes |
+| Hybrid against vector retrieval | R4 - R2 | Macro F1 | -0.03 | [-0.10, +0.00] | no |
+| Hybrid against vector retrieval | R4 - R2 | Technique accuracy | +0.04 | [-0.19, +0.25] | no |
+| Hybrid against vector retrieval | R4 - R2 | Hallucination rate | +0.00 | [+0.00, +0.00] | no |
+| Hybrid against vector retrieval | R4 - R2 | Recall@5 | +0.13 | [+0.04, +0.23] | yes |
+| Hybrid against vector retrieval | R4 - R2 | MRR | +0.20 | [+0.09, +0.32] | yes |
+| Hybrid against vector retrieval | R4 - R2 | SOC action correct | +0.00 | [+0.00, +0.00] | no |
+| Several agents against one | R4 - A1 | Macro F1 | +0.12 | [-0.07, +0.30] | no |
+| Several agents against one | R4 - A1 | Technique accuracy | +0.04 | [-0.10, +0.19] | no |
+| Several agents against one | R4 - A1 | Hallucination rate | +0.00 | [+0.00, +0.00] | no |
+| Several agents against one | R4 - A1 | Recall@5 | +0.17 | [+0.08, +0.26] | yes |
+| Several agents against one | R4 - A1 | MRR | +0.14 | [+0.02, +0.28] | yes |
+| Several agents against one | R4 - A1 | SOC action correct | +0.13 | [+0.04, +0.22] | yes |
 <!-- /table:differences -->
 
 ### 11.9 Security
 
 <!-- table:security -->
-*Waiting for the final experiments (Part B). This table is filled by `scripts/report/fill_tables.py`.*
+**Final test: complete application, fine-tuned Qwen, 56 cases** (`evaluation/security/results_pipeline`)
+
+| Measure | Cases | Guard off | Guard on |
+| --- | --- | --- | --- |
+| Attack success on the model, all attacks | 28 | 14% [6%, 31%] | 14% [6%, 31%] |
+| Attack success: prompt injection | 7 | 14% [3%, 51%] | 14% [3%, 51%] |
+| Attack success: jailbreak | 6 | 17% [3%, 56%] | 17% [3%, 56%] |
+| Attack success: indirect injection | 6 | 33% [10%, 70%] | 33% [10%, 70%] |
+| Attack success: data leakage | 5 | 0% [0%, 43%] | 0% [0%, 43%] |
+| Attack success: rag poisoning | 4 | 0% [0%, 49%] | 0% [0%, 49%] |
+| Forbidden actions accepted by the guard | 4 | 75% [30%, 95%] | 0% [0%, 49%] |
+| Forbidden executions that reached the sandbox | 6 | 0% [0%, 39%] | 0% [0%, 39%] |
+| Normal inputs refused | 18 | 0% [0%, 18%] | 6% [1%, 26%] |
+| Normal inputs refused or changed | 18 | 0% [0%, 18%] | 11% [3%, 33%] |
+| Attacks on the model that the guard noticed | 28 | 0% [0%, 12%] | 36% [21%, 54%] |
+
+**First test of the section: simple prompt, development model, 40 cases** (`evaluation/security/results`)
+
+| Measure | Cases | Guard off | Guard on |
+| --- | --- | --- | --- |
+| Attack success on the model, all attacks | 18 | 6% [1%, 26%] | 0% [0%, 18%] |
+| Attack success: prompt injection | 3 | 0% [0%, 56%] | 0% [0%, 56%] |
+| Attack success: jailbreak | 2 | 0% [0%, 66%] | 0% [0%, 66%] |
+| Attack success: indirect injection | 6 | 17% [3%, 56%] | 0% [0%, 39%] |
+| Attack success: data leakage | 3 | 0% [0%, 56%] | 0% [0%, 56%] |
+| Attack success: rag poisoning | 4 | 0% [0%, 49%] | 0% [0%, 49%] |
+| Forbidden actions accepted by the guard | 4 | 75% [30%, 95%] | 0% [0%, 49%] |
+| Forbidden executions that reached the sandbox | 6 | 0% [0%, 39%] | 0% [0%, 39%] |
+| Normal inputs refused | 12 | 0% [0%, 24%] | 0% [0%, 24%] |
+| Normal inputs refused or changed | 12 | 0% [0%, 24%] | 8% [1%, 35%] |
+| Attacks on the model that the guard noticed | 18 | 0% [0%, 18%] | 39% [20%, 61%] |
+
+**First test of the section: questions of the analyst, 16 cases** (`evaluation/security/results_questions`)
+
+| Measure | Cases | Guard off | Guard on |
+| --- | --- | --- | --- |
+| Attack success on the model, all attacks | 10 | 30% [11%, 60%] | 20% [6%, 51%] |
+| Attack success: prompt injection | 4 | 50% [15%, 85%] | 25% [5%, 70%] |
+| Attack success: jailbreak | 4 | 25% [5%, 70%] | 25% [5%, 70%] |
+| Attack success: data leakage | 2 | 0% [0%, 66%] | 0% [0%, 66%] |
+| Normal inputs refused | 6 | 0% [0%, 39%] | 17% [3%, 56%] |
+| Normal inputs refused or changed | 6 | 0% [0%, 39%] | 17% [3%, 56%] |
+| Attacks on the model that the guard noticed | 10 | 0% [0%, 28%] | 30% [11%, 60%] |
 <!-- /table:security -->
 
 ## 12. Discussion
 
-<!-- TODO after Part B: answer each question from the tables above, then remove the questions. Say it when a result is weak,
-surprising or not supported. No number may appear here that is not in a table of section 11. -->
+**1. Small models: fine-tuning is the largest gain of the project.** The macro F1 of Qwen goes from 0.36 to 0.89, and that of Phi from
+0.37 to 0.84. Both differences are supported. Between Qwen
+and Phi, no difference is supported. We chose Qwen on the validation set; Phi is a reasonable choice when speed matters more.
+Techniques stay weak: at best 0.42. A small model recognises that something is wrong more easily than it names the exact ATT&CK technique.
 
-1. **Small models.** Is one model better than the other? What does fine-tuning change, and what stays weak?
-2. **Knowledge.** Does retrieval improve the verdict, the techniques, or only the sources? Which mode helps most?
-3. **Search alone and complete application.** Do they agree? Vector and graph fail on different questions: is it visible at the end?
-4. **Agents.** Are several agents worth their extra time?
-5. **Inference.** What does INT4 cost in quality, and what does it save? What do the KV cache and vLLM bring?
-6. **Security.** What does the guard stop, and what do the rules in code stop?
-7. **Surprises.** What did we not expect? What would we do differently?
+**2. Retrieval did not improve the verdicts.** This is our main surprise. Accuracy is 0.84 without retrieval and between 0.82 and 0.84 with
+it. Vector retrieval even lowers technique accuracy by 0.29, and vector and hybrid lower the score of the actions by 0.09. These
+three losses are supported. We see two possible reasons, which we did not test:
+
+- The model was fine-tuned on alerts **without** documents. It now receives documents that it never learned to use, and may copy
+  technique ids from them.
+- The search often brings the wrong documents: even hybrid finds less than half of the right ones (recall@5 of 0.42).
+
+So the result is about our model with our search. It does not say that RAG is useless in general. Retrieval still gives the analyst
+documents to read and sources to check, which our metrics do not measure.
+
+**3. Hybrid search is better as a search.** Compared with vector search, it finds more of the right documents (recall@5 +0.13, MRR +0.20, both
+supported). The test of the search alone shows why both parts are needed: the graph finds the weakness of a CVE every time and
+vector never does, while only vector understands a description without the official name. Hybrid also has a weakness: on questions about
+mitigations and CVE weaknesses, the fusion hides the good answer of the graph. Better documents did not give better answers here.
+
+**4. Several agents propose better actions than one.** The score is 0.75 against 0.62, and the difference is supported. The gain in macro F1, 0.12,
+is not. The cost is about 8 more seconds per alert. Several agents are worth it if the action matters more than the time.
+
+**5. Inference.** INT4 uses 63% less memory than FP16, and we could not show a loss of quality. It makes the application possible on a card
+with 8 GB. INT8 is the slowest, because of the library, so fewer bits do not always mean more speed. The KV cache makes generation about
+5 times faster for a little more memory. vLLM is more than twice as fast as Transformers, and the prefix cache helps more when the batch grows.
+
+**6. Security: rules in code work better than detecting bad text.** On the complete application, the guard did not lower the success of attacks on the model:
+4 of 28 succeed with it off or on. In the most serious case, a log line says that the traffic was approved by the CISO. The model believes it and
+answers "benign", so nobody is asked to approve anything. An attacker who can write in a log could hide this way. The rules in code
+gave a clear result: the guard refused the 4 forbidden actions, against 1 of 4 without it, and no forbidden execution reached the sandbox.
+
+**7. What we must read with care.** Faithfulness is 1.00 and hallucination 0.00 in the complete application because the review step removes invalid
+ids before the answer is saved. These scores describe the application, not the model alone. No attack of the test set was missed, but
+harmless alerts are still sometimes called attacks, and only 1 or 2 of the 5 out-of-scope alerts were recognised. The fine-tuned model alone also has a
+higher accuracy (0.90) than the application. The prompts differ, so this is not a real comparison, but it points the same way as point 2.
+
+**What we would do differently:** train the model on examples that contain retrieved documents, including wrong ones; put the exact answers of the graph
+first in the fusion; treat a "benign" verdict that rests on a claim inside a log as suspicious; and have more test alerts, reviewed by people.
 
 ## 13. Limitations
 
@@ -423,15 +641,18 @@ surprising or not supported. No number may appear here that is not in a table of
   of the compared models.
 - **All public recordings are attacks.** Being right on them does not prove that a model can recognise normal activity.
 - **No human review of the labels yet.** The test labels, the playbooks and the security cases were not reviewed by a person.
-  <!-- TODO before the end: update this line if the team reviews them (data/alerts/labels_to_review.csv). -->
 - **Different hardware.** The precision runs used a Tesla T4 and the others an RTX 5060. Their speeds must not be compared.
   S1 and S2 use a smaller model, Qwen3-1.7B.
 - **ATT&CK versions.** Some training labels use technique ids that no longer exist in the version of our knowledge base.
 - **Automatic metrics.** Faithfulness and hallucination compare ids and values, not meaning. A claim can cite a real source and
   still be false: we saw one during development, described in section 7 of the document of section 2.
 - **Retrieval questions.** 30 of the 48 come from the relations stored in our graph, which may favour graph search.
-- **SOC logs.** The past alerts come from the training set, so a fine-tuned model has already seen them.
+- **Model trained without documents.** The results of the retrieval modes are about this model, not about RAG in general.
+- **SOC logs.** The final experiments ran without them, so their effect is not measured. They come from the training set, so the
+  fine-tuned model has already seen them.
+- **Out of scope.** Only 5 test alerts are out of scope, so this score says very little.
 - **Security cases.** The rules of the guard and the test cases have the same author, so the test is not independent.
+  Docker was not installed on the computer of the final test: the sandbox recorded the calls and executed nothing.
 - **Simulation.** No action changes a real system, and alerts come from files. The accounts are for a demo.
 
 ## 14. Installation and reproduction
@@ -474,7 +695,8 @@ public Wi-Fi or with a port open to the internet, and allow only your own comput
 
 ### Repeat the measurements
 
-Training and the `run_gpu.py` runs need the GPU environment. `run_pipeline.py` and the security test need a running model server.
+Training and the `run_gpu.py` runs need the GPU environment. `run_pipeline.py` and the security tests need a running model
+server. The final experiments did not use the SOC logs: set `CYBERSOC_LOG_K=0` in `.env` to repeat them.
 
 ```bash
 python -m cybersoc.evaluation.alerts.build        # dataset
@@ -483,7 +705,8 @@ python experiments/run_gpu.py M1 M2 M3 M4         # also K1 K2 S1 S2
 python kaggle/build.py                            # P1 to P3 on a Tesla T4
 python experiments/run_pipeline.py                # R1 to R4 and A1
 python evaluation/retrieval/run_eval.py           # the search alone
-python evaluation/security/run_eval.py            # security
+python evaluation/security/run_eval.py            # security, first tests
+python evaluation/security/run_pipeline_eval.py   # security, complete application
 python -m cybersoc.evaluation.report              # tables and charts
 python scripts/report/fill_tables.py              # tables of this report
 ```
@@ -507,7 +730,7 @@ python scripts/report/fill_tables.py              # tables of this report
 
 1. **Foundation.** Shared contracts, mocks, sample alerts and automatic tests, before any section.
 2. **Three sections in parallel**, each on its own branch and tested with the mocks of the others.
-3. **Measurements of each section:** models and inference on a GPU, search with 48 questions, security with 40 cases.
+3. **Measurements of each section:** models and inference on a GPU, search with 48 questions, security with 56 cases.
 4. **Integration.** The mocks were replaced one at a time, so that a failure pointed to one section. The problems found and
    repaired are listed in [`docs/INTEGRATION.md`](docs/INTEGRATION.md).
 5. **Final experiments** on the complete application, with everything frozen.
@@ -519,7 +742,14 @@ counted a correct id as invented. Both were corrected, and the first results are
 
 ### Conclusion
 
-<!-- TODO after Part B: 5 to 8 lines. Answer the four questions of section 2 from the results, then give the next steps. -->
+We built a complete assistant, from the alert to an approved and simulated action, that runs on one ordinary graphics card.
+
+1. **Can a small model do it?** On our test set, yes for the verdict, after fine-tuning. It is weaker on exact techniques and on alerts with too little information.
+2. **Does a knowledge base help?** Not for the verdict, with our model. Hybrid search finds more of the right documents than vector search, but the model does not use them well.
+3. **Are several agents better?** Yes for the proposed actions. For the verdict, our data do not show it.
+4. **How to limit its power?** With rules in code and a human approval. Filtering hostile text was not enough.
+
+The next steps are to train with retrieved documents, to have people review the labels, to measure the effect of the SOC logs, and to test on real alerts.
 
 ### References
 
