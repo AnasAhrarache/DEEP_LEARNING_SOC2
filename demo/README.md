@@ -9,6 +9,7 @@
 | `slides.html` | Title, architecture, steps, results and limits |
 | `record.mjs` | Plays the scenes in the real application with Playwright |
 | `make_demo.py` | Voice, recording, subtitles, assembly with ffmpeg, and checks |
+| `screenshots.mjs` | The images of the report, in `docs/screenshots/` (`make_demo.py --screenshots`) |
 | `tts.py`, `requirements.txt` | Offline voice, in its own environment `var/demo-venv` |
 
 ## Rehearsal
