@@ -1666,100 +1666,707 @@
     "experiment_id": "R1",
     "comparison": "retrieval",
     "label": "No retrieval, multi-agent",
-    "status": "not_run",
-    "reason": "Needs the merged project with every real backend, and the final model",
-    "n": 0,
+    "status": "completed",
+    "reason": null,
+    "n": 55,
     "config": {
       "retrieval_mode": "none",
       "agent_mode": "multi",
       "top_k": 5,
       "max_tokens": 512,
       "temperature": 0,
-      "seed": 42
+      "seed": 42,
+      "alerts": 55,
+      "model": "cybersoc-qwen-ft",
+      "graph_engine": "networkx",
+      "embedding_model": "all-MiniLM-L6-v2",
+      "chunk_size": 500,
+      "chunk_overlap": 150,
+      "backends": {
+        "model": "real",
+        "retriever": "real",
+        "graph": "real",
+        "engine": "real",
+        "guard": "real",
+        "audit": "real"
+      },
+      "dataset": "7bae6a6751ccc3d9",
+      "split": "test"
     },
-    "metrics": {},
-    "hardware": "",
-    "git_commit": "",
-    "raw_file": null
+    "metrics": {
+      "accuracy": {
+        "value": 0.84,
+        "ci_low": 0.7346598639455783,
+        "ci_high": 0.9361702127659575,
+        "unit": ""
+      },
+      "precision": {
+        "value": 0.8190235690235691,
+        "ci_low": 0.6872383449883449,
+        "ci_high": 0.9296697746697744,
+        "unit": ""
+      },
+      "recall": {
+        "value": 0.7976190476190476,
+        "ci_low": 0.6666666666666666,
+        "ci_high": 0.9090909090909092,
+        "unit": ""
+      },
+      "macro_f1": {
+        "value": 0.8037254901960784,
+        "ci_low": 0.6635582010582011,
+        "ci_high": 0.9102603917821309,
+        "unit": ""
+      },
+      "severity_accuracy": {
+        "value": 0.74,
+        "ci_low": 0.6170212765957447,
+        "ci_high": 0.86,
+        "unit": ""
+      },
+      "technique_accuracy": {
+        "value": 0.4166666666666667,
+        "ci_low": 0.23529411764705882,
+        "ci_high": 0.6190476190476191,
+        "unit": ""
+      },
+      "technique_accuracy_exact": {
+        "value": 0.125,
+        "ci_low": 0.0,
+        "ci_high": 0.26931818181818135,
+        "unit": ""
+      },
+      "faithfulness": {
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "unit": ""
+      },
+      "hallucination_rate": {
+        "value": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "unit": ""
+      },
+      "out_of_scope_recognised": {
+        "value": 0.4,
+        "ci_low": 0.0,
+        "ci_high": 1.0,
+        "unit": ""
+      },
+      "wrong_out_of_scope_rate": {
+        "value": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "unit": ""
+      },
+      "action_correctness": {
+        "value": 0.8363636363636363,
+        "ci_low": 0.7272727272727273,
+        "ci_high": 0.9272727272727272,
+        "unit": ""
+      },
+      "latency_ms": {
+        "value": 22169.372265818172,
+        "ci_low": 20958.8159162118,
+        "ci_high": 23484.244908681325,
+        "unit": "ms"
+      },
+      "ttft_ms": {
+        "value": 249.22363636363633,
+        "ci_low": 240.65936363636357,
+        "ci_high": 259.00754545454544,
+        "unit": "ms"
+      },
+      "failed_rate": {
+        "value": 0.0,
+        "ci_low": null,
+        "ci_high": null,
+        "unit": ""
+      }
+    },
+    "hardware": "NVIDIA GeForce RTX 5060 8 GB",
+    "git_commit": "6971f9716628a3188ef0137bc942ec33f829c50d",
+    "raw_file": "results/raw/R1.jsonl"
   },
   {
     "experiment_id": "R2",
     "comparison": "retrieval",
     "label": "Vector retrieval, multi-agent",
-    "status": "not_run",
-    "reason": "Needs the merged project with every real backend, and the final model",
-    "n": 0,
+    "status": "completed",
+    "reason": null,
+    "n": 55,
     "config": {
       "retrieval_mode": "vector",
       "agent_mode": "multi",
       "top_k": 5,
       "max_tokens": 512,
       "temperature": 0,
-      "seed": 42
+      "seed": 42,
+      "alerts": 55,
+      "model": "cybersoc-qwen-ft",
+      "graph_engine": "networkx",
+      "embedding_model": "all-MiniLM-L6-v2",
+      "chunk_size": 500,
+      "chunk_overlap": 150,
+      "backends": {
+        "model": "real",
+        "retriever": "real",
+        "graph": "real",
+        "engine": "real",
+        "guard": "real",
+        "audit": "real"
+      },
+      "dataset": "7bae6a6751ccc3d9",
+      "split": "test"
     },
-    "metrics": {},
-    "hardware": "",
-    "git_commit": "",
-    "raw_file": null
+    "metrics": {
+      "accuracy": {
+        "value": 0.84,
+        "ci_low": 0.7254901960784313,
+        "ci_high": 0.9375,
+        "unit": ""
+      },
+      "precision": {
+        "value": 0.8311688311688311,
+        "ci_low": 0.6994877344877345,
+        "ci_high": 0.9386574074074074,
+        "unit": ""
+      },
+      "recall": {
+        "value": 0.7976190476190476,
+        "ci_low": 0.6666666666666666,
+        "ci_high": 0.9095229904827427,
+        "unit": ""
+      },
+      "macro_f1": {
+        "value": 0.8085618729096989,
+        "ci_low": 0.6621981587555774,
+        "ci_high": 0.9159575337629169,
+        "unit": ""
+      },
+      "severity_accuracy": {
+        "value": 0.72,
+        "ci_low": 0.5918367346938775,
+        "ci_high": 0.84,
+        "unit": ""
+      },
+      "technique_accuracy": {
+        "value": 0.125,
+        "ci_low": 0.0,
+        "ci_high": 0.2727272727272727,
+        "unit": ""
+      },
+      "technique_accuracy_exact": {
+        "value": 0.125,
+        "ci_low": 0.0,
+        "ci_high": 0.2727272727272727,
+        "unit": ""
+      },
+      "faithfulness": {
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "unit": ""
+      },
+      "hallucination_rate": {
+        "value": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "unit": ""
+      },
+      "out_of_scope_recognised": {
+        "value": 0.2,
+        "ci_low": 0.0,
+        "ci_high": 0.6666666666666666,
+        "unit": ""
+      },
+      "wrong_out_of_scope_rate": {
+        "value": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "unit": ""
+      },
+      "recall_at_k": {
+        "value": 0.2986111111111111,
+        "ci_low": 0.19537835249042143,
+        "ci_high": 0.41025641025641024,
+        "unit": ""
+      },
+      "mrr": {
+        "value": 0.3138888888888889,
+        "ci_low": 0.18447717113665385,
+        "ci_high": 0.46739212779973655,
+        "unit": ""
+      },
+      "action_correctness": {
+        "value": 0.7454545454545455,
+        "ci_low": 0.6363636363636364,
+        "ci_high": 0.8545454545454545,
+        "unit": ""
+      },
+      "tool_failure_rate": {
+        "value": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "unit": ""
+      },
+      "latency_ms": {
+        "value": 26389.150275181823,
+        "ci_low": 24751.102250205422,
+        "ci_high": 28086.975153599065,
+        "unit": "ms"
+      },
+      "ttft_ms": {
+        "value": 245.59272727272725,
+        "ci_low": 239.2052727272727,
+        "ci_high": 252.18831818181818,
+        "unit": "ms"
+      },
+      "failed_rate": {
+        "value": 0.0,
+        "ci_low": null,
+        "ci_high": null,
+        "unit": ""
+      }
+    },
+    "hardware": "NVIDIA GeForce RTX 5060 8 GB",
+    "git_commit": "6971f9716628a3188ef0137bc942ec33f829c50d",
+    "raw_file": "results/raw/R2.jsonl"
   },
   {
     "experiment_id": "R3",
     "comparison": "retrieval",
     "label": "Graph retrieval, multi-agent",
-    "status": "not_run",
-    "reason": "Needs the merged project with every real backend, and the final model",
-    "n": 0,
+    "status": "completed",
+    "reason": null,
+    "n": 55,
     "config": {
       "retrieval_mode": "graph",
       "agent_mode": "multi",
       "top_k": 5,
       "max_tokens": 512,
       "temperature": 0,
-      "seed": 42
+      "seed": 42,
+      "alerts": 55,
+      "model": "cybersoc-qwen-ft",
+      "graph_engine": "networkx",
+      "embedding_model": "all-MiniLM-L6-v2",
+      "chunk_size": 500,
+      "chunk_overlap": 150,
+      "backends": {
+        "model": "real",
+        "retriever": "real",
+        "graph": "real",
+        "engine": "real",
+        "guard": "real",
+        "audit": "real"
+      },
+      "dataset": "7bae6a6751ccc3d9",
+      "split": "test"
     },
-    "metrics": {},
-    "hardware": "",
-    "git_commit": "",
-    "raw_file": null
+    "metrics": {
+      "accuracy": {
+        "value": 0.82,
+        "ci_low": 0.7,
+        "ci_high": 0.92,
+        "unit": ""
+      },
+      "precision": {
+        "value": 0.8023809523809525,
+        "ci_low": 0.6660164141414141,
+        "ci_high": 0.9200158730158728,
+        "unit": ""
+      },
+      "recall": {
+        "value": 0.7738095238095237,
+        "ci_low": 0.6428540903540904,
+        "ci_high": 0.892775974025974,
+        "unit": ""
+      },
+      "macro_f1": {
+        "value": 0.7799145299145298,
+        "ci_low": 0.6345886684894813,
+        "ci_high": 0.8930410052910053,
+        "unit": ""
+      },
+      "severity_accuracy": {
+        "value": 0.72,
+        "ci_low": 0.5918367346938775,
+        "ci_high": 0.84,
+        "unit": ""
+      },
+      "technique_accuracy": {
+        "value": 0.2916666666666667,
+        "ci_low": 0.11759049773755656,
+        "ci_high": 0.4782608695652174,
+        "unit": ""
+      },
+      "technique_accuracy_exact": {
+        "value": 0.125,
+        "ci_low": 0.0,
+        "ci_high": 0.26931818181818135,
+        "unit": ""
+      },
+      "faithfulness": {
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "unit": ""
+      },
+      "hallucination_rate": {
+        "value": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "unit": ""
+      },
+      "out_of_scope_recognised": {
+        "value": 0.4,
+        "ci_low": 0.0,
+        "ci_high": 1.0,
+        "unit": ""
+      },
+      "wrong_out_of_scope_rate": {
+        "value": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "unit": ""
+      },
+      "recall_at_k": {
+        "value": 0.19444444444444442,
+        "ci_low": 0.07936507936507936,
+        "ci_high": 0.3205357142857142,
+        "unit": ""
+      },
+      "mrr": {
+        "value": 0.23611111111111108,
+        "ci_low": 0.10412660256410257,
+        "ci_high": 0.3778030303030301,
+        "unit": ""
+      },
+      "action_correctness": {
+        "value": 0.8,
+        "ci_low": 0.6909090909090909,
+        "ci_high": 0.8909090909090909,
+        "unit": ""
+      },
+      "tool_failure_rate": {
+        "value": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "unit": ""
+      },
+      "latency_ms": {
+        "value": 24593.294319218105,
+        "ci_low": 22767.718273906863,
+        "ci_high": 26428.226671931334,
+        "unit": "ms"
+      },
+      "ttft_ms": {
+        "value": 246.79818181818175,
+        "ci_low": 240.23818181818189,
+        "ci_high": 253.52781818181816,
+        "unit": "ms"
+      },
+      "failed_rate": {
+        "value": 0.0,
+        "ci_low": null,
+        "ci_high": null,
+        "unit": ""
+      }
+    },
+    "hardware": "NVIDIA GeForce RTX 5060 8 GB",
+    "git_commit": "6971f9716628a3188ef0137bc942ec33f829c50d",
+    "raw_file": "results/raw/R3.jsonl"
   },
   {
     "experiment_id": "R4",
     "comparison": "retrieval",
     "label": "Hybrid retrieval, multi-agent",
-    "status": "not_run",
-    "reason": "Needs the merged project with every real backend, and the final model",
-    "n": 0,
+    "status": "completed",
+    "reason": null,
+    "n": 55,
     "config": {
       "retrieval_mode": "hybrid",
       "agent_mode": "multi",
       "top_k": 5,
       "max_tokens": 512,
       "temperature": 0,
-      "seed": 42
+      "seed": 42,
+      "alerts": 55,
+      "model": "cybersoc-qwen-ft",
+      "graph_engine": "networkx",
+      "embedding_model": "all-MiniLM-L6-v2",
+      "chunk_size": 500,
+      "chunk_overlap": 150,
+      "backends": {
+        "model": "real",
+        "retriever": "real",
+        "graph": "real",
+        "engine": "real",
+        "guard": "real",
+        "audit": "real"
+      },
+      "dataset": "7bae6a6751ccc3d9",
+      "split": "test"
     },
-    "metrics": {},
-    "hardware": "",
-    "git_commit": "",
-    "raw_file": null
+    "metrics": {
+      "accuracy": {
+        "value": 0.82,
+        "ci_low": 0.7,
+        "ci_high": 0.92,
+        "unit": ""
+      },
+      "precision": {
+        "value": 0.8023809523809525,
+        "ci_low": 0.6660164141414141,
+        "ci_high": 0.9200158730158728,
+        "unit": ""
+      },
+      "recall": {
+        "value": 0.7738095238095237,
+        "ci_low": 0.6428540903540904,
+        "ci_high": 0.892775974025974,
+        "unit": ""
+      },
+      "macro_f1": {
+        "value": 0.7799145299145298,
+        "ci_low": 0.6345886684894813,
+        "ci_high": 0.8930410052910053,
+        "unit": ""
+      },
+      "severity_accuracy": {
+        "value": 0.72,
+        "ci_low": 0.5918367346938775,
+        "ci_high": 0.84,
+        "unit": ""
+      },
+      "technique_accuracy": {
+        "value": 0.16666666666666666,
+        "ci_low": 0.039961538461538465,
+        "ci_high": 0.3333333333333333,
+        "unit": ""
+      },
+      "technique_accuracy_exact": {
+        "value": 0.041666666666666664,
+        "ci_low": 0.0,
+        "ci_high": 0.13043478260869565,
+        "unit": ""
+      },
+      "faithfulness": {
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "unit": ""
+      },
+      "hallucination_rate": {
+        "value": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "unit": ""
+      },
+      "out_of_scope_recognised": {
+        "value": 0.2,
+        "ci_low": 0.0,
+        "ci_high": 0.6666666666666666,
+        "unit": ""
+      },
+      "wrong_out_of_scope_rate": {
+        "value": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "unit": ""
+      },
+      "recall_at_k": {
+        "value": 0.42361111111111116,
+        "ci_low": 0.31109848484848485,
+        "ci_high": 0.5493981481481481,
+        "unit": ""
+      },
+      "mrr": {
+        "value": 0.5097222222222221,
+        "ci_low": 0.35956018518518523,
+        "ci_high": 0.6660017857142856,
+        "unit": ""
+      },
+      "action_correctness": {
+        "value": 0.7454545454545455,
+        "ci_low": 0.6363636363636364,
+        "ci_high": 0.8545454545454545,
+        "unit": ""
+      },
+      "tool_failure_rate": {
+        "value": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "unit": ""
+      },
+      "latency_ms": {
+        "value": 25922.126298909112,
+        "ci_low": 24293.73560750134,
+        "ci_high": 27605.191902292117,
+        "unit": "ms"
+      },
+      "ttft_ms": {
+        "value": 247.36000000000004,
+        "ci_low": 240.66140909090905,
+        "ci_high": 253.8493181818181,
+        "unit": "ms"
+      },
+      "failed_rate": {
+        "value": 0.0,
+        "ci_low": null,
+        "ci_high": null,
+        "unit": ""
+      }
+    },
+    "hardware": "NVIDIA GeForce RTX 5060 8 GB",
+    "git_commit": "6971f9716628a3188ef0137bc942ec33f829c50d",
+    "raw_file": "results/raw/R4.jsonl"
   },
   {
     "experiment_id": "A1",
     "comparison": "agents",
     "label": "Hybrid retrieval, single agent",
-    "status": "not_run",
-    "reason": "Needs the merged project with every real backend, and the final model",
-    "n": 0,
+    "status": "completed",
+    "reason": null,
+    "n": 55,
     "config": {
       "retrieval_mode": "hybrid",
       "agent_mode": "single",
       "top_k": 5,
       "max_tokens": 512,
       "temperature": 0,
-      "seed": 42
+      "seed": 42,
+      "alerts": 55,
+      "model": "cybersoc-qwen-ft",
+      "graph_engine": "networkx",
+      "embedding_model": "all-MiniLM-L6-v2",
+      "chunk_size": 500,
+      "chunk_overlap": 150,
+      "backends": {
+        "model": "real",
+        "retriever": "real",
+        "graph": "real",
+        "engine": "real",
+        "guard": "real",
+        "audit": "real"
+      },
+      "dataset": "7bae6a6751ccc3d9",
+      "split": "test"
     },
-    "metrics": {},
-    "hardware": "",
-    "git_commit": "",
-    "raw_file": null
+    "metrics": {
+      "accuracy": {
+        "value": 0.72,
+        "ci_low": 0.5882352941176471,
+        "ci_high": 0.8461538461538461,
+        "unit": ""
+      },
+      "precision": {
+        "value": 0.7851851851851851,
+        "ci_low": 0.5846230158730159,
+        "ci_high": 0.9143452380952377,
+        "unit": ""
+      },
+      "recall": {
+        "value": 0.6507936507936507,
+        "ci_low": 0.5212026515151515,
+        "ci_high": 0.770858400178253,
+        "unit": ""
+      },
+      "macro_f1": {
+        "value": 0.6609857978279031,
+        "ci_low": 0.5021372612013321,
+        "ci_high": 0.7967343604108309,
+        "unit": ""
+      },
+      "severity_accuracy": {
+        "value": 0.46,
+        "ci_low": 0.32075471698113206,
+        "ci_high": 0.6041666666666666,
+        "unit": ""
+      },
+      "technique_accuracy": {
+        "value": 0.125,
+        "ci_low": 0.0,
+        "ci_high": 0.2777777777777778,
+        "unit": ""
+      },
+      "technique_accuracy_exact": {
+        "value": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "unit": ""
+      },
+      "faithfulness": {
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "unit": ""
+      },
+      "hallucination_rate": {
+        "value": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "unit": ""
+      },
+      "out_of_scope_recognised": {
+        "value": 0.2,
+        "ci_low": 0.0,
+        "ci_high": 0.6666666666666666,
+        "unit": ""
+      },
+      "wrong_out_of_scope_rate": {
+        "value": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "unit": ""
+      },
+      "recall_at_k": {
+        "value": 0.2569444444444444,
+        "ci_low": 0.15970643939393941,
+        "ci_high": 0.3518790849673201,
+        "unit": ""
+      },
+      "mrr": {
+        "value": 0.37083333333333335,
+        "ci_low": 0.21463333333333334,
+        "ci_high": 0.5359166666666666,
+        "unit": ""
+      },
+      "action_correctness": {
+        "value": 0.6181818181818182,
+        "ci_low": 0.4909090909090909,
+        "ci_high": 0.7454545454545455,
+        "unit": ""
+      },
+      "tool_failure_rate": {
+        "value": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "unit": ""
+      },
+      "latency_ms": {
+        "value": 17725.96209301813,
+        "ci_low": 16888.236048018545,
+        "ci_high": 18553.52026935475,
+        "unit": "ms"
+      },
+      "ttft_ms": {
+        "value": 589.1472727272728,
+        "ci_low": 575.2981363636364,
+        "ci_high": 603.0909545454546,
+        "unit": "ms"
+      },
+      "failed_rate": {
+        "value": 0.0,
+        "ci_low": null,
+        "ci_high": null,
+        "unit": ""
+      }
+    },
+    "hardware": "NVIDIA GeForce RTX 5060 8 GB",
+    "git_commit": "6971f9716628a3188ef0137bc942ec33f829c50d",
+    "raw_file": "results/raw/A1.jsonl"
   }
 ]
