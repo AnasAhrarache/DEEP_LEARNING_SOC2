@@ -42,6 +42,7 @@ try {
   await expect(page.locator('.verdict')).toContainText('True positive')
   await shot('incident')
   await menu('Incidents')
+  await expect(page.getByRole('heading', { name: 'Incidents' })).toBeVisible() // the page before has tables too
   await expect(page.locator('tbody')).toContainText('Out of scope')
   await shot('incidents')
   await page.goBack()

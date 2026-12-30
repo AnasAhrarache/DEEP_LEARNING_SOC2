@@ -285,8 +285,10 @@ sees exactly what an action would change.
 These images come from the real application, with no simulated component. The model is our fine-tuned Qwen, converted to run on
 a laptop (see the demo below). The two alerts were chosen from the validation set.
 
-| Incident | Knowledge graph |
+| Incidents | Experiments |
 |---|---|
+| ![List of incidents](docs/screenshots/incidents.png) | ![Charts of the experiments](docs/screenshots/experiments.png) |
+| **Incident** | **Knowledge graph** |
 | ![Incident page](docs/screenshots/incident.png) | ![Knowledge graph](docs/screenshots/graph.png) |
 | **Approval** | **Out of scope** |
 | ![Approval page](docs/screenshots/approvals.png) | ![Out-of-scope alert](docs/screenshots/out-of-scope.png) |
