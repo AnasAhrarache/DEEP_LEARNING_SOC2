@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, Navigate, NavLink, Route, Routes } from 'react-router-dom'
 import { get, post, SESSION_ENDED, useLoad, type System, type User } from './api'
+import { Icon, type IconName } from './components/icons'
 import { Empty, Loading } from './components/ui'
 import { Approvals } from './pages/Approvals'
 import { Audit } from './pages/Audit'
@@ -16,6 +17,11 @@ export function MockBanner({ backends }: { backends: string[] }) {
   return <div className="mock-banner" role="note"><strong>Mock data</strong> Simulated components: {backends.join(', ')}.
     Results shown here are not real analyses.</div>
 }
+
+const MENU: [string, string, IconName][] = [
+  ['/incidents', 'Incidents', 'alert'], ['/graph', 'Knowledge graph', 'graph'], ['/approvals', 'Approvals', 'approve'],
+  ['/monitoring', 'Monitoring', 'pulse'], ['/audit', 'Audit log', 'log'], ['/experiments', 'Experiments', 'chart'],
+]
 
 export function App() {
   const [user, setUser] = useState<User | null | undefined>(undefined) // undefined: not known yet
@@ -35,19 +41,28 @@ function Shell({ user, onLogout }: { user: User; onLogout: () => void }) {
   const system = useLoad<System>('/system', 30_000).data
   return (
     <div className="shell">
+      <a className="skip" href="#content">Skip to the content</a>
       <nav aria-label="Main">
-        <Link to="/incidents" className="brand">CyberSOC AI</Link>
-        <NavLink to="/incidents">Incidents</NavLink>
-        <NavLink to="/graph">Knowledge graph</NavLink>
-        <NavLink to="/approvals">Approvals</NavLink>
-        <NavLink to="/monitoring">Monitoring</NavLink>
-        <NavLink to="/audit">Audit log</NavLink>
-        <NavLink to="/experiments">Experiments</NavLink>
-        <div className="account">{user.username}<span>{user.role}</span><button onClick={onLogout}>Sign out</button></div>
+        <Link to="/incidents" className="brand"><span className="logo"><Icon name="shield" size={22} /></span>CyberSOC AI</Link>
+        <div className="menu">
+          {MENU.map(([path, name, icon]) => <NavLink key={path} to={path}><Icon name={icon} />{name}</NavLink>)}
+        </div>
+        <div className="nav-foot">
+          {system && <div className="system">
+            <div title={system.sandbox.message}><i className={`dot ${system.sandbox.ready ? 'dot-good' : 'dot-bad'}`} />
+              {system.sandbox.ready ? 'Sandbox ready' : 'Sandbox not available'}</div>
+            <div title={system.model_name}>Model {system.model_name}</div>
+          </div>}
+          <div className="account">
+            <span className="avatar"><Icon name="user" /></span>
+            <div>{user.username}<span>Role: {user.role}</span></div>
+            <button onClick={onLogout}><Icon name="exit" size={16} />Sign out</button>
+          </div>
+        </div>
       </nav>
       <div className="content">
         {system && <MockBanner backends={system.mock_backends} />}
-        <main>
+        <main id="content" tabIndex={-1}>
           <Routes>
             <Route path="/" element={<Navigate to="/incidents" replace />} />
             <Route path="/incidents" element={<Incidents />} />
