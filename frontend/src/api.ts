@@ -108,7 +108,8 @@ export const messageOf = (error: unknown) => (error instanceof Error ? error.mes
 
 interface Loaded<T> { path: string; data: T | null; error: string | null }
 
-/** Load a path, again when it changes, and every `refreshMs` when given. Old data stays during a refresh. */
+/** Load a path, again when it changes, and every `refreshMs` when given. Old data stays during a refresh.
+ *  `previous` is the data of the path before, for a list that must not disappear at each letter typed in a filter. */
 export function useLoad<T>(path: string, refreshMs?: number) {
   const [state, setState] = useState<Loaded<T>>({ path, data: null, error: null })
   const [version, setVersion] = useState(0)
@@ -126,5 +127,5 @@ export function useLoad<T>(path: string, refreshMs?: number) {
     return () => { active = false; window.clearInterval(timer) }
   }, [path, refreshMs, version])
   const current = state.path === path ? state : { data: null, error: null }
-  return { data: current.data, error: current.error, loading: !current.data && !current.error, reload }
+  return { data: current.data, previous: state.data, error: current.error, loading: !current.data && !current.error, reload }
 }

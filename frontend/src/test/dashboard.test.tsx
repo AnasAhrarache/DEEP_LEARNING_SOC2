@@ -5,6 +5,7 @@ import type { Action, Experiment, Investigation, Monitoring, User } from '../api
 import { MockBanner } from '../App'
 import { ActionCard } from '../components/ActionCard'
 import { AnalysisView } from '../components/AnalysisView'
+import { RiskGauge, SeverityBadge } from '../components/ui'
 import { Results } from '../pages/Experiments'
 import { MonitoringTable } from '../pages/Monitoring'
 
@@ -75,6 +76,16 @@ it('says "not available" for what was not recorded, and keeps a real zero', () =
   render(<MonitoringTable data={data} />)
   const values = screen.getAllByRole('row').slice(1).map((r) => r.children[1]?.textContent)
   expect(values).toEqual(['1.5 s median, 20 s longest', 'not available', '1 of 4', 'not available', '0 of 9', '0'])
+})
+
+it('gives the risk as a number and a word, not only as a colour', () => {
+  render(<RiskGauge score={74} level="high" />)
+  const gauge = screen.getByRole('meter', { name: 'Risk score' })
+  expect(gauge.getAttribute('aria-valuenow')).toBe('74')
+  expect(gauge.textContent).toContain('high')
+  cleanup()
+  const { container } = render(<SeverityBadge severity="medium" />)
+  expect([...container.querySelectorAll('rect')].map((r) => r.getAttribute('opacity'))).toEqual(['1', '1', '0.28', '0.28'])
 })
 
 it('shows the mock banner only when something is a mock', () => {

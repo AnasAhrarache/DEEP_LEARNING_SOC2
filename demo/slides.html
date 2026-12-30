@@ -1,52 +1,31 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>CyberSOC AI: slides of the demo</title>
+<html lang="en"><head><meta charset="utf-8"><title>CyberSOC AI: title card of the demo</title>
 <style>
-  :root { --ink: #1c2730; --muted: #5a6771; --line: #c3cdd4; --side: #1f3a4d; --accent: #1b5e86; --ground: #f3f5f6; }
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--ground); color: var(--ink); font: 32px/1.4 "Segoe UI", system-ui, sans-serif; }
-  section { display: none; width: 1920px; height: 960px; padding: 50px 110px; }
-  section.on { display: block; }
-  h1 { font-size: 84px; margin: 230px 0 10px; } h2 { font-size: 54px; margin: 0 0 28px; }
-  .sub { font-size: 38px; color: var(--muted); }
-  .flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px 60px; }
-  .box { position: relative; background: #fff; border: 2px solid var(--line); border-radius: 8px; padding: 20px 24px; min-height: 150px; font-size: 27px; }
-  .box b { display: block; font-size: 33px; } .wide { grid-column: span 4; min-height: 0; padding: 14px 24px; }
-  .dark { background: var(--side); border-color: var(--side); color: #fff; }
-  .next::after { content: "→"; position: absolute; right: -50px; top: 45px; font-size: 40px; color: var(--accent); }
-  .agents { grid-column: span 4; display: grid; grid-template-columns: 1fr 1.7fr 1fr 1fr; gap: 60px; }
-  .stack { position: relative; display: grid; gap: 10px; } .stack .box { min-height: 0; padding: 10px 24px; }
-  ol, ul { margin: 0; padding-left: 50px; font-size: 38px; } li { margin: 0 0 24px; }
-  table { border-collapse: collapse; width: 100%; background: #fff; margin-bottom: 34px; font-size: 32px; }
-  th, td { text-align: left; padding: 12px 24px; border-bottom: 2px solid var(--line); } th { color: var(--muted); font-size: 27px; }
-  td.n { font-variant-numeric: tabular-nums; } .note { color: var(--muted); font-size: 27px; }
+  body { margin: 0; width: 1920px; height: 960px; padding: 80px 120px 0; background: #0f1b2d; color: #fff; font: 32px/1.4 "Segoe UI", system-ui, sans-serif; }
+  header { display: flex; align-items: center; gap: 34px; }
+  svg { width: 112px; height: 112px; flex: none; }
+  h1 { font-size: 84px; line-height: 1.1; margin: 0; } p { margin: 0; color: #b9c6d8; }
+  .team { font-size: 36px; color: #fff; margin: 34px 0 40px; }
+  h2 { font-size: 30px; font-weight: 600; margin: 0 0 18px; color: #9dc0ff; }
+  ol { list-style: none; counter-reset: step; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 16px 28px; }
+  li { counter-increment: step; display: grid; grid-template-columns: 58px 1fr; background: #1a2b45; border-radius: 12px; padding: 15px 24px; font-size: 28px; color: #d4deeb; }
+  li::before { content: counter(step); font-weight: 700; font-size: 34px; color: #9dc0ff; } b { display: block; color: #fff; font-size: 31px; }
+  li:last-child { grid-column: span 2; }
 </style></head><body>
-<section id="title"><h1>CyberSOC AI</h1><p class="sub">An assistant for security analysts that shows its sources and never acts alone</p>
-  <p class="sub">Master SITBD, FST Tanger</p></section>
-<section id="architecture"><h2>Architecture</h2><div class="flow">
-  <div class="agents">
-    <div class="box next"><b>Alert</b>Cleaned by the security guard</div>
-    <div class="stack next"><div class="box"><b>Hybrid search</b>Meaning and keywords: ChromaDB, BM25</div>
-      <div class="box"><b>Knowledge graph</b>NetworkX or Neo4j</div><div class="box"><b>Threat intelligence</b>Known indicators</div></div>
-    <div class="box next"><b>Investigation</b>Verdict, sourced claims, or out of scope</div>
-    <div class="box"><b>Response</b>Proposed actions, checked by a policy</div></div>
-  <div class="box wide">A <strong>triage</strong> agent reads the alert before the three searches. The local language model answers in a fixed JSON format.</div>
-  <div class="box wide dark"><b>A person approves or rejects</b>Then the action runs in an isolated Docker sandbox, on a simulated environment</div>
-  <div class="box wide">Every step goes to an <strong>audit log</strong>, where each entry holds the hash of the one before</div>
-</div></section>
-<section id="steps"><h2>Steps followed</h2><ol>
-  <li>Shared contracts and mocks, so that three people could work at the same time</li>
-  <li>Dataset: 653 training, 55 validation and 55 test alerts, from separate scenarios</li>
-  <li>Fine-tuning of Qwen3-4B and Phi-4-mini with QLoRA, then speed and precision tests</li>
-  <li>Knowledge: ingest, preprocess, embed, store, retrieve, generate, review</li>
-  <li>Application, approval, sandbox, audit log, and security tests</li>
-  <li>Integration with every component real, then the final experiments</li></ol></section>
-<section id="results"><h2>Main results</h2><div id="tables"></div>
-  <p class="note">95 % bootstrap intervals in brackets. From results/summary.json, measured before the search of past alerts was added.</p></section>
-<section id="limits"><h2>Limits</h2><ul>
-  <li>55 test alerts: small differences cannot be shown</li>
-  <li>Most alerts are synthetic, and cleaner than real logs</li>
-  <li>The labels have not been reviewed by a person yet</li>
-  <li>The guard misses new forms of attack</li>
-  <li>Response actions are simulated</li></ul>
-  <p class="note">The voice of this video is synthetic (Piper, LJSpeech).</p></section>
+<header>
+  <svg viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#2f6fde"/><path d="M16 6l8 3.3V15c0 5.4-3.4 9.3-8 11-4.6-1.7-8-5.6-8-11V9.3L16 6z M12.5 16l2.6 2.6 4.6-5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <div><h1>CyberSOC AI</h1><p>A SOC assistant with small language models. Master SITBD, FST Tanger, 2026/2027</p></div>
+</header>
+<p class="team">Mounim Nadir · Mohamed Ait Ezzaouite · Anas Ahrarache</p>
+<h2>Steps followed</h2>
+<ol>
+  <li><span><b>Dataset</b>653 training, 55 validation and 55 test alerts</span></li>
+  <li><span><b>Fine-tuning</b>Qwen3-4B and Phi-4-mini with QLoRA</span></li>
+  <li><span><b>Knowledge base and RAG</b>ATT&amp;CK, CWE, CVE, playbooks, hybrid search, graph</span></li>
+  <li><span><b>Agents</b>Triage, three searches, investigation, response</span></li>
+  <li><span><b>Security</b>Guard, action policy, approval, sandbox, audit log</span></li>
+  <li><span><b>Application</b>API and dashboard, with every component real</span></li>
+  <li><span><b>Experiments</b>Models, precision, speed, retrieval, agents and attacks</span></li>
+</ol>
 </body></html>

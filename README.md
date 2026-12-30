@@ -285,18 +285,21 @@ sees exactly what an action would change.
 These images come from the real application, with no simulated component. The model is our fine-tuned Qwen, converted to run on
 a laptop (see the demo below). The two alerts were chosen from the validation set.
 
-| Incident | Knowledge graph |
+| Incidents | Experiments |
 |---|---|
+| ![List of incidents](docs/screenshots/incidents.png) | ![Charts of the experiments](docs/screenshots/experiments.png) |
+| **Incident** | **Knowledge graph** |
 | ![Incident page](docs/screenshots/incident.png) | ![Knowledge graph](docs/screenshots/graph.png) |
 | **Approval** | **Out of scope** |
 | ![Approval page](docs/screenshots/approvals.png) | ![Out-of-scope alert](docs/screenshots/out-of-scope.png) |
 | **Audit log** | **Monitoring** |
 | ![Audit log](docs/screenshots/audit.png) | ![Monitoring page](docs/screenshots/monitoring.png) |
 
-**Demo video:** [`demo/demo.mp4`](demo/demo.mp4), 4 min 18 s, with [subtitles](demo/demo.srt).
+**Demo video:** [`demo/demo.mp4`](demo/demo.mp4), 4 min 23 s, **silent**, with captions on the screen.
 
-- It shows the real application: one alert from the investigation to the audit log, a refused injection and an alert without evidence.
-- The narration is **synthetic** (Piper). The waiting time of the model is cut in two places, and the screen says so.
+- It shows how to use the real application: filters, one investigation with its sources and risk, the graph, an approved and a rejected
+  action, the audit log, a refused injection, a question, an alert without evidence, monitoring and the results.
+- The waiting time of the model is cut in three places, and the screen says so.
 - The model is the fine-tuned Qwen in another 4-bit format (GGUF), because the laptop has no NVIDIA card. The results of section 11
   belong to the original format.
 - The application uses the SOC logs in the video and in these images, but not in the experiments of section 11.

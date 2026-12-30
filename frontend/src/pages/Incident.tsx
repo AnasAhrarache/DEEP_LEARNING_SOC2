@@ -3,27 +3,55 @@ import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { messageOf, post, useLoad, type AgentStep, type AlertDetail, type Investigation, type User } from '../api'
 import { ActionCard } from '../components/ActionCard'
 import { AnalysisView } from '../components/AnalysisView'
+import { Icon, type IconName } from '../components/icons'
 import { kindLabel, sourceAnchor } from '../components/sources'
-import { Badge, Empty, Failure, formatTime, Loading, Page, StatusBadge, words } from '../components/ui'
+import { Badge, Empty, Failure, formatDuration, formatTime, Loading, Page, Panel, StatusBadge, useNow, words } from '../components/ui'
 
-/** One line per agent, with its latest state. */
-function Steps({ steps }: { steps: AgentStep[] }) {
+const AGENTS: Record<string, { name: string; role: string }> = {
+  triage: { name: 'Triage', role: 'Reads and sorts the alert' }, rag: { name: 'RAG', role: 'Searches the documents' },
+  knowledge_graph: { name: 'Knowledge graph', role: 'Follows the relations' },
+  threat_intel: { name: 'Threat intel', role: 'Looks for known indicators' },
+  investigation: { name: 'Investigation', role: 'Weighs the evidence' }, response: { name: 'Response', role: 'Proposes an action' },
+}
+const STEP_ICONS: Record<AgentStep['status'], IconName | null> = { running: null, completed: 'check', failed: 'cross', skipped: 'minus' }
+
+/** One line per agent, with its latest state. While it runs, the agents that have not started are listed too. */
+function Steps({ steps, live = false }: { steps: AgentStep[]; live?: boolean }) {
   const latest = new Map<string, AgentStep>()
   for (const step of steps) latest.set(step.agent, step)
+  // Another mode has other agents: then nothing is announced in advance.
+  const usual = [...latest.keys()].every((agent) => agent in AGENTS)
+  const waiting = live && usual ? Object.keys(AGENTS).filter((agent) => !latest.has(agent)) : []
   return (
     <ol className="steps" aria-live="polite">
-      {[...latest.values()].map((s) => (
-        <li key={s.agent} className={`step step-${s.status}`}>
-          <strong>{words(s.agent)}</strong> <span className="muted">{s.status}{s.status !== 'running' && `, ${Math.round(s.duration_ms)} ms`}</span>
-          <div>{s.error ?? s.summary}</div>
-          {s.tool_calls.map((t, n) => <div key={n} className="muted">Tool {t.name}: {t.ok ? 'ok' : t.error ?? 'failed'}</div>)}
-        </li>
+      {[...latest.values()].map((s) => {
+        const icon = STEP_ICONS[s.status]
+        return (
+          <li key={s.agent} className={`step step-${s.status}`}>
+            <span className="mark">{icon ? <Icon name={icon} size={14} /> : <span className="spinner" />}</span>
+            <div className="step-head"><strong>{AGENTS[s.agent]?.name ?? words(s.agent)}</strong>
+              <span className="muted">{s.status}{s.status !== 'running' && `, ${formatDuration(s.duration_ms)}`}</span></div>
+            <div>{s.error ?? (s.summary || (s.status === 'running' && <span className="muted">{AGENTS[s.agent]?.role}…</span>))}</div>
+            {s.tool_calls.length > 0 && <div className="row tools">{s.tool_calls.map((t, n) =>
+              <span key={n} className={t.ok ? 'tag' : 'tag tag-bad'}>Tool {t.name}: {t.ok ? 'ok' : t.error ?? 'failed'}</span>)}</div>}
+          </li>
+        )
+      })}
+      {waiting.map((agent) => (
+        <li key={agent} className="upcoming"><span className="mark" />
+          <div className="step-head"><strong>{AGENTS[agent]?.name}</strong><span className="muted">not started</span></div>
+          <div className="muted">{AGENTS[agent]?.role}</div></li>
       ))}
     </ol>
   )
 }
 
-function LiveSteps({ id, onDone }: { id: string; onDone: () => void }) {
+function Elapsed({ since }: { since: string }) {
+  const now = useNow(true)
+  return <span className="muted row tight"><Icon name="clock" size={16} />{formatDuration(Math.max(0, Math.round((now - Date.parse(since)) / 1000) * 1000))}</span>
+}
+
+function LiveSteps({ id, since, onDone }: { id: string; since: string; onDone: () => void }) {
   const [steps, setSteps] = useState<AgentStep[]>([])
   const [lost, setLost] = useState(false)
   useEffect(() => {
@@ -36,8 +64,11 @@ function LiveSteps({ id, onDone }: { id: string; onDone: () => void }) {
   }, [id, onDone])
   return (
     <>
-      <p role="status">{lost ? 'Connection lost. Trying again…' : steps.length ? 'The agents are working…' : 'Waiting for the first agent…'}</p>
-      <Steps steps={steps} />
+      <div className={lost ? 'live live-lost' : 'live'}>
+        <p role="status"><i className="dot" />{lost ? 'Connection lost. Trying again…' : steps.length ? 'The agents are working…' : 'Waiting for the first agent…'}</p>
+        <Elapsed since={since} />
+      </div>
+      <Steps steps={steps} live />
     </>
   )
 }
@@ -72,46 +103,49 @@ export function Incident({ user }: { user: User }) {
     }
   }
   return (
-    <Page title={data.title} aside={
+    <Page title={data.title} back={<Link className="back" to="/incidents"><Icon name="back" size={16} />All alerts</Link>}
+      intro={<span className="row"><code className="tag">{data.id}</code><span>{data.source}</span><span>{formatTime(data.timestamp)}</span>
+        <StatusBadge status={data.history[0]?.status ?? 'new'} /></span>} aside={
       <button className="primary" disabled={busy || active} onClick={() => void start()}>
-        {active ? 'Investigation in progress' : data.history.length ? 'Investigate again' : 'Investigate'}
+        <Icon name="search" />{active ? 'Investigation in progress' : data.history.length ? 'Investigate again' : 'Investigate'}
       </button>}>
       {error && <Failure message={error} />}
-      <p className="muted">{data.id}, {data.source}, {formatTime(data.timestamp)}</p>
-      <p>{data.description}</p>
-      <p className="row">{data.entities.map((e) =>
-        <Link key={e.id} className="source" to={`/graph?node=${encodeURIComponent(e.id)}`}>
-          <span className="source-kind">{e.type}</span> {e.value}</Link>)}</p>
-      <label className="question">Ask about this alert
-        <textarea rows={2} maxLength={1000} value={question} disabled={busy || active}
-          onChange={(e) => setQuestion(e.target.value)} aria-describedby="question-help" />
-        <span id="question-help">Optional. It is sent when you start the investigation. Instructions to the assistant are
-          refused.</span></label>
+      <section className="panel overview" aria-label="Overview">
+        <div>
+          <p className="lead">{data.description}</p>
+          <p className="row">{data.entities.map((e) =>
+            <Link key={e.id} className="source" to={`/graph?node=${encodeURIComponent(e.id)}`}>
+              <span className="source-kind">{e.type}</span> {e.value}</Link>)}</p>
+        </div>
+        <label className="question">Ask about this alert
+          <textarea rows={2} maxLength={1000} value={question} disabled={busy || active}
+            onChange={(e) => setQuestion(e.target.value)} aria-describedby="question-help" />
+          <span id="question-help">Optional. It is sent when you start the investigation. Instructions to the assistant are
+            refused.</span></label>
+      </section>
       <div className="columns">
         <div>
           {selected
             ? <InvestigationView key={selected} id={selected} user={user} onDone={alert.reload} />
-            : <Empty>This alert has not been investigated yet.</Empty>}
+            : <Empty icon="search">This alert has not been investigated yet.</Empty>}
         </div>
         <aside>
-          <section className="panel">
-            <h2>Events</h2>
+          <Panel title="Events" icon="log" aside={<span className="count">{data.events.length}</span>}>
             {data.events.map((e) => (
               <div key={e.id} id={sourceAnchor(e.id)} tabIndex={-1} className="event">
-                <div className="muted">{e.id}, {formatTime(e.timestamp)}</div>
+                <div className="muted row between"><code>{e.id}</code><span>{formatTime(e.timestamp)}</span></div>
                 <pre>{e.message}</pre>
-                <div className="muted">{Object.entries(e.fields).map(([k, v]) => `${k}=${v}`).join('  ')}</div>
+                <div className="row">{Object.entries(e.fields).map(([k, v]) => <span key={k} className="tag">{k}={v}</span>)}</div>
               </div>
             ))}
             {data.events.length === 0 && <Empty>No event is attached.</Empty>}
-          </section>
-          {data.history.length > 1 && <section className="panel">
-            <h2>History</h2>
+          </Panel>
+          {data.history.length > 1 && <Panel title="History" icon="clock">
             <ul className="plain">{data.history.map((i) => (
               <li key={i.id}><button className="link" aria-current={i.id === selected}
                 onClick={() => setParams({ investigation: i.id })}>{formatTime(i.created_at)}</button>{' '}
                 <StatusBadge status={i.status} /></li>))}</ul>
-          </section>}
+          </Panel>}
         </aside>
       </div>
     </Page>
@@ -123,32 +157,33 @@ function InvestigationView({ id, user, onDone }: { id: string; user: User; onDon
   if (loading) return <Loading what="the investigation" />
   if (!data) return <Failure message={error ?? 'Unknown investigation'} retry={reload} />
   if (data.status === 'queued' || data.status === 'running') {
-    return <section className="panel"><h2>Agent steps</h2><LiveSteps id={id} onDone={onDoneAndReload(reload, onDone)} /></section>
+    return <Panel title="Agent steps" icon="pulse">
+      <LiveSteps id={id} since={data.started_at ?? data.created_at} onDone={onDoneAndReload(reload, onDone)} /></Panel>
   }
   return (
     <>
       {data.is_mock && <p><Badge>Mock data</Badge> At least one component of this investigation was simulated.</p>}
       {data.status === 'failed' && <Failure message={`The investigation failed. ${data.error ?? ''}`} />}
-      {data.config.question && <section className="panel"><h2>Question asked</h2><p>{data.config.question}</p></section>}
+      {data.config.question && <Panel title="Question asked" icon="question"><p>{data.config.question}</p></Panel>}
       <AnalysisView investigation={data} />
       {data.actions.length > 0 && <section>
-        <h2>Proposed action</h2>
+        <h2 className="section-title"><Icon name="approve" />Proposed action</h2>
         {data.actions.map((a) => <ActionCard key={a.uid} action={a} user={user} onChange={() => { reload(); onDone() }} />)}
       </section>}
-      {data.retrieved.length > 0 && <section className="panel">
-        <h2>Retrieved documents</h2>
+      {data.retrieved.length > 0 && <Panel title="Retrieved documents" icon="book" aside={<span className="count">{data.retrieved.length}</span>}>
         {data.retrieved.map((r) => (
           <details key={r.id} id={sourceAnchor(r.id)} className="document">
-            <summary><span className="source-kind">{kindLabel(r.kind)}</span> {r.title} <span className="muted">{r.id}</span></summary>
+            <summary><span className="tag">{kindLabel(r.kind)}</span> {r.title} <span className="muted">{r.id}</span></summary>
             <pre>{r.text}</pre>
             <p className="muted">Published by {r.source}. {r.flags.length > 0 && `Security flags: ${r.flags.map(words).join(', ')}`}</p>
           </details>
         ))}
-      </section>}
-      <section className="panel"><h2>Agent steps</h2>
+      </Panel>}
+      <Panel title="Agent steps" icon="pulse" 
+        aside={data.latency_ms > 0 && <span className="muted">{formatDuration(data.latency_ms)} in total</span>}>
         {data.steps.length ? <Steps steps={data.steps} /> : <Empty>No step was recorded.</Empty>}
-      </section>
-      <p><Link to={`/audit?investigation=${encodeURIComponent(id)}`}>Audit entries of this investigation</Link></p>
+      </Panel>
+      <p><Link className="row tight" to={`/audit?investigation=${encodeURIComponent(id)}`}><Icon name="log" size={16} />Audit entries of this investigation</Link></p>
     </>
   )
 }

@@ -41,6 +41,11 @@ try {
   await investigate(plan.incident)
   await expect(page.locator('.verdict')).toContainText('True positive')
   await shot('incident')
+  await menu('Incidents')
+  await expect(page.getByRole('heading', { name: 'Incidents' })).toBeVisible() // the page before has tables too
+  await expect(page.locator('tbody')).toContainText('Out of scope')
+  await shot('incidents')
+  await page.goBack()
   await page.locator('a[href^="/graph?node="]').first().click()
   await expect(page.locator('.node').first()).toBeVisible()
   await shot('graph')
@@ -63,6 +68,10 @@ try {
   await menu('Monitoring')
   await expect(page.getByRole('row').filter({ hasText: 'Investigation latency' })).toContainText('median')
   await shot('monitoring')
+
+  await menu('Experiments')
+  await expect(page.locator('.chart').first()).toBeVisible()
+  await shot('experiments')
 
   for (const [name, image] of Object.entries(pictures)) writeFileSync(join(folder, `${name}.png`), image)
   writeFileSync(plan.result, '[]')
