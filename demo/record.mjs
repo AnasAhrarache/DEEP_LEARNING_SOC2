@@ -20,7 +20,7 @@ await context.addInitScript(() => {
     if (location.protocol === 'file:') return
     document.documentElement.style.zoom = '1.35'
     const dot = document.createElement('div')
-    Object.assign(dot.style, { position: 'fixed', left: '-60px', top: '0', width: '20px', height: '20px', margin: '-10px', zIndex: 99999,
+    Object.assign(dot.style, { zoom: String(1 / 1.35), position: 'fixed', left: '-60px', top: '0', width: '20px', height: '20px', margin: '-10px', zIndex: 99999,
       borderRadius: '50%', background: 'rgba(244,114,48,.55)', border: '2px solid #f47230', pointerEvents: 'none' })
     document.body.append(dot)
     addEventListener('mousemove', (e) => { dot.style.left = `${e.clientX}px`; dot.style.top = `${e.clientY}px` }, true)

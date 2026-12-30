@@ -20,7 +20,8 @@ function summaryOf(payload: Record<string, unknown>): [string, string][] {
       if (deeper) for (const [key, inner] of Object.entries(value)) if (typeof inner !== 'object') add(`${name} ${key}`, inner, false)
     } else found.push([name, String(value)])
   }
-  for (const [key, value] of Object.entries(payload)) add(key, value, true)
+  const nested = (value: unknown) => Number(typeof value === 'object') // the direct values first, such as the status
+  for (const [key, value] of Object.entries(payload).sort((a, b) => nested(a[1]) - nested(b[1]))) add(key, value, true)
   return found.map(([name, value]) => [words(name), value.length > 160 ? `${value.slice(0, 159)}…` : value])
 }
 
