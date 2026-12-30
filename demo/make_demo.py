@@ -253,7 +253,7 @@ def assemble(scenes: list[dict[str, Any]], recording: list[dict[str, Any]], targ
                                     f"aresample=48000,apad=whole_dur={offset:.3f}[out]", encoding="utf-8")
     run("ffmpeg", "-y", *inputs, "-/filter_complex", WORK / "sound.txt", "-map", "[out]", "-t", f"{offset:.3f}", WORK / "sound.wav")
     style = "FontName=Segoe UI,FontSize=11,PrimaryColour=&HFFFFFF,Outline=0,Shadow=0,MarginV=6,Alignment=2"
-    look = f"fps=25,scale=1920:960,pad=1920:1080:0:0:0x1c2730,subtitles=burn.srt:force_style='{style}'"
+    look = f"fps=25,scale=1920:960,pad=1920:1080:0:0:0x0f1b2d,subtitles=burn.srt:force_style='{style}'"
     if not final:
         look += ",drawtext=text='REHEARSAL':font='Segoe UI':fontsize=30:fontcolor=0xff8080:x=24:y=h-60"
     run("ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", WORK / "pictures.txt", "-i", WORK / "sound.wav", "-vf", look,

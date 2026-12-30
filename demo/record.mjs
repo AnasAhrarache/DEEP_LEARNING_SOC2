@@ -62,7 +62,7 @@ async function cut(work) {
     box.id = 'demo-cut'
     box.textContent = text
     Object.assign(box.style, { position: 'fixed', top: '14px', left: '50%', transform: 'translateX(-50%)', zIndex: 99998,
-      background: '#1c2730', color: '#fff', padding: '10px 22px', borderRadius: '6px', fontSize: '20px' })
+      background: '#0f1b2d', color: '#fff', padding: '10px 22px', borderRadius: '6px', fontSize: '20px' })
     document.body.append(box)
   }, `Waiting time cut: ${seconds} s. ${plan.hardware}`)
   scene.cut += Date.now() - scene.paused

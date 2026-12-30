@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { messageOf, post, type User } from '../api'
+import { Icon } from '../components/icons'
 
 export function Login({ ended, onLogin }: { ended: boolean; onLogin: (user: User) => void }) {
   const [error, setError] = useState('')
@@ -20,7 +21,8 @@ export function Login({ ended, onLogin }: { ended: boolean; onLogin: (user: User
   return (
     <main className="login">
       <form className="panel" onSubmit={(e) => void submit(e)}>
-        <h1>CyberSOC AI</h1>
+        <div className="login-head"><span className="logo"><Icon name="shield" size={30} /></span>
+          <h1>CyberSOC AI</h1><p className="muted">An assistant for security analysts. A person always decides.</p></div>
         {ended && !error && <div className="note">Your session has expired. Sign in again.</div>}
         <label>User name<input name="username" autoComplete="username" required autoFocus /></label>
         <label>Password<input name="password" type="password" autoComplete="current-password" required /></label>

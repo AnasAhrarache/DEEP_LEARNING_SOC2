@@ -137,3 +137,18 @@ test('a question is sent, an attack is refused, and monitoring counts it', async
   await expect(row('Tokens per second')).toContainText('not available')
   await shot(page, 'monitoring')
 })
+
+test('the list is filtered by result, and the menu works with the keyboard', async ({ page }) => {
+  await signIn(page, 'analyst')
+  const rows = page.locator('tbody tr')
+  const all = await rows.count()
+  await page.getByLabel('Result').selectOption('out_of_scope') // investigated by an earlier test
+  await expect(rows).toHaveCount(1)
+  await expect(rows).toContainText('Single Authentication Event Without Context')
+  await page.getByRole('button', { name: 'Clear filters' }).click()
+  await expect(rows).toHaveCount(all)
+  const link = page.getByRole('link', { name: 'Monitoring' })
+  await link.focus()
+  await page.keyboard.press('Enter')
+  await expect(page.getByRole('heading', { name: 'Monitoring' })).toBeVisible()
+})
