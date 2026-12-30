@@ -1,45 +1,42 @@
 # Demo video
 
-**State: recorded on 28 December 2026.** `demo.mp4` (4:18) and `demo.srt`, with the fine-tuned model converted for a laptop
-(`cybersoc-qwen-ft-gguf`) in every scene, on `main` with the results of Part B and the SOC logs. Waiting time cut: 11 s and 55 s.
+**State: recorded on 30 December 2026, with the new dashboard.** `demo.mp4` is a **silent** video: 4 min 23 s, 1920 x 1080, no audio track.
+It shows only the real application, after a title card, with one-line captions below the page. The fine-tuned model converted for a
+laptop (`cybersoc-qwen-ft-gguf`) answers in every scene. Waiting time cut: 13 s, 84 s and 74 s.
 
 | File | Role |
 |---|---|
-| `script.md` | Scenes, narration and subtitles: the only text to edit |
-| `slides.html` | Title, architecture, steps, results and limits |
-| `record.mjs` | Plays the scenes in the real application with Playwright |
-| `make_demo.py` | Voice, recording, subtitles, assembly with ffmpeg, and checks |
+| `script.md` | Scenes, captions and their durations: the only text to edit |
+| `slides.html` | The title card: project, team and steps followed |
+| `record.mjs` | Plays one action per caption in the real application, with Playwright |
+| `make_demo.py` | Recording, captions, assembly with ffmpeg, and checks |
 | `screenshots.mjs` | The images of the report, in `docs/screenshots/` (`make_demo.py --screenshots`) |
-| `tts.py`, `requirements.txt` | Offline voice, in its own environment `var/demo-venv` |
 
 ## Rehearsal
 
 It needs `setup.ps1`, ffmpeg, Docker Desktop and the model server of `.env`. Everything goes to `var/demo/`, which Git ignores.
 
 ```powershell
-.\.venv\Scripts\python demo\make_demo.py --voice-only     # text and duration only
-.\.venv\Scripts\python demo\make_demo.py --scenes 1 5     # some scenes
-.\.venv\Scripts\python demo\make_demo.py                  # everything: var\demo\rehearsal.mp4
+.\.venv\Scripts\python demo\make_demo.py --plan     # captions and planned duration only
+.\.venv\Scripts\python demo\make_demo.py            # everything: var\demo\rehearsal.mp4
 ```
 
 ## Record the final video again
 
-1. `git switch final/demo`, `git merge origin/main`, then run `setup.ps1` again.
-2. Read the sentences of scenes 5, 7 and 8 again. The numbers follow the result files, but the words do not: compare them
+1. Work on a branch that contains `origin/main`, then run `setup.ps1` again.
+2. Read the captions of scene 14 again. The numbers follow the result files, but the words do not: compare them
    with `results/tables/differences.md` and `evaluation/security/results_pipeline/REPORT.md` if a result changed.
-3. Start the model, and set `MODEL_BASE_URL` and `MODEL_NAME` in `.env`. `make_demo.py` takes the sentence on the model from its name:
-   - `cybersoc-qwen-ft-gguf`: the fine-tuned model converted for this laptop, see below. The plan for the video.
+3. Start the model, and set `MODEL_BASE_URL` and `MODEL_NAME` in `.env`:
+   - `cybersoc-qwen-ft-gguf`: the fine-tuned model converted for this laptop, see below. The one of the video.
    - `cybersoc-qwen-ft`: the original on Moun1m's computer, only on the **same private network**
      (`.\setup.ps1 -ModelUrl http://<private address>:8001/v1 -ModelName cybersoc-qwen-ft`), or record on that computer.
-   - `cybersoc-dev`: the small model. The narration then says so.
-
-   Rehearse again after a change of model. If the computer has a graphics card, change the text shown at the cuts with `--hardware`.
+   - `cybersoc-dev`: the small model, for a rehearsal only.
 4. Switch standby off, close other programs, then run `.\.venv\Scripts\python demo\make_demo.py --final`.
-5. Look at the frames in `var/demo/check`, then watch and listen to the whole video.
-6. Commit `demo.mp4` and `demo.srt`.
+5. Look at the frames in `var/demo/check`, one per caption, then watch the whole video.
+6. Commit `demo.mp4`.
 
-`--final` refuses to start while a result or a sentence is missing, or while `origin/main` has commits that are not in this branch.
-It fails if the video is outside 4:00 to 4:45, larger than 95 MB, or silent.
+`--final` refuses to start while a result is missing, or while `origin/main` has commits that are not in this branch.
+It fails if the video is outside 3:30 to 4:45, larger than 95 MB, not 1920 x 1080, or if it has an audio track.
 
 ## The fine-tuned model on a laptop
 
@@ -56,17 +53,19 @@ The 4-bit format is not the one of the experiments (NF4), so **the measured resu
 `alert:2030`, before the SOC logs were added: same verdict, severity and actions as the original, other technique ids in part, 224 s.
 `alert:2008`, with the SOC logs (none was similar): same result as the original, out of scope with a ticket only, 80 s, but for
 another reason. The original said that the evidence was missing. The converted model described a proxy and cited no event, so
-the application did not keep its verdict. Scene 6 says this, and the recorder checks it.
+the application did not keep its verdict. The page of scene 12 says this.
 
 ## What the video does not hide
 
 - The application, answers and actions are real, on a new database. Every backend must be real, and a scene that shows
   "Mock data" stops the recording.
-- The waiting time of the model in scene 4 is cut in two places, each with its length on the screen. The answer of scene 6 is prepared before.
+- The waiting time of the model is cut, each time with "Time cut" and its length on the screen.
+- The alert without evidence is investigated before the recording, and the caption of scene 3 says so.
 - The alerts come from the **validation** set, and were **chosen**. The fine-tuned model recognised only one of the five validation
-  alerts with too little evidence, `alert:2008`: scene 6 shows that one, with the converted model, and scene 8 gives the result on the test set.
+  alerts with too little evidence, `alert:2008`: scene 12 shows that one, with the converted model.
+- The Experiments page shows the final security test, on the complete application (`results_pipeline`). By default the page shows the
+  earlier test of the platform section: the recorder sets `PLATFORM_SECURITY_RESULTS_PATH`.
+- The experiments were measured with the original format of the model, before the search of past alerts was added.
 - With the small model, `alert:2030` is not reliable: a true positive in one run on 27 December 2026, "out of scope" in the next.
   The recording then stops.
 - The recorder enlarges the page and draws a pointer. It does not change the content.
-- The narration is **synthetic**: [Piper](https://github.com/OHF-Voice/piper1-gpl), voice `en_US-ljspeech-high`, trained on the
-  public-domain LJ Speech recordings.

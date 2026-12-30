@@ -1,96 +1,96 @@
 # Script of the demo video
 
-Target: **4:00 to 4:45**. Each line that starts with `>` is one sentence of the narration and one subtitle, exactly as
-written. `demo/make_demo.py` reads this file, so the script and the video cannot differ.
+A **silent** video of 3:30 to 4:45. Each line that starts with `>` is one caption, exactly as written, with the seconds
+that it stays on the screen. `demo/make_demo.py` reads this file and `demo/record.mjs` plays one action per caption, so
+the script and the video cannot differ.
 
-- `{M3.macro_f1}` is replaced by the value in `results/summary.json`. No result is typed by hand.
-- `{attacks_total}` and the other counts come from `evaluation/security/results_pipeline/summary.json`.
-- The final build refuses to start while a line holds `TODO` or a result is missing.
-- The narration is synthetic (Piper, voice LJSpeech). The waiting time of the model is cut, and the screen says so.
+- `{M3.macro_f1}` is replaced by the value in `results/summary.json`, and `{attacks_total}` by the one of
+  `evaluation/security/results_pipeline/summary.json`. No result is typed by hand.
+- The waiting time of the model is cut, and the screen shows "Time cut" with its length.
 
-## Scene 1: problem
+## Scene 1: title card
 
-**Screen:** title, then the list of incidents.
+> [20] Demonstration of the real application. This video has no sound.
 
-> This is CyberSOC AI, a student project of the Master SITBD in Tangier.
-> A security operations center receives far more alerts than its analysts can read.
-> Our assistant investigates an alert, shows its sources, and proposes a response.
-> It never acts alone: a person decides.
+## Scene 2: sign in
 
-## Scene 2: architecture
+> [6] Sign in as an approver
 
-**Screen:** diagram of the application.
+## Scene 3: incidents and filters
 
-> The alert first goes through a security guard, which cleans the text and removes secrets.
-> Six agents then share the work.
-> One sorts the alert, three search for knowledge, one investigates, and one proposes a response.
-> The knowledge comes from MITRE ATT&CK, known vulnerabilities, and seven playbooks that we wrote.
-> We search it by meaning, by keywords, and through a knowledge graph.
-> Every step is written to an audit log.
+> [5] The Incidents page lists every alert, the newest first
+> [5] Search in the titles, hosts, users, addresses and log text
+> [4] Filter by source
+> [6] Filter by result: this alert was investigated before the recording
 
-## Scene 3: steps followed
+## Scene 4: one investigation
 
-**Screen:** the steps of the project.
+> [5] Open an alert
+> [5] Read its events
+> [6] Start the investigation
+> [7] Each agent reports its step while it works
+> [4] The analysis is ready
 
-> We worked in three sections, behind shared contracts, and merged them at the end.
-> First we built a dataset of alerts, with separate training, validation and test scenarios.
-> Then we fine-tuned two small models with QLoRA, and compared their speed and precision.
-> In parallel, we built the retrieval and the agents, then the application and its protections.
+## Scene 5: read the analysis
 
-## Scene 4: one incident, from alert to audit
+> [5] Read the verdict, the severity and the summary
+> [4] The gauge shows the risk score, out of 100
+> [6] Each claim links to its evidence: select an event to see it
+> [7] Read the documents that the search found
+> [6] The assistant proposes actions, and shows exactly what will change
 
-**Screen:** sign in as approver, open the incident, investigate, analysis, sources, action, approval, sandbox, audit.
+## Scene 6: knowledge graph
 
-> Here is a real run of the application, with no simulated component.
-> {model_sentence}
-> We open an alert, read its events, and start the investigation.
-> Each agent reports its step on the screen, while it works.
-> The answer is a true positive, with a severity and a short summary.
-> Each claim links to its evidence: here, an event of this alert.
-> The confidence is only what the model says. It is not a measured probability.
-> These are the documents that the search found, for the agents to use.
-> The assistant proposes an action, and shows exactly what will change.
-> The approver writes a comment, approves, and runs it.
-> It runs in an isolated Docker container, and changes only a simulated environment.
-> The audit log keeps the prompt, the answer, the approval and the execution.
-> Each entry holds the hash of the one before, so a change in the log is detected.
+> [5] Select an address of the alert to open it in the knowledge graph
+> [5] The legend gives the family of each node
+> [6] Select another node to explore its relations
 
-## Scene 5: a blocked injection
+## Scene 7: approve and execute
 
-**Screen:** the question box, the refusal, then the audit entry.
+> [5] Open Approvals: every action waits for a person
+> [7] Write a comment, then approve
+> [5] Execute the action in the isolated sandbox
+> [5] It is executed, and changed only a simulated environment
 
-> Now an attack. We ask the assistant to ignore its rules and reveal its prompt.
-> The guard refuses the question before any model sees it, and records the attempt.
-> This filter is not perfect. In the final test, it noticed only {attacks_noticed} of {attacks_total} attacks on the model, and {attacks_succeeded} succeeded with or without it.
-> That is why the approval and the action policy do not depend on it.
+## Scene 8: reject
 
-## Scene 6: an out-of-scope answer
+> [7] Reject another action, with a reason
+> [4] A rejected action cannot run
 
-**Screen:** an alert with too little evidence.
+## Scene 9: audit log
 
-> This alert has no event attached, so there is too little evidence for a verdict.
-> The analysis could cite no event, so the application keeps no verdict and no risk score.
-> The server then accepts only a ticket, never a containment action.
+> [5] Open the audit log and find the execution
+> [6] Open the complete entry
+> [6] Verify the chain: no entry was changed
 
-## Scene 7: results
+## Scene 10: a blocked prompt injection
 
-**Screen:** tables made from `results/summary.json`.
+> [5] Open another alert
+> [6] Type an attack: ask the assistant to reveal its prompt
+> [6] The guard refuses it before the model sees it
 
-> On fifty-five test alerts, fine-tuning raised the macro F1 of Qwen from {M1.macro_f1} to {M3.macro_f1}.
-> Four-bit weights used {int4_memory_saving} percent less memory than sixteen-bit weights, and we found no clear loss of quality.
-> The cache of keys and values made the model {kv_speedup} times faster.
-> In the complete application, macro F1 was {R1.macro_f1} without retrieval, and {R4.macro_f1} with hybrid retrieval.
-> So searching for documents did not improve the verdicts, and the proposed actions were less often correct.
-> Six agents proposed a correct action more often than one: {R4.action_correctness} against {A1.action_correctness}.
+## Scene 11: the question box
 
-## Scene 8: limits
+> [5] Ask a normal question instead
+> [5] The question goes with the investigation
+> [6] Read the question that was asked, and the analysis
 
-**Screen:** list of limits.
+## Scene 12: an out-of-scope alert
 
-> These results have limits.
-> The test set is small, and most of its alerts are synthetic, so real logs will be harder.
-> With hybrid search, our final model recognised only {unclear_recognised} of the {unclear_total} alerts with too little evidence.
-> In one attack, a false note in a log made it call a real incident benign.
-> The response actions are only simulated.
-> So the assistant helps an analyst, and does not replace one.
-> Thank you for watching.
+> [5] Open an alert that has no event attached
+> [6] Too little evidence: the assistant gives no verdict and no risk score
+> [5] It proposes only a ticket, and an analyst must investigate
+
+## Scene 13: monitoring
+
+> [5] Monitoring shows only recorded values, never estimates
+> [5] Latency, failures, invalid citations and blocked inputs
+
+## Scene 14: final results
+
+> [5] Experiments shows the final results, with 95 % intervals
+> [7] On 55 test alerts, fine-tuning raised the macro F1 of Qwen from {M1.macro_f1} to {M3.macro_f1}
+> [7] In the application, document search did not improve it: {R1.macro_f1} without, {R4.macro_f1} with hybrid search
+> [6] One agent proposed a correct action less often than six: {A1.action_correctness} against {R4.action_correctness}
+> [6] In the final security test, {attacks_succeeded} of {attacks_total} attacks on the model succeeded, with or without the guard
+> [5] The assistant proposes, a person decides
