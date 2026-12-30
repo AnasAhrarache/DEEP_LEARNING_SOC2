@@ -13,6 +13,7 @@
   evaluation suite for questions. The original 40 cases and their results were not changed.
 - [x] Phase 9 (30 December, branch `final/ui`): new design of the dashboard. Same routes, features and API calls, no new
   dependency. The filters on the result and the severity work in the browser, on the list that the server already sent.
+  The Experiments page shows the final security test (`results_pipeline`) by default, as the README does.
 
 Design, results and limits: `docs/sections/03-platform-security.md`.
 

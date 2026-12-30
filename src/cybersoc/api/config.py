@@ -15,6 +15,6 @@ class PlatformSettings(BaseSettings):
     workers: int = Field(default=1, ge=1, le=4)
     max_queue: int = Field(default=50, ge=1)
     sandbox_timeout_s: float = Field(default=30, gt=0, le=300)
-    security_results_path: str = "evaluation/security/results/summary.json"
+    security_results_path: str = "evaluation/security/results_pipeline/summary.json"  # the final test
     security_questions_results_path: str = "evaluation/security/results_questions/summary.json"
     frontend_dist: str = "frontend/dist"

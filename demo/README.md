@@ -63,8 +63,9 @@ the application did not keep its verdict. The page of scene 12 says this.
 - The alert without evidence is investigated before the recording, and the caption of scene 3 says so.
 - The alerts come from the **validation** set, and were **chosen**. The fine-tuned model recognised only one of the five validation
   alerts with too little evidence, `alert:2008`: scene 12 shows that one, with the converted model.
-- The Experiments page shows the final security test, on the complete application (`results_pipeline`). By default the page shows the
-  earlier test of the platform section: the recorder sets `PLATFORM_SECURITY_RESULTS_PATH`.
+- The Experiments page shows the final security test, on the complete application (`results_pipeline`), as the
+  application does by default. After the recording, the title of that part changed from "Security of the platform section" to
+  "Security of the complete application (final test)". The values are the same.
 - The experiments were measured with the original format of the model, before the search of past alerts was added.
 - With the small model, `alert:2030` is not reliable: a true positive in one run on 27 December 2026, "out of scope" in the next.
   The recording then stops.

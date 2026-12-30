@@ -134,7 +134,7 @@ export function Results({ title, file, id }: { title: string; file: ResultsFile;
 }
 
 const SECTIONS = [
-  { id: 'main', title: 'Models, retrieval and agents' }, { id: 'security', title: 'Security of the platform section' },
+  { id: 'main', title: 'Models, retrieval and agents' }, { id: 'security', title: 'Security of the complete application (final test)' },
   { id: 'security_questions', title: 'Security of analyst questions (later addition)' },
 ] as const
 

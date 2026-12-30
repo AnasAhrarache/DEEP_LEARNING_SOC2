@@ -299,7 +299,7 @@ const scenes = {
     await step(() => read('One agent'))
     await step(async () => {
       await top()
-      await click(page.getByRole('link', { name: 'Security of the platform section' }))
+      await click(page.getByRole('link', { name: 'Security of the complete application (final test)' }))
       await point(page.locator('#results-security .chart').first())
     })
     await step(async () => { await click(menu('Incidents')); await expect(heading('Incidents')).toBeVisible() })
