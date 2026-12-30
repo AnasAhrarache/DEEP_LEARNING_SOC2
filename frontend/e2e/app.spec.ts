@@ -141,7 +141,9 @@ test('a question is sent, an attack is refused, and monitoring counts it', async
 test('the list is filtered by result, and the menu works with the keyboard', async ({ page }) => {
   await signIn(page, 'analyst')
   const rows = page.locator('tbody tr')
+  await expect(rows.first()).toBeVisible()
   const all = await rows.count()
+  expect(all).toBeGreaterThan(1)
   await page.getByLabel('Result').selectOption('out_of_scope') // investigated by an earlier test
   await expect(rows).toHaveCount(1)
   await expect(rows).toContainText('Single Authentication Event Without Context')
