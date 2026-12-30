@@ -149,6 +149,9 @@ test('the list is filtered by result, and the menu works with the keyboard', asy
   await expect(rows).toContainText('Single Authentication Event Without Context')
   await page.getByRole('button', { name: 'Clear filters' }).click()
   await expect(rows).toHaveCount(all)
+  await rows.last().getByRole('link').click() // a new page opens at its top, also from a scrolled list
+  await expect(page.getByRole('link', { name: 'All alerts' })).toBeVisible()
+  expect(await page.evaluate(() => scrollY)).toBe(0)
   const link = page.getByRole('link', { name: 'Monitoring' })
   await link.focus()
   await page.keyboard.press('Enter')

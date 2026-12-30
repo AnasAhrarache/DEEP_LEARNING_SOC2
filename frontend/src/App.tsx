@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Link, Navigate, NavLink, Route, Routes } from 'react-router-dom'
+import { Link, Navigate, NavLink, Route, Routes, useLocation, useNavigationType } from 'react-router-dom'
 import { get, post, SESSION_ENDED, useLoad, type System, type User } from './api'
 import { Icon, type IconName } from './components/icons'
 import { Empty, Loading } from './components/ui'
@@ -39,6 +39,9 @@ export function App() {
 
 function Shell({ user, onLogout }: { user: User; onLogout: () => void }) {
   const system = useLoad<System>('/system', 30_000).data
+  const { pathname } = useLocation()
+  const back = useNavigationType() === 'POP' // the browser restores the position itself
+  useEffect(() => { if (!back) window.scrollTo(0, 0) }, [pathname, back])
   return (
     <div className="shell">
       <a className="skip" href="#content">Skip to the content</a>
