@@ -15,7 +15,7 @@ from cybersoc.shared.contracts import AgentStep, ToolCall
 from cybersoc.shared.factory import Settings
 from cybersoc.shared.prompt_rules import SOC_RULES
 
-from .conftest import PASSWORDS, SAMPLES, FakeSandbox
+from .conftest import PASSWORDS, ROOT, SAMPLES, FakeSandbox
 
 
 @pytest.fixture
@@ -315,6 +315,11 @@ def test_system_metrics_and_experiments(harness, analyst):
     assert all(r["is_sample"] for r in data["main"]["results"]) and len(data["main"]["results"]) == 4
     assert data["security"]["error"] and data["security"]["results"] == []
     assert "results" in data["security_questions"]
+
+
+def test_experiments_show_the_final_security_test_by_default():
+    path = PlatformSettings.model_fields["security_results_path"].default
+    assert path == "evaluation/security/results_pipeline/summary.json" and (ROOT / path).is_file()
 
 
 def test_dashboard_files_cannot_escape(harness, tmp_path):
